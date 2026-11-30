@@ -1,7 +1,7 @@
 # Full stack on one machine:
 #   docker compose up -d --build
 #   Copilot http://localhost:8000 · Grafana http://localhost:3000 · Prometheus http://localhost:9090
-#   LiteLLM proxy http://localhost:4000 · Ollama http://localhost:11434
+#   LiteLLM proxy http://localhost:4000 · Ollama http://localhost:11434 · PostgreSQL localhost:5433
 # The first start downloads Qwen 2.5 7B (~4.7 GB) and Llama Guard 3 1B (~1.6 GB).
 # Tracing: set LANGFUSE_PUBLIC_KEY / LANGFUSE_SECRET_KEY / LANGFUSE_HOST in .env
 # (Langfuse Cloud, or a self-hosted Langfuse started from its official docker-compose).
@@ -38,6 +38,27 @@ services:
     depends_on: [ollama]
     restart: unless-stopped
 
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: copilot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-copilot-demo}
+      POSTGRES_DB: credit_copilot
+    ports: ["5433:5432"]
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.2
+    ports: ["127.0.0.1:6333:6333"]
+    volumes: [qdrant-data:/qdrant/storage]
+    restart: unless-stopped
+
   copilot:
     build: .
     ports: ["8000:8000"]
@@ -49,11 +70,74 @@ services:
       GUARD_MODEL: litellm_proxy/guard
       GUARD_API_BASE: http://litellm:4000
       GUARD_API_KEY: ${LITELLM_MASTER_KEY:-sk-change-me}
+      DATABASE_URL: postgresql://copilot:${POSTGRES_PASSWORD:-copilot-demo}@postgres:5432/credit_copilot
+      QDRANT_URL: http://qdrant:6333
+      EMBEDDING_CACHE_DIR: /app/data/embeddings
       LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
       LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
       LANGFUSE_HOST: ${LANGFUSE_HOST:-}
     volumes: [copilot-data:/app/data]
-    depends_on: [litellm]
+    depends_on:
+      litellm:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    restart: unless-stopped
+
+  # Optional local Airflow stack: docker compose --profile airflow up -d --build airflow
+  # Metadata is isolated from the application database. Standalone is for local development.
+  airflow-db:
+    image: postgres:16
+    profiles: [airflow]
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: ${AIRFLOW_DB_PASSWORD:-airflow-local}
+      POSTGRES_DB: airflow
+    volumes: [airflow-db-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow -d airflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  airflow:
+    build:
+      context: .
+      dockerfile: deploy/airflow/Dockerfile
+    profiles: [airflow]
+    command: standalone
+    ports: ["127.0.0.1:${AIRFLOW_PORT:-8081}:8080"]
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: "admin:admin"
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: Asia/Ho_Chi_Minh
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${AIRFLOW_DB_PASSWORD:-airflow-local}@airflow-db/airflow
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      AIRFLOW__API__BASE_URL: http://localhost:${AIRFLOW_PORT:-8081}
+      AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://localhost:8080/execution/
+      DATABASE_URL: postgresql://copilot:${POSTGRES_PASSWORD:-copilot-demo}@postgres:5432/credit_copilot
+      INGESTION_SOURCE_DIR: /opt/credit-copilot/source
+      INGESTION_SOURCE_NAME: ${INGESTION_SOURCE_NAME:-sample-loans}
+    volumes:
+      - airflow-home:/opt/airflow
+      - ./dags:/opt/airflow/dags:ro
+      - ${INGESTION_SOURCE_PATH:-./samples}:/opt/credit-copilot/source:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
     restart: unless-stopped
 
   prometheus:
@@ -77,3 +161,7 @@ services:
 volumes:
   ollama:
   copilot-data:
+  postgres-data:
+  airflow-db-data:
+  airflow-home:
+  qdrant-data:

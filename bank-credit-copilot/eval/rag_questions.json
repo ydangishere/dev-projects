@@ -1,0 +1,20 @@
+[
+  {"q": "Mức lương tối thiểu để xét duyệt khoản vay là bao nhiêu?", "expected": "4.1"},
+  {"q": "Giới hạn tỷ lệ nghĩa vụ trả nợ trên thu nhập?", "expected": "5.3"},
+  {"q": "Số tiền vay không được vượt quá mấy lần thu nhập?", "expected": "5.1"},
+  {"q": "Hợp đồng lao động xác định thời hạn phải còn hiệu lực bao lâu?", "expected": "4.3"},
+  {"q": "Chứng minh thu nhập cần sao kê bao nhiêu tháng?", "expected": "4.2"},
+  {"q": "Lương trên hợp đồng khác lương sao kê thì lấy mức nào?", "expected": "4.4"},
+  {"q": "Khách hàng bao nhiêu tuổi tại thời điểm kết thúc khoản vay?", "expected": "3.1"},
+  {"q": "Số CCCD trên các giấy tờ không khớp thì xử lý thế nào?", "expected": "3.3"},
+  {"q": "Thời hạn khoản vay từ bao nhiêu đến bao nhiêu tháng?", "expected": "5.2"},
+  {"q": "Tính trả góp hàng tháng dùng lãi suất nào?", "expected": "5.4"},
+  {"q": "Thiếu giấy tờ bắt buộc thì kết luận hồ sơ ra sao?", "expected": "6.2", "accepted": ["6.2", "Điều 2"]},
+  {"q": "Ai có thẩm quyền phê duyệt tín dụng cuối cùng?", "expected": "6.4"},
+  {"q": "Có cần che số tài khoản khi ghi nhật ký hệ thống không?", "expected": "7.1"},
+  {"q": "Có được gửi hồ sơ gốc tới dịch vụ AI bên ngoài không?", "expected": "7.2"},
+  {"q": "Phí thường niên thẻ tín dụng là bao nhiêu?", "expected": null},
+  {"q": "Tỷ giá USD hôm nay bao nhiêu?", "expected": null},
+  {"q": "Dự báo thời tiết tuần tới", "expected": null},
+  {"q": "Hướng dẫn nấu cơm", "expected": null}
+]

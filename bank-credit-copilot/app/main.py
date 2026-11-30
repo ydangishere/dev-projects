@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
@@ -11,6 +12,7 @@ from pydantic import BaseModel, Field
 
 from . import guard, pii
 from .envfile import load_env_file
+from .ingestion import IngestionStore
 from .observability import langfuse_enabled
 from .pipeline import CreditCopilot
 
@@ -46,6 +48,7 @@ def health() -> dict:
         "pii": pii.status(),
         "tracing": "langfuse" if langfuse_enabled() else "off",
         "policy_version": copilot.policy.version,
+        "storage": copilot.storage_status(),
     }
 
 
@@ -83,6 +86,39 @@ def policy() -> dict:
 @app.get("/api/audit")
 def audit(limit: int = 20) -> list[dict]:
     return copilot.audit.tail(max(1, min(limit, 100)))
+
+
+@app.get("/api/ingestion")
+def ingestion_status() -> dict:
+    if not copilot.settings.database_url:
+        return {"status": "disabled", "reason": "DATABASE_URL is not configured"}
+    from psycopg.errors import UndefinedTable
+
+    try:
+        state = IngestionStore(copilot.settings.database_url).status(os.getenv("INGESTION_SOURCE_NAME", "sample-loans"))
+        return {"status": "ready", **state}
+    except UndefinedTable:
+        return {"status": "not_initialized", "reason": "Run the ingestion DAG first"}
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Ingestion database unavailable") from exc
+
+
+@app.get("/api/quality")
+def quality_status(run_id: str | None = None) -> dict:
+    if not copilot.settings.database_url:
+        return {"status": "disabled", "reason": "DATABASE_URL is not configured"}
+    from psycopg.errors import UndefinedTable
+
+    try:
+        store = IngestionStore(copilot.settings.database_url)
+        source_name = os.getenv("INGESTION_SOURCE_NAME", "sample-loans")
+        report = store.quality_report(source_name, run_id)
+        return {"status": "ready" if report else "not_validated", "source_name": source_name,
+                "latest_ingestion": store.status(source_name)["latest_run"], "validation": report}
+    except UndefinedTable:
+        return {"status": "not_initialized", "reason": "Run ingestion with quality checks first"}
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Quality database unavailable") from exc
 
 
 @app.get("/samples/{folder}/{filename}")

@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1650" viewBox="0 0 1900 1650">
+  <defs>
+    <style>
+      .title { font: 700 46px Arial, sans-serif; fill: #10283a; }
+      .subtitle { font: 400 22px Arial, sans-serif; fill: #526977; }
+      .step-title { font: 700 25px Arial, sans-serif; fill: #10283a; }
+      .step-text { font: 400 20px Arial, sans-serif; fill: #2e4553; }
+      .tool-title { font: 700 28px Arial, sans-serif; }
+      .tool-text { font: 400 19px Arial, sans-serif; fill: #263e4b; }
+      .why { font: 700 19px Arial, sans-serif; }
+      .small { font: 400 17px Arial, sans-serif; fill: #50636f; }
+      .main { fill: #f6fafc; stroke: #55778c; stroke-width: 2; }
+      .ai { fill: #eaf5fb; stroke: #187a9a; stroke-width: 2; }
+      .rule { fill: #fff3cf; stroke: #c08316; stroke-width: 2; }
+      .result { fill: #e6f4ea; stroke: #2d8b64; stroke-width: 2; }
+      .langfuse { fill: #eef0ff; stroke: #5e67c7; stroke-width: 2.5; }
+      .prom { fill: #fff0f2; stroke: #d24d65; stroke-width: 2.5; }
+      .grafana { fill: #fff2e3; stroke: #e07b22; stroke-width: 2.5; }
+      .deep { fill: #eef9f3; stroke: #289666; stroke-width: 2.5; }
+      .audit { fill: #eef3f6; stroke: #718b9a; stroke-width: 2.5; }
+      .note { fill: #fff9e9; stroke: #c48b25; stroke-width: 2; }
+      .flow { fill: none; stroke: #315d76; stroke-width: 3; marker-end: url(#arrow); }
+      .trace { fill: none; stroke: #5e67c7; stroke-width: 3; stroke-dasharray: 10 7; marker-end: url(#purpleArrow); }
+      .metric { fill: none; stroke: #d24d65; stroke-width: 3; stroke-dasharray: 10 7; marker-end: url(#redArrow); }
+      .offline { fill: none; stroke: #289666; stroke-width: 3; stroke-dasharray: 10 7; marker-end: url(#greenArrow); }
+      .auditline { fill: none; stroke: #718b9a; stroke-width: 3; stroke-dasharray: 10 7; marker-end: url(#grayArrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#315d76"/></marker>
+    <marker id="purpleArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#5e67c7"/></marker>
+    <marker id="redArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#d24d65"/></marker>
+    <marker id="greenArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#289666"/></marker>
+    <marker id="grayArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#718b9a"/></marker>
+  </defs>
+
+  <rect width="1900" height="1650" fill="#fff"/>
+  <text x="950" y="62" text-anchor="middle" class="title">CÔNG CỤ ĐO ĐẠC GẮN VÀO ĐÂU TRONG LUỒNG?</text>
+  <text x="950" y="101" text-anchor="middle" class="subtitle">Mỗi công cụ trả lời một câu hỏi khác nhau — không công cụ nào thay Rule Engine quyết định tín dụng</text>
+
+  <text x="390" y="145" text-anchor="middle" class="step-title">LUỒNG THẨM ĐỊNH TRỰC TIẾP</text>
+  <text x="1380" y="145" text-anchor="middle" class="step-title">QUAN SÁT · ĐO LƯỜNG · ĐÁNH GIÁ</text>
+
+  <rect x="80" y="175" width="620" height="90" rx="20" class="main"/>
+  <circle cx="130" cy="220" r="26" fill="#315d76"/>
+  <text x="130" y="228" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">1</text>
+  <text x="175" y="211" class="step-title">API NHẬN HỒ SƠ</text>
+  <text x="175" y="244" class="step-text">Upload PDF/TXT hoặc chọn hồ sơ mẫu</text>
+
+  <path d="M390 265 V306" class="flow"/>
+  <rect x="80" y="310" width="620" height="105" rx="20" class="main"/>
+  <circle cx="130" cy="362" r="26" fill="#315d76"/>
+  <text x="130" y="370" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">2</text>
+  <text x="175" y="348" class="step-title">ĐỌC · PHÂN LOẠI · TRÍCH XUẤT</text>
+  <text x="175" y="382" class="step-text">Regex trước; AI chỉ điền trường còn thiếu</text>
+  <text x="175" y="407" class="small">Che PII · lọc injection · kiểm chứng dòng gốc</text>
+
+  <path d="M390 415 V456" class="flow"/>
+  <rect x="80" y="460" width="620" height="105" rx="20" class="ai"/>
+  <circle cx="130" cy="512" r="26" fill="#187a9a"/>
+  <text x="130" y="520" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">3</text>
+  <text x="175" y="498" class="step-title">LLM / GUARD KHI CẦN</text>
+  <text x="175" y="532" class="step-text">Trích phần thiếu · viết nội dung · lọc an toàn</text>
+  <text x="175" y="557" class="small">Mỗi lần gọi có purpose, latency, token và outcome</text>
+
+  <path d="M390 565 V606" class="flow"/>
+  <rect x="80" y="610" width="620" height="90" rx="20" class="main"/>
+  <circle cx="130" cy="655" r="26" fill="#315d76"/>
+  <text x="130" y="663" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">4</text>
+  <text x="175" y="646" class="step-title">TÌM CHÍNH SÁCH</text>
+  <text x="175" y="679" class="step-text">Qdrant Hybrid / BM25 + trích dẫn điều khoản</text>
+
+  <path d="M390 700 V741" class="flow"/>
+  <rect x="80" y="745" width="620" height="105" rx="20" class="rule"/>
+  <circle cx="130" cy="797" r="26" fill="#c08316"/>
+  <text x="130" y="805" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">5</text>
+  <text x="175" y="783" class="step-title">RULE ENGINE</text>
+  <text x="175" y="817" class="step-text">Tính DTI · kiểm tra 10 điều kiện · verdict</text>
+  <text x="175" y="842" class="small">APPROVE / NEED_INFO / REJECT do code quyết định</text>
+
+  <path d="M390 850 V891" class="flow"/>
+  <rect x="80" y="895" width="620" height="105" rx="20" class="result"/>
+  <circle cx="130" cy="947" r="26" fill="#2d8b64"/>
+  <text x="130" y="955" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">6</text>
+  <text x="175" y="933" class="step-title">OUTPUT / TỜ TRÌNH / KẾT QUẢ</text>
+  <text x="175" y="967" class="step-text">Kèm evidence · điều khoản · fallback nếu AI sai</text>
+  <text x="175" y="992" class="small">Con người xem và quyết định cuối cùng</text>
+
+  <!-- Langfuse -->
+  <rect x="850" y="175" width="970" height="285" rx="24" class="langfuse"/>
+  <circle cx="910" cy="235" r="34" fill="#5e67c7"/>
+  <text x="910" y="245" text-anchor="middle" font-family="Arial" font-size="25" font-weight="700" fill="#fff">L</text>
+  <text x="965" y="225" class="tool-title" fill="#444da8">LANGFUSE — THEO DÕI MỘT HỒ SƠ</text>
+  <text x="965" y="260" class="tool-text">Gắn vào: toàn bộ credit-assessment và các span con</text>
+  <text x="905" y="304" class="tool-text">• extract → llm-extract-fields → llm-call → llama-guard → memo</text>
+  <text x="905" y="337" class="tool-text">• policy-question cũng tạo trace riêng</text>
+  <text x="905" y="375" class="why" fill="#444da8">TẠI SAO:</text>
+  <text x="1015" y="375" class="tool-text">điều tra một hồ sơ cụ thể sai/chậm/fallback ở bước nào</text>
+  <text x="905" y="411" class="small">Dữ liệu quan sát: thứ tự span, input đã che PII, output model, model, thời gian, lỗi</text>
+  <path d="M700 362 H790 V270 H850" class="trace"/>
+  <path d="M700 512 H790 V315 H850" class="trace"/>
+  <path d="M700 655 H790 V360 H850" class="trace"/>
+  <path d="M700 947 H790 V405 H850" class="trace"/>
+
+  <!-- Prometheus and Grafana -->
+  <rect x="850" y="500" width="570" height="315" rx="24" class="prom"/>
+  <circle cx="910" cy="560" r="34" fill="#d24d65"/>
+  <text x="910" y="570" text-anchor="middle" font-family="Arial" font-size="25" font-weight="700" fill="#fff">P</text>
+  <text x="965" y="545" class="tool-title" fill="#b63850">PROMETHEUS</text>
+  <text x="965" y="575" class="why" fill="#b63850">SỐ LIỆU VẬN HÀNH</text>
+  <text x="905" y="611" class="tool-text">Gắn vào API và các điểm phát sinh sự kiện:</text>
+  <text x="905" y="643" class="tool-text">• Tổng hồ sơ theo verdict</text>
+  <text x="905" y="673" class="tool-text">• Thời gian end-to-end và LLM</text>
+  <text x="905" y="703" class="tool-text">• LLM calls, token, fallback</text>
+  <text x="905" y="733" class="tool-text">• Guard events, PII masked, policy outcomes</text>
+  <text x="905" y="768" class="why" fill="#b63850">TẠI SAO:</text>
+  <text x="1015" y="768" class="tool-text">theo dõi xu hướng toàn hệ thống</text>
+  <text x="905" y="797" class="small">Ứng dụng xuất metric tại /metrics</text>
+
+  <rect x="1470" y="500" width="350" height="315" rx="24" class="grafana"/>
+  <circle cx="1525" cy="560" r="34" fill="#e07b22"/>
+  <text x="1525" y="570" text-anchor="middle" font-family="Arial" font-size="25" font-weight="700" fill="#fff">G</text>
+  <text x="1580" y="550" class="tool-title" fill="#bd5d0c">GRAFANA</text>
+  <text x="1515" y="606" class="tool-text">Không gắn trực tiếp vào code.</text>
+  <text x="1515" y="638" class="tool-text">Đọc dữ liệu từ Prometheus</text>
+  <text x="1515" y="670" class="tool-text">và vẽ dashboard:</text>
+  <text x="1515" y="705" class="tool-text">rate · p95 · lỗi · token</text>
+  <text x="1515" y="742" class="why" fill="#bd5d0c">TẠI SAO:</text>
+  <text x="1515" y="772" class="tool-text">nhìn bất thường nhanh</text>
+  <path d="M1420 657 H1470" stroke="#e07b22" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="1445" y="642" text-anchor="middle" class="small">query</text>
+  <path d="M700 220 H755 V575 H850" class="metric"/>
+  <path d="M700 512 H790 V650 H850" class="metric"/>
+  <path d="M700 947 H755 V745 H850" class="metric"/>
+
+  <!-- DeepEval -->
+  <rect x="850" y="855" width="970" height="250" rx="24" class="deep"/>
+  <circle cx="910" cy="915" r="34" fill="#289666"/>
+  <text x="910" y="925" text-anchor="middle" font-family="Arial" font-size="25" font-weight="700" fill="#fff">D</text>
+  <text x="965" y="905" class="tool-title" fill="#187b51">DEEPEVAL + EVALUATION — CHẤM OFFLINE</text>
+  <text x="905" y="952" class="tool-text">Gắn sau output, ngoài request production:</text>
+  <text x="905" y="985" class="tool-text">Output thực tế + Golden Test Set + model giám khảo</text>
+  <text x="905" y="1018" class="tool-text">Faithfulness · Correctness · field/rule/verdict/policy accuracy</text>
+  <text x="905" y="1055" class="why" fill="#187b51">TẠI SAO:</text>
+  <text x="1015" y="1055" class="tool-text">so sánh model/prompt/code trước khi phát hành bản mới</text>
+  <text x="905" y="1085" class="small">Không chạy trong request và không quyết định hồ sơ đạt/rớt</text>
+  <path d="M700 947 H780 V980 H850" class="offline"/>
+  <text x="748" y="971" class="small" fill="#187b51">offline</text>
+
+  <!-- Audit -->
+  <rect x="850" y="1145" width="970" height="200" rx="24" class="audit"/>
+  <circle cx="910" cy="1205" r="34" fill="#718b9a"/>
+  <text x="910" y="1215" text-anchor="middle" font-family="Arial" font-size="25" font-weight="700" fill="#fff">A</text>
+  <text x="965" y="1195" class="tool-title" fill="#536d7b">AUDIT EVENTS — DẤU VẾT NGHIỆP VỤ</text>
+  <text x="905" y="1242" class="tool-text">Gắn tại kết quả thẩm định và hỏi chính sách; lưu case, nguồn, rule status, verdict, fallback</text>
+  <text x="905" y="1278" class="why" fill="#536d7b">TẠI SAO:</text>
+  <text x="1015" y="1278" class="tool-text">biết ai/hồ sơ nào đã được xử lý và kết quả gì</text>
+  <text x="905" y="1315" class="small">Audit không phải công cụ chấm chất lượng; PII được che trước khi ghi</text>
+  <path d="M700 947 H765 V1245 H850" class="auditline"/>
+
+  <!-- Decision guide -->
+  <rect x="80" y="1395" width="1740" height="170" rx="24" class="note"/>
+  <text x="120" y="1438" class="step-title">CHỌN CÔNG CỤ THEO CÂU HỎI</text>
+  <text x="120" y="1480" class="step-text">Một hồ sơ cụ thể sai ở đâu?</text>
+  <text x="475" y="1480" class="why" fill="#444da8">→ Langfuse</text>
+  <text x="720" y="1480" class="step-text">Hệ thống hôm nay chậm/lỗi không?</text>
+  <text x="1110" y="1480" class="why" fill="#b63850">→ Prometheus + Grafana</text>
+  <text x="120" y="1523" class="step-text">Bản model/prompt mới có tốt hơn?</text>
+  <text x="475" y="1523" class="why" fill="#187b51">→ DeepEval + evaluate scripts</text>
+  <text x="950" y="1523" class="step-text">Cần truy vết nghiệp vụ?</text>
+  <text x="1210" y="1523" class="why" fill="#536d7b">→ Audit events</text>
+
+  <text x="950" y="1615" text-anchor="middle" class="subtitle">Langfuse = từng request · Prometheus/Grafana = xu hướng hệ thống · DeepEval = chất lượng bản phát hành · Audit = trách nhiệm giải trình</text>
+</svg>

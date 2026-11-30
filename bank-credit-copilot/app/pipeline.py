@@ -9,6 +9,7 @@ from datetime import date
 from pathlib import Path
 
 from .audit import AuditLog
+from .database import PostgresStore
 from .documents import Document, DocumentError, load_document
 from .extraction import extract
 from .guard import moderate
@@ -22,7 +23,6 @@ from .textutil import mask_id, today
 
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLE_AS_OF = date(2026, 11, 26)  # the synthetic documents are dated relative to this day
-MIN_POLICY_SCORE = 1.0
 MIN_QUERY_COVERAGE = 0.5
 
 
@@ -31,6 +31,12 @@ class Settings:
     policy_path: Path = ROOT / "policies" / "consumer_loan_policy.md"
     samples_dir: Path = ROOT / "samples"
     audit_path: Path = ROOT / "data" / "audit.jsonl"
+    database_url: str = ""
+    qdrant_url: str = ""
+    qdrant_api_key: str = ""
+    qdrant_prefix: str = "credit_policy"
+    embedding_model: str = ""
+    embedding_cache_dir: str = str(ROOT / "data" / "embeddings")
     send_documents_to_llm: bool = False
 
     @classmethod
@@ -38,6 +44,12 @@ class Settings:
         settings = cls()
         if os.getenv("AUDIT_PATH"):
             settings.audit_path = Path(os.environ["AUDIT_PATH"])
+        settings.database_url = os.getenv("DATABASE_URL", "").strip()
+        settings.qdrant_url = os.getenv("QDRANT_URL", "").strip()
+        settings.qdrant_api_key = os.getenv("QDRANT_API_KEY", "").strip()
+        settings.qdrant_prefix = os.getenv("QDRANT_COLLECTION_PREFIX", "credit_policy").strip()
+        settings.embedding_model = os.getenv("EMBEDDING_MODEL", "").strip()
+        settings.embedding_cache_dir = os.getenv("EMBEDDING_CACHE_DIR", settings.embedding_cache_dir)
         settings.send_documents_to_llm = os.getenv("LLM_SEND_DOCUMENTS", "false").lower() == "true"
         return settings
 
@@ -46,8 +58,29 @@ class CreditCopilot:
     def __init__(self, settings: Settings | None = None, llm: LLMConfig | None = None):
         self.settings = settings or Settings.from_env()
         self.llm = llm or LLMConfig.from_env()
-        self.policy = PolicyIndex(self.settings.policy_path)
-        self.audit = AuditLog(self.settings.audit_path)
+        self.database: PostgresStore | None = None
+        self.database_error: str | None = None
+        if self.settings.database_url:
+            try:
+                self.database = PostgresStore(self.settings.database_url)
+            except Exception as exc:  # noqa: BLE001 - preserve the offline fallback
+                self.database_error = f"{type(exc).__name__}: {str(exc)[:200]}"
+        self.policy = PolicyIndex(
+            self.settings.policy_path, self.database, qdrant_url=self.settings.qdrant_url,
+            qdrant_api_key=self.settings.qdrant_api_key, qdrant_prefix=self.settings.qdrant_prefix,
+            embedding_model=self.settings.embedding_model, embedding_cache_dir=self.settings.embedding_cache_dir,
+        )
+        self.audit = AuditLog(self.settings.audit_path, self.database)
+
+    def storage_status(self) -> dict:
+        database = {"configured": bool(self.settings.database_url), "connected": False,
+                    "engine": None, "error": self.database_error}
+        if self.database:
+            try:
+                database.update(self.database.status())
+            except Exception as exc:  # noqa: BLE001 - health still reports fallback state
+                database["error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
+        return {"database": database, "policy": self.policy.status(), "audit": self.audit.status()}
 
     # ---- samples -------------------------------------------------------------------
     def list_samples(self) -> list[dict]:
@@ -142,7 +175,7 @@ class CreditCopilot:
 
     @traced("policy-question")
     def _ask(self, question: str) -> dict:
-        hits = [(c, s) for c, s in self.policy.search(question, k=3) if s >= MIN_POLICY_SCORE]
+        hits = [(c, s) for c, s in self.policy.search(question, k=3) if s >= self.policy.min_score]
         if hits and self.policy.coverage(question, hits[0][0]) < MIN_QUERY_COVERAGE:
             hits = []  # best clause shares too few words with the question: likely off-topic
         sources = [{**c.to_dict(), "score": s} for c, s in hits]
@@ -159,7 +192,8 @@ class CreditCopilot:
         self.audit.write("policy_question", {"question": mask_for_log(question), "cited": answer["cited"],
                                              "source": answer["source"], "provider": self.llm.provider,
                                              "fallback": answer.get("fallback_reason")})
-        return {**answer, "sources": sources, "policy_version": self.policy.version}
+        return {**answer, "sources": sources, "policy_version": self.policy.version,
+                "retrieval_backend": self.policy.backend}
 
     def _answer_from_clauses(self, question: str, clauses: list) -> dict:
         top = clauses[0]

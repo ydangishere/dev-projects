@@ -8,3 +8,11 @@ litellm>=1.70
 langfuse>=3.0,<6
 presidio-analyzer>=2.2.355
 prometheus-client>=0.20
+# Relational policy/audit storage plus vector retrieval (optional unless DATABASE_URL is set)
+psycopg[binary]>=3.2,<4
+pgvector>=0.3,<1
+# Validate the normalized ingestion batch before publication.
+great-expectations==1.25.0
+# Local multilingual embeddings and dense + BM25 sparse fusion in Qdrant.
+qdrant-client==1.20.0
+fastembed==0.9.1

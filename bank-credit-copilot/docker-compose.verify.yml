@@ -1,0 +1,26 @@
+# Isolated local deployment verification; no model download or paid LLM calls.
+# docker compose -p credit-copilot-verify -f docker-compose.yml -f docker-compose.verify.yml up -d copilot prometheus grafana
+services:
+  postgres:
+    ports: !override ["127.0.0.1:5435:5432"]
+  qdrant:
+    ports: !override ["127.0.0.1:6335:6333"]
+  copilot:
+    image: bank-credit-copilot:verified
+    ports: !override ["127.0.0.1:8002:8000"]
+    environment:
+      LLM_MODEL: ""
+      LLM_SEND_DOCUMENTS: "false"
+      GUARD_MODEL: ""
+      LANGFUSE_PUBLIC_KEY: ""
+      LANGFUSE_SECRET_KEY: ""
+      LANGFUSE_HOST: ""
+    depends_on: !override
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+  prometheus:
+    ports: !override ["127.0.0.1:9092:9090"]
+  grafana:
+    ports: !override ["127.0.0.1:3002:3000"]

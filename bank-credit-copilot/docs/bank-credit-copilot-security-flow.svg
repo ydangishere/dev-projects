@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1700" viewBox="0 0 1800 1700">
+  <defs>
+    <style>
+      .title { font: 700 46px Arial, sans-serif; fill: #10283a; letter-spacing: 0.5px; }
+      .subtitle { font: 400 22px Arial, sans-serif; fill: #506675; }
+      .step-title { font: 700 26px Arial, sans-serif; fill: #10283a; }
+      .step-text { font: 400 21px Arial, sans-serif; fill: #263b49; }
+      .guard-title { font: 700 23px Arial, sans-serif; fill: #135c41; }
+      .guard-text { font: 400 19px Arial, sans-serif; fill: #244a3d; }
+      .small { font: 400 18px Arial, sans-serif; fill: #405563; }
+      .branch { font: 700 21px Arial, sans-serif; }
+      .main-box { fill: #f6fafc; stroke: #55778c; stroke-width: 2; }
+      .ai-box { fill: #eaf5fb; stroke: #187a9a; stroke-width: 2; }
+      .rule-box { fill: #fff3cf; stroke: #c08316; stroke-width: 2.5; }
+      .guard-box { fill: #edf8f2; stroke: #2d8b64; stroke-width: 2; }
+      .guard-badge { fill: #2d8b64; }
+      .approve { fill: #e1f3e8; stroke: #2d8b64; stroke-width: 2; }
+      .need { fill: #fff2cc; stroke: #bc861f; stroke-width: 2; }
+      .reject { fill: #fbe5e3; stroke: #b65b55; stroke-width: 2; }
+      .audit { fill: #eef3f6; stroke: #7c919e; stroke-width: 2; }
+      .warning { fill: #fff7e4; stroke: #c58a24; stroke-width: 2; }
+      .flow { fill: none; stroke: #315d76; stroke-width: 3; marker-end: url(#arrow); }
+      .guard-link { fill: none; stroke: #2d8b64; stroke-width: 2.5; stroke-dasharray: 8 7; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#315d76"/>
+    </marker>
+  </defs>
+
+  <rect width="1800" height="1700" fill="#ffffff"/>
+  <text x="900" y="62" text-anchor="middle" class="title">BANK CREDIT COPILOT — CÁC LỚP BẢO VỆ THEO LUỒNG</text>
+  <text x="900" y="101" text-anchor="middle" class="subtitle">Không có một “hacker filter” duy nhất — hệ thống dùng nhiều chốt bảo vệ nối tiếp nhau</text>
+
+  <rect x="90" y="130" width="920" height="105" rx="20" class="main-box"/>
+  <circle cx="145" cy="182" r="29" fill="#315d76"/>
+  <text x="145" y="191" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" fill="#fff">1</text>
+  <text x="195" y="172" class="step-title">NHẬN HỒ SƠ</text>
+  <text x="195" y="207" class="step-text">Chuyên viên gửi 1–8 file PDF/TXT</text>
+
+  <rect x="1090" y="130" width="620" height="105" rx="20" class="guard-box"/>
+  <circle cx="1138" cy="182" r="26" class="guard-badge"/>
+  <text x="1138" y="190" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">A</text>
+  <text x="1180" y="165" class="guard-title">UPLOAD GATE</text>
+  <text x="1180" y="196" class="guard-text">Giới hạn số file · loại file · 10 MB/file</text>
+  <text x="1180" y="222" class="guard-text">PDF hỏng/không hỗ trợ bị từ chối</text>
+  <path d="M1010 182 H1090" class="guard-link"/>
+
+  <path d="M550 235 V276" class="flow"/>
+  <rect x="90" y="280" width="920" height="120" rx="20" class="main-box"/>
+  <circle cx="145" cy="340" r="29" fill="#315d76"/>
+  <text x="145" y="349" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" fill="#fff">2</text>
+  <text x="195" y="326" class="step-title">ĐỌC VÀ PHÂN LOẠI GIẤY TỜ</text>
+  <text x="195" y="361" class="step-text">Trích text · nhận diện loại tài liệu · tính SHA-256</text>
+  <text x="195" y="390" class="small">Dòng lạ không được quyền điều khiển quy trình</text>
+
+  <rect x="1090" y="275" width="620" height="130" rx="20" class="guard-box"/>
+  <circle cx="1138" cy="340" r="26" class="guard-badge"/>
+  <text x="1138" y="348" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">B</text>
+  <text x="1180" y="314" class="guard-title">PROMPT-INJECTION FILTER</text>
+  <text x="1180" y="345" class="guard-text">Quét từng dòng: “bỏ qua hướng dẫn”,</text>
+  <text x="1180" y="371" class="guard-text">“phê duyệt ngay”, “system prompt”...</text>
+  <text x="1180" y="397" class="guard-text">Gắn cờ + loại dòng khỏi nội dung gửi AI</text>
+  <path d="M1010 340 H1090" class="guard-link"/>
+
+  <path d="M550 400 V441" class="flow"/>
+  <rect x="90" y="445" width="920" height="150" rx="20" class="ai-box"/>
+  <circle cx="145" cy="520" r="29" fill="#187a9a"/>
+  <text x="145" y="529" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" fill="#fff">3</text>
+  <text x="195" y="497" class="step-title">CODE TRÍCH TRƯỚC — AI CHỈ ĐIỀN PHẦN THIẾU</text>
+  <text x="195" y="535" class="step-text">Regex đọc dữ liệu chuẩn; LLM chỉ chạy khi được bật</text>
+  <text x="195" y="570" class="small">AI không được sửa giá trị code đã đọc được</text>
+
+  <rect x="1090" y="435" width="620" height="170" rx="20" class="guard-box"/>
+  <circle cx="1138" cy="520" r="26" class="guard-badge"/>
+  <text x="1138" y="528" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">C</text>
+  <text x="1180" y="475" class="guard-title">BẢO VỆ TRƯỚC &amp; SAU LLM</text>
+  <text x="1180" y="506" class="guard-text">Che PII: CCCD · tài khoản · điện thoại · tên</text>
+  <text x="1180" y="532" class="guard-text">Mặc định không gửi hồ sơ: LLM_SEND_DOCUMENTS=false</text>
+  <text x="1180" y="558" class="guard-text">Giá trị AI phải khớp đúng dòng gốc</text>
+  <text x="1180" y="584" class="guard-text">Không khớp → bỏ kết quả AI</text>
+  <path d="M1010 520 H1090" class="guard-link"/>
+
+  <path d="M550 595 V636" class="flow"/>
+  <rect x="90" y="640" width="920" height="115" rx="20" class="main-box"/>
+  <circle cx="145" cy="697" r="29" fill="#315d76"/>
+  <text x="145" y="706" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" fill="#fff">4</text>
+  <text x="195" y="684" class="step-title">TÌM ĐIỀU KHOẢN CHÍNH SÁCH</text>
+  <text x="195" y="720" class="step-text">Qdrant Hybrid / BM25 lấy điều khoản có trích dẫn</text>
+
+  <rect x="1090" y="630" width="620" height="135" rx="20" class="guard-box"/>
+  <circle cx="1138" cy="697" r="26" class="guard-badge"/>
+  <text x="1138" y="705" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">D</text>
+  <text x="1180" y="667" class="guard-title">POLICY INTEGRITY CHECK</text>
+  <text x="1180" y="698" class="guard-text">Ngưỡng liên quan · đúng version/hash</text>
+  <text x="1180" y="724" class="guard-text">Payload phải khớp policy hiện hành</text>
+  <text x="1180" y="750" class="guard-text">Sai/lỗi → fallback BM25 hoặc từ chối trả lời</text>
+  <path d="M1010 697 H1090" class="guard-link"/>
+
+  <path d="M550 755 V796" class="flow"/>
+  <rect x="90" y="800" width="920" height="130" rx="20" class="rule-box"/>
+  <circle cx="145" cy="865" r="29" fill="#c08316"/>
+  <text x="145" y="874" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" fill="#fff">5</text>
+  <text x="195" y="847" class="step-title">RULE ENGINE KIỂM TRA 10 ĐIỀU KIỆN</text>
+  <text x="195" y="883" class="step-text">Tuổi · giấy tờ · thu nhập · việc làm · hạn mức · DTI...</text>
+  <text x="195" y="914" class="small">Code quyết định verdict — LLM không có quyền APPROVE/REJECT</text>
+
+  <rect x="1090" y="795" width="620" height="140" rx="20" class="guard-box"/>
+  <circle cx="1138" cy="865" r="26" class="guard-badge"/>
+  <text x="1138" y="873" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">E</text>
+  <text x="1180" y="835" class="guard-title">QUYỀN QUYẾT ĐỊNH BỊ KHÓA</text>
+  <text x="1180" y="866" class="guard-text">Verdict do Python rules tính cố định</text>
+  <text x="1180" y="892" class="guard-text">Prompt injection không thể tự duyệt khoản vay</text>
+  <text x="1180" y="918" class="guard-text">Con người vẫn quyết định cuối cùng</text>
+  <path d="M1010 865 H1090" class="guard-link"/>
+
+  <path d="M550 930 V975" class="flow"/>
+  <polygon points="550,978 660,1030 550,1082 440,1030" fill="#fff" stroke="#315d76" stroke-width="2.5"/>
+  <text x="550" y="1023" text-anchor="middle" class="step-title">KẾT QUẢ</text>
+  <text x="550" y="1052" text-anchor="middle" class="small">rules</text>
+
+  <path d="M440 1030 H260 V1110" class="flow"/>
+  <path d="M550 1082 V1110" class="flow"/>
+  <path d="M660 1030 H840 V1110" class="flow"/>
+  <text x="282" y="1017" class="branch" fill="#23714f">APPROVE</text>
+  <text x="565" y="1103" class="branch" fill="#9a6a11">NEED_INFO</text>
+  <text x="765" y="1017" class="branch" fill="#a44b46">REJECT</text>
+
+  <rect x="80" y="1115" width="360" height="105" rx="20" class="approve"/>
+  <text x="260" y="1154" text-anchor="middle" class="step-title">TẠO TỜ TRÌNH</text>
+  <text x="260" y="1190" text-anchor="middle" class="step-text">Có nguồn và số liệu kiểm chứng</text>
+
+  <rect x="475" y="1115" width="360" height="105" rx="20" class="need"/>
+  <text x="655" y="1154" text-anchor="middle" class="step-title">YÊU CẦU BỔ SUNG</text>
+  <text x="655" y="1190" text-anchor="middle" class="step-text">Dừng · có hồ sơ mới thì chạy lại</text>
+
+  <rect x="870" y="1115" width="360" height="105" rx="20" class="reject"/>
+  <text x="1050" y="1154" text-anchor="middle" class="step-title">KHÔNG ĐỦ ĐIỀU KIỆN</text>
+  <text x="1050" y="1190" text-anchor="middle" class="step-text">Thông báo kết quả · dừng</text>
+
+  <rect x="1280" y="1060" width="430" height="210" rx="20" class="guard-box"/>
+  <circle cx="1328" cy="1165" r="26" class="guard-badge"/>
+  <text x="1328" y="1173" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#fff">F</text>
+  <text x="1370" y="1100" class="guard-title">OUTPUT FILTER</text>
+  <text x="1370" y="1132" class="guard-text">Số AI sinh phải có trong facts/policy</text>
+  <text x="1370" y="1158" class="guard-text">Q&amp;A phải trích dẫn điều khoản hợp lệ</text>
+  <text x="1370" y="1184" class="guard-text">Llama Guard: câu hỏi + câu trả lời</text>
+  <text x="1370" y="1210" class="guard-text">Memo Guard là tùy chọn</text>
+  <text x="1370" y="1236" class="guard-text">Sai → fallback về mẫu cố định</text>
+  <path d="M1230 1165 H1280" class="guard-link"/>
+
+  <path d="M260 1220 V1261" class="flow"/>
+  <rect x="80" y="1265" width="360" height="88" rx="20" class="main-box"/>
+  <text x="260" y="1302" text-anchor="middle" class="step-title">CON NGƯỜI XEM</text>
+  <text x="260" y="1334" text-anchor="middle" class="step-text">và quyết định cuối cùng</text>
+
+  <rect x="80" y="1395" width="1630" height="105" rx="20" class="audit"/>
+  <text x="125" y="1438" class="step-title">AUDIT CHẠY XUYÊN SUỐT</text>
+  <text x="125" y="1473" class="step-text">Ghi hash file · security_flags · nguồn policy · verdict · fallback; che CCCD/PII trước khi ghi log</text>
+
+  <rect x="80" y="1530" width="1630" height="105" rx="20" class="warning"/>
+  <text x="125" y="1573" class="step-title">GIỚI HẠN BẢN DEMO</text>
+  <text x="125" y="1608" class="step-text">Chưa có đăng nhập/phân quyền · rate limit · WAF · antivirus · sandbox PDF; Llama Guard là tùy chọn và fail-open khi lỗi</text>
+
+  <text x="900" y="1670" text-anchor="middle" class="subtitle">Nguyên tắc: lọc đầu vào → che dữ liệu → kiểm chứng AI → code quyết định → audit → con người phê duyệt</text>
+</svg>
