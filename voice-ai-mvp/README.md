@@ -39,7 +39,7 @@ Do not commit `.env` or API keys.
 
 **Business problem:** Provide low-latency spoken interaction while keeping a long-lived OpenAI API key off the browser.
 
-**Implemented design flow (one line):** Browser microphone → NestJS short-lived session credential → WebRTC session with OpenAI Realtime → Audio response + transcript events → React UI.
+![Kiến trúc Voice AI MVP. React lấy khóa phiên ngắn hạn qua NestJS, rồi trao đổi âm thanh và nhận sự kiện chép lời trực tiếp với OpenAI Realtime qua WebRTC.](./docs/architecture.svg)
 
 **Architecture decisions**
 - **Separation of trust:** The NestJS backend holds the API key and requests an ephemeral client secret; only the short-lived value reaches the browser for WebRTC negotiation.
