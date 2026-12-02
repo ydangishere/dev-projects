@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1070" height="753" viewBox="0 0 1070 753" role="img" aria-labelledby="title description">
+<title id="title">Voice AI MVP — Các lớp bảo vệ theo luồng</title>
+<desc id="description">Sơ đồ gồm sáu bước và cơ chế tương ứng: xin quyền micro, giữ khóa API tại máy chủ, trả khóa phiên ngắn hạn, kết nối WebRTC trực tiếp, xử lý sự kiện phản hồi, tắt micro hoặc đóng phiên. Cuối sơ đồ là các giới hạn của bản MVP.</desc>
+<defs>
+ <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 8 4 0 8Z" fill="#426878"/>
+ </marker>
+</defs>
+<style>
+ text {font-family:"Noto Sans","DejaVu Sans",Arial,sans-serif; fill:#213640}
+ .headline {font-size:26px;font-weight:800;text-anchor:middle}
+ .subtitle {font-size:13px;fill:#4e6067;text-anchor:middle}
+ .chip {font-size:13px;font-weight:800;text-anchor:middle;fill:#fff}
+ .node {font-size:15px;font-weight:800}
+ .guard {font-size:13px;font-weight:800;fill:#255d4c}
+ .copy {font-size:12px;fill:#344a51}
+ .limit {font-size:14px;font-weight:800;fill:#6c501c}
+ .leader {fill:none;stroke:#75ab9a;stroke-width:1.5;stroke-dasharray:4 4}
+ .flow {fill:none;stroke:#426878;stroke-width:1.6;marker-end:url(#arrow)}
+</style>
+<rect width="1070" height="753" fill="#fff"/>
+<text x="535" y="38" class="headline">VOICE AI MVP — CÁC LỚP BẢO VỆ THEO LUỒNG</text>
+<text x="535" y="62" class="subtitle">Luồng hội thoại bên trái · Cơ chế bảo vệ tương ứng bên phải</text>
+<path d="M578 124H622" class="leader"/><path d="M307 160v20" class="flow"/>
+<path d="M578 217H622" class="leader"/><path d="M307 253v20" class="flow"/>
+<path d="M578 310H622" class="leader"/><path d="M307 346v20" class="flow"/>
+<path d="M578 403H622" class="leader"/><path d="M307 439v20" class="flow"/>
+<path d="M578 496H622" class="leader"/><path d="M307 532v20" class="flow"/>
+<path d="M578 589H622" class="leader"/>
+<g transform="translate(0 88)">
+ <rect x="36" y="0" width="542" height="72" rx="11" fill="#f3f8fa" stroke="#9baab0"/>
+ <circle cx="67" cy="36" r="16" fill="#325d71"/>
+ <text x="67" y="41" class="chip">1</text>
+ <text x="96" y="29" class="node">CẤP QUYỀN MICRO</text>
+ <text x="96" y="52" class="copy">Người dùng nhấn Bắt đầu để mở phiên.</text>
+ <rect x="622" y="0" width="412" height="72" rx="11" fill="#eef7f0" stroke="#86aa98"/>
+ <circle cx="649" cy="36" r="15" fill="#317f67"/>
+ <text x="649" y="41" class="chip">A</text>
+ <text x="674" y="22" class="guard">QUYỀN MICRO CỦA TRÌNH DUYỆT</text>
+ <text x="674" y="42" class="copy">React chỉ tiếp tục khi trình duyệt cấp quyền.</text>
+ <text x="674" y="60" class="copy">Nếu bị từ chối, giao diện báo lỗi.</text>
+ </g>
+<g transform="translate(0 181)">
+ <rect x="36" y="0" width="542" height="72" rx="11" fill="#f3f8fa" stroke="#9baab0"/>
+ <circle cx="67" cy="36" r="16" fill="#325d71"/>
+ <text x="67" y="41" class="chip">2</text>
+ <text x="96" y="29" class="node">YÊU CẦU TẠO PHIÊN</text>
+ <text x="96" y="52" class="copy">React gọi POST /api/session trên NestJS.</text>
+ <rect x="622" y="0" width="412" height="72" rx="11" fill="#eef7f0" stroke="#86aa98"/>
+ <circle cx="649" cy="36" r="15" fill="#317f67"/>
+ <text x="649" y="41" class="chip">B</text>
+ <text x="674" y="22" class="guard">GIỮ KHÓA API Ở BACKEND</text>
+ <text x="674" y="42" class="copy">NestJS đọc khóa OpenAI từ biến môi trường.</text>
+ <text x="674" y="60" class="copy">Thiếu khóa hoặc còn giá trị mẫu thì dừng.</text>
+ </g>
+<g transform="translate(0 274)">
+ <rect x="36" y="0" width="542" height="72" rx="11" fill="#e8f4f9" stroke="#6b9aac"/>
+ <circle cx="67" cy="36" r="16" fill="#257e95"/>
+ <text x="67" y="41" class="chip">3</text>
+ <text x="96" y="29" class="node">NHẬN KHÓA PHIÊN</text>
+ <text x="96" y="52" class="copy">NestJS yêu cầu khóa phiên từ OpenAI Realtime.</text>
+ <rect x="622" y="0" width="412" height="72" rx="11" fill="#eef7f0" stroke="#86aa98"/>
+ <circle cx="649" cy="36" r="15" fill="#317f67"/>
+ <text x="649" y="41" class="chip">C</text>
+ <text x="674" y="22" class="guard">KHÓA PHIÊN NGẮN HẠN</text>
+ <text x="674" y="42" class="copy">Trình duyệt nhận khóa phiên để mở cuộc gọi.</text>
+ <text x="674" y="60" class="copy">Nếu OpenAI báo lỗi hoặc thiếu khóa phiên thì dừng.</text>
+ </g>
+<g transform="translate(0 367)">
+ <rect x="36" y="0" width="542" height="72" rx="11" fill="#f3f8fa" stroke="#9baab0"/>
+ <circle cx="67" cy="36" r="16" fill="#325d71"/>
+ <text x="67" y="41" class="chip">4</text>
+ <text x="96" y="29" class="node">KẾT NỐI CUỘC GỌI</text>
+ <text x="96" y="52" class="copy">Trình duyệt gửi và nhận âm thanh qua WebRTC.</text>
+ <rect x="622" y="0" width="412" height="72" rx="11" fill="#eef7f0" stroke="#86aa98"/>
+ <circle cx="649" cy="36" r="15" fill="#317f67"/>
+ <text x="649" y="41" class="chip">D</text>
+ <text x="674" y="22" class="guard">KẾT NỐI TRỰC TIẾP VỚI OPENAI</text>
+ <text x="674" y="42" class="copy">Trình duyệt dùng khóa phiên khi bắt tay WebRTC.</text>
+ <text x="674" y="60" class="copy">Âm thanh đi thẳng giữa trình duyệt và OpenAI.</text>
+ </g>
+<g transform="translate(0 460)">
+ <rect x="36" y="0" width="542" height="72" rx="11" fill="#f3f8fa" stroke="#9baab0"/>
+ <circle cx="67" cy="36" r="16" fill="#325d71"/>
+ <text x="67" y="41" class="chip">5</text>
+ <text x="96" y="29" class="node">NHẬN VÀ HIỂN THỊ PHẢN HỒI</text>
+ <text x="96" y="52" class="copy">React phát tiếng AI và hiện bản chép lời khi có.</text>
+ <rect x="622" y="0" width="412" height="72" rx="11" fill="#eef7f0" stroke="#86aa98"/>
+ <circle cx="649" cy="36" r="15" fill="#317f67"/>
+ <text x="649" y="41" class="chip">E</text>
+ <text x="674" y="22" class="guard">XỬ LÝ SỰ KIỆN TRÊN GIAO DIỆN</text>
+ <text x="674" y="42" class="copy">Bỏ qua dữ liệu sai cú pháp JSON.</text>
+ <text x="674" y="60" class="copy">Bản chép lời được hiển thị dưới dạng văn bản.</text>
+ </g>
+<g transform="translate(0 553)">
+ <rect x="36" y="0" width="542" height="72" rx="11" fill="#edf2f4" stroke="#9baab0"/>
+ <circle cx="67" cy="36" r="16" fill="#325d71"/>
+ <text x="67" y="41" class="chip">6</text>
+ <text x="96" y="29" class="node">TẮT MIC HOẶC KẾT THÚC</text>
+ <text x="96" y="52" class="copy">Người dùng điều khiển mic và vòng đời cuộc gọi.</text>
+ <rect x="622" y="0" width="412" height="72" rx="11" fill="#eef7f0" stroke="#86aa98"/>
+ <circle cx="649" cy="36" r="15" fill="#317f67"/>
+ <text x="649" y="41" class="chip">F</text>
+ <text x="674" y="22" class="guard">DỪNG GỬI ÂM THANH VÀ ĐÓNG KẾT NỐI</text>
+ <text x="674" y="42" class="copy">Tắt mic ngừng gửi tiếng từ micro.</text>
+ <text x="674" y="60" class="copy">Kết thúc phiên đóng WebRTC và giải phóng micro.</text>
+ </g>
+<rect x="36" y="648" width="998" height="78" rx="11" fill="#fff6dc" stroke="#c6a969"/>
+<text x="55" y="674" class="limit">GIỚI HẠN BẢN MVP</text>
+<text x="55" y="696" class="copy">Chưa có đăng nhập, phân quyền, giới hạn yêu cầu tạo phiên hoặc bộ lọc nội dung riêng trong ứng dụng.</text>
+<text x="55" y="713" class="copy">Chưa kiểm thử toàn bộ luồng với khóa API thật và micro trên trình duyệt.</text>
+</svg>

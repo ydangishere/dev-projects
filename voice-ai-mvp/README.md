@@ -48,6 +48,11 @@ Do not commit `.env` or API keys.
 - **Evaluation plan:** Measure connection-success rate, turn latency, interruptions, transcript accuracy, dropped calls and cost/minute only after live testing.
 - **Production path:** Add authentication, consent and retention rules, abuse/rate limits, credential throttling, reconnect strategy, supported browser matrix, monitoring and automated end-to-end tests.
 
+
+## Các lớp bảo vệ theo luồng
+
+![Sáu lớp bảo vệ của Voice AI MVP, từ cấp quyền micro, giữ khóa API ở máy chủ và cấp khóa phiên ngắn hạn đến kết nối WebRTC, hiển thị bản chép lời và đóng phiên. Sơ đồ cũng nêu giới hạn của bản MVP.](./docs/security-flow.svg)
+
 **RAG status:** No document retrieval, embeddings or vector-based RAG is implemented.
 
 **Status:** Frontend/backend prototype code only; README explicitly states it has **not** been end-to-end tested with a live API key and microphone.
