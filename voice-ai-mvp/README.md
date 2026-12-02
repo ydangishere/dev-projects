@@ -2,6 +2,10 @@
 
 React + TypeScript frontend, NestJS backend, OpenAI Realtime API over WebRTC.
 
+## Storyboard — 8 cảnh
+
+![Voice AI MVP — 8 cảnh minh họa cách bật mic, mở phiên, nói chuyện với AI, chen lời và kết thúc](./docs/storyboard.svg)
+
 ## Conversation flow
 
 End-to-end voice flow (conceptual): mic audio → streaming STT → LLM → streaming TTS → voice output; server VAD handles turn detection/barge-in, and WebRTC carries the session.
