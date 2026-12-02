@@ -53,6 +53,13 @@ Do not commit `.env` or API keys.
 
 ![Sáu lớp bảo vệ của Voice AI MVP, từ cấp quyền micro, giữ khóa API ở máy chủ và cấp khóa phiên ngắn hạn đến kết nối WebRTC, hiển thị bản chép lời và đóng phiên. Sơ đồ cũng nêu giới hạn của bản MVP.](./docs/security-flow.svg)
 
+
+## Công cụ đo đạc theo luồng
+
+![Voice AI MVP. Điểm gắn đề xuất cho Langfuse (theo dõi từng phiên), Prometheus và Grafana (số liệu vận hành), DeepEval và script (chấm ngoại tuyến), cùng nhật ký sự kiện theo phiên.](./docs/measurement-flow.svg)
+
+Các công cụ trong sơ đồ là **đề xuất tích hợp**. Điểm đo phía trình duyệt cần thu riêng vì âm thanh truyền trực tiếp qua WebRTC giữa trình duyệt và OpenAI Realtime.
+
 **RAG status:** No document retrieval, embeddings or vector-based RAG is implemented.
 
 **Status:** Frontend/backend prototype code only; README explicitly states it has **not** been end-to-end tested with a live API key and microphone.

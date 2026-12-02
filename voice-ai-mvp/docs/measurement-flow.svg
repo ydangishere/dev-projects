@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1130" height="750" viewBox="0 0 1130 750" role="img" aria-labelledby="title desc">
+<title id="title">Voice AI MVP — Công cụ đo đạc gắn vào đâu trong luồng?</title>
+<desc id="desc">Sơ đồ đề xuất theo dõi phiên bằng Langfuse, tổng hợp số liệu bằng Prometheus và Grafana, chấm ngoại tuyến bằng DeepEval và lưu sự kiện kiểm tra theo mã phiên.</desc>
+<defs><marker id="arrow-B" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#355f73"/></marker><marker id="arrow-L" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#5e59ac"/></marker><marker id="arrow-P" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#a5415d"/></marker><marker id="arrow-G" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#a45f24"/></marker><marker id="arrow-D" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#2f8067"/></marker><marker id="arrow-A" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#526f7a"/></marker></defs>
+<style>
+ text{font-family:"Noto Sans","DejaVu Sans",Arial,sans-serif}
+ .headline{font-size:25px;font-weight:800;fill:#1d3542;text-anchor:middle}
+ .subtitle{font-size:13px;fill:#3e535d;text-anchor:middle}
+ .column{font-size:13px;font-weight:800;letter-spacing:.5px;fill:#1d3542}
+ .chip{font-size:12px;font-weight:800;fill:#fff;text-anchor:middle}
+ .node{font-size:14px;font-weight:800;fill:#1d3542}
+ .copy{font-size:12px;fill:#3e535d}
+ .panel-title{font-size:15px;font-weight:800}
+ .edge{fill:none;stroke-width:1.6}
+ .dashed{stroke-dasharray:4 4}
+</style>
+<rect width="1130" height="750" fill="#fff"/>
+<text x="565" y="34" class="headline">VOICE AI MVP — CÔNG CỤ ĐO ĐẠC GẮN VÀO ĐÂU?</text>
+<text x="565" y="59" class="subtitle">Điểm gắn đề xuất cho từng phiên thoại, số liệu vận hành và chất lượng phản hồi</text>
+<text x="32" y="91" class="column">LUỒNG HỘI THOẠI</text>
+<text x="488" y="91" class="column">QUAN SÁT · ĐO LƯỜNG · ĐÁNH GIÁ</text>
+<path d="M227 182v31" class="edge" stroke="#355f73" marker-end="url(#arrow-B)"/>
+<path d="M227 285v31" class="edge" stroke="#355f73" marker-end="url(#arrow-B)"/>
+<path d="M227 388v31" class="edge" stroke="#355f73" marker-end="url(#arrow-B)"/>
+<path d="M227 491v31" class="edge" stroke="#355f73" marker-end="url(#arrow-B)"/>
+<path d="M422 146H488" class="edge dashed" stroke="#5e59ac" marker-end="url(#arrow-L)"/>
+<path d="M422 249H454V263H488" class="edge dashed" stroke="#a5415d" marker-end="url(#arrow-P)"/>
+<path d="M422 352H454V300H488" class="edge dashed" stroke="#a5415d" marker-end="url(#arrow-P)"/>
+<path d="M858 291H888" class="edge" stroke="#a45f24" marker-end="url(#arrow-G)"/>
+<path d="M422 455H488" class="edge dashed" stroke="#2f8067" marker-end="url(#arrow-D)"/>
+<path d="M422 558H488" class="edge dashed" stroke="#526f7a" marker-end="url(#arrow-A)"/>
+<rect x="32" y="110" width="390" height="72" rx="11" fill="#f3f8fa" stroke="#a0adb4" stroke-width="1.2"/><circle cx="58" cy="146" r="16" fill="#355f73"/><text x="58" y="150.5" class="chip">1</text><text x="86" y="139" class="node">BẮT ĐẦU · CẤP QUYỀN MIC</text><text x="86" y="161" class="copy">Người dùng bấm Bắt đầu và cho phép mở micro.</text>
+<rect x="32" y="213" width="390" height="72" rx="11" fill="#f3f8fa" stroke="#a0adb4" stroke-width="1.2"/><circle cx="58" cy="249" r="16" fill="#355f73"/><text x="58" y="253.5" class="chip">2</text><text x="86" y="242" class="node">TẠO PHIÊN · NESTJS</text><text x="86" y="264" class="copy">POST /api/session → OpenAI cấp khóa phiên.</text>
+<rect x="32" y="316" width="390" height="72" rx="11" fill="#e8f3fa" stroke="#8aafc1" stroke-width="1.2"/><circle cx="58" cy="352" r="16" fill="#355f73"/><text x="58" y="356.5" class="chip">3</text><text x="86" y="345" class="node">KẾT NỐI · WEBRTC</text><text x="86" y="367" class="copy">Trình duyệt kết nối trực tiếp với OpenAI Realtime.</text>
+<rect x="32" y="419" width="390" height="72" rx="11" fill="#f3f8fa" stroke="#a0adb4" stroke-width="1.2"/><circle cx="58" cy="455" r="16" fill="#355f73"/><text x="58" y="459.5" class="chip">4</text><text x="86" y="448" class="node">HỘI THOẠI · ÂM THANH VÀ CHÉP LỜI</text><text x="86" y="470" class="copy">Người dùng nói, AI trả lời, React nhận sự kiện.</text>
+<rect x="32" y="522" width="390" height="72" rx="11" fill="#edf6ef" stroke="#91af9d" stroke-width="1.2"/><circle cx="58" cy="558" r="16" fill="#355f73"/><text x="58" y="562.5" class="chip">5</text><text x="86" y="551" class="node">KẾT THÚC PHIÊN</text><text x="86" y="573" class="copy">Người dùng kết thúc, hoặc giao diện báo mất kết nối.</text>
+<rect x="488" y="110" width="610" height="111" rx="11" fill="#f0effc" stroke="#a39bd2" stroke-width="1.2"/><circle cx="514" cy="139" r="16" fill="#5e59ac"/><text x="514" y="143.5" class="chip">L</text><text x="541" y="143" class="panel-title" fill="#5e59ac">LANGFUSE · THEO DÕI MỘT PHIÊN</text>
+<text x="512" y="166" class="copy">Gắn mã phiên từ lúc người dùng bấm Bắt đầu.</text>
+<text x="512" y="185" class="copy">Ghi từng bước: cấp khóa, kết nối, lượt nói và lỗi.</text>
+<text x="512" y="204" class="copy">Thu mốc phía React vì âm thanh đi thẳng tới OpenAI.</text>
+<rect x="488" y="238" width="370" height="124" rx="11" fill="#fceff4" stroke="#cb8b9e" stroke-width="1.2"/><circle cx="514" cy="267" r="16" fill="#a5415d"/><text x="514" y="271.5" class="chip">P</text><text x="541" y="271" class="panel-title" fill="#a5415d">PROMETHEUS · SỐ LIỆU VẬN HÀNH</text>
+<text x="512" y="294" class="copy">NestJS: số yêu cầu, lỗi và thời gian cấp phiên.</text>
+<text x="512" y="313" class="copy">React gửi số liệu kết nối thành công hoặc rớt;</text>
+<text x="512" y="332" class="copy">đo từ cuối câu nói đến khi bắt đầu nghe AI.</text>
+<rect x="888" y="238" width="210" height="124" rx="11" fill="#fff3e5" stroke="#d0a278" stroke-width="1.2"/><circle cx="914" cy="267" r="16" fill="#a45f24"/><text x="914" y="271.5" class="chip">G</text><text x="941" y="271" class="panel-title" fill="#a45f24">GRAFANA</text>
+<text x="912" y="294" class="copy">Đọc số liệu Prometheus.</text>
+<text x="912" y="313" class="copy">Hiện xu hướng lỗi,</text>
+<text x="912" y="332" class="copy">rớt kết nối và độ trễ p95.</text>
+<rect x="488" y="385" width="610" height="107" rx="11" fill="#edf7f0" stroke="#81ab97" stroke-width="1.2"/><circle cx="514" cy="414" r="16" fill="#2f8067"/><text x="514" y="418.5" class="chip">D</text><text x="541" y="418" class="panel-title" fill="#2f8067">DEEPEVAL + SCRIPT · CHẤM NGOẠI TUYẾN</text>
+<text x="512" y="441" class="copy">DeepEval chấm nội dung câu trả lời từ bản chép lời theo bộ câu hỏi mẫu.</text>
+<text x="512" y="460" class="copy">Script so bản chép lời với bản chuẩn để đo tỷ lệ lỗi từ (WER).</text>
+<rect x="488" y="514" width="610" height="111" rx="11" fill="#edf3f5" stroke="#9bb0b8" stroke-width="1.2"/><circle cx="514" cy="543" r="16" fill="#526f7a"/><text x="514" y="547.5" class="chip">A</text><text x="541" y="547" class="panel-title" fill="#526f7a">AUDIT EVENTS · DẤU VẾT PHIÊN</text>
+<text x="512" y="570" class="copy">Ghi mốc cấp quyền, mở/đóng phiên và lỗi theo mã phiên.</text>
+<text x="512" y="589" class="copy">Chỉ lưu thời điểm, loại sự kiện và kết quả; bỏ âm thanh, bản chép lời và khóa.</text>
+<rect x="32" y="649" width="1066" height="73" rx="11" fill="#fff7e1" stroke="#c8b37d" stroke-width="1.2"/>
+<text x="52" y="676" class="node">TRẠNG THÁI MVP</text>
+<text x="52" y="700" class="copy">Hiện có trạng thái và lỗi trên giao diện. Các điểm đo, bảng theo dõi, bộ chấm và nhật ký trong sơ đồ là đề xuất, chưa tích hợp.</text>
+</svg>
