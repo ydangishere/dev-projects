@@ -184,7 +184,7 @@ async function run(mode) {
                 ["Similarity: " + data.similarity, ""],
                 ["Semantic used: " + data.semantic_used, "success"],
                 ["Model used: " + data.model_used, ""],
-                ["QA status: " + (data.qa_validation_status || "not marked"), ""]
+                ["Fine-tuning eligibility: " + (data.qa_validation_status || "retrieval or abstain"), ""]
             ];
 
             for (const [value, cls] of tags) {

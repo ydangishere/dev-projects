@@ -28,8 +28,9 @@ app = FastAPI(
 state = {"ready": False, "model": None, "model_status": "lazy_not_loaded"}
 generation_lock = threading.Lock()
 
-VERIFIED_QA_ROUTES = {"verified_qa", "expert_verified_qa"}
-VERIFIED_QA_STATUSES = {"verified", "expert_verified"}
+QA_ROUTE_REGISTRY = Path(__file__).with_name("verified_qa_case_ids.json")
+QA_ROUTE_DATA = json.loads(QA_ROUTE_REGISTRY.read_text(encoding="utf-8"))
+VERIFIED_TRAIN_CASE_IDS = set(QA_ROUTE_DATA["case_ids"])
 
 class QuestionRequest(BaseModel):
     question: str = Field(min_length=2, max_length=2000)
@@ -112,6 +113,7 @@ def retrieve(question, top_k):
             "score": float(scores[idx]),
             "text": row[1],
             "route_reason": payload.get("route_reason"),
+            "case_id": get_meta(payload, {"caseid"}),
             "qa_validation_status": get_meta(
                 payload,
                 {"qavalidationstatus", "humanreviewstatus", "reviewstatus", "expertreviewstatus"}
@@ -128,9 +130,10 @@ def retrieve(question, top_k):
     return results
 
 def is_verified_qa(item):
-    route = str(item.get("route_reason") or "").strip().lower()
-    status = str(item.get("qa_validation_status") or "").strip().lower()
-    return route in VERIFIED_QA_ROUTES and status in VERIFIED_QA_STATUSES
+    # Route only cases that are both human-verified and present in V6 training.
+    # Registry IDs are derived from the intersection of those two source sets.
+    case_id = str(item.get("case_id") or "").strip().upper()
+    return case_id in VERIFIED_TRAIN_CASE_IDS
 
 def load_model():
     if state["model"] is not None:
@@ -207,6 +210,7 @@ def ready():
         "status": "ready",
         "semantic_chunks": len(state["vectors"]),
         "retrieval_first": True,
+        "verified_qa_case_ids": sorted(VERIFIED_TRAIN_CASE_IDS),
         "model_status": state["model_status"],
         "adapter": ADAPTER
     }
@@ -251,7 +255,8 @@ def answer(req: QuestionRequest):
         raise HTTPException(503, "Not ready")
 
     try:
-        # Retrieval runs first. Only explicitly verified QA evidence may reach QLoRA.
+        # Retrieval runs first. Only review-verified cases included in V6 training
+        # may reach QLoRA; all other relevant content stays on the retrieval route.
         evidence = retrieve(req.question, req.top_k)
         best = evidence[0]["score"] if evidence else 0.0
         eligible = [x for x in evidence if x["score"] >= THRESHOLD]
@@ -276,15 +281,15 @@ def answer(req: QuestionRequest):
             )
             return {
                 "answer": answer_text,
-                "route": "retrieval_first_unverified_knowledge",
+                "route": "retrieval_unverified_or_not_in_v6_train",
                 "semantic_used": True,
                 "model_used": False,
-                "qa_validation_status": "not_explicitly_verified",
+                "qa_validation_status": "not_eligible_for_finetuning",
                 "similarity": round(best, 5),
                 "citations": excerpts
             }
 
-        # The adapter is loaded only for evidence carrying an explicit verified-QA marker.
+        # Load the adapter only when a retrieved case is in the validated/trainable registry.
         with generation_lock:
             load_model()
             context = "\n\n".join(

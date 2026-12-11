@@ -1,0 +1,10 @@
+{
+  "source_release": "data/curated/semantic_review_release.csv",
+  "training_split": "data/splits/sft_v4_20261209-104644/train.jsonl",
+  "selection_rule": "case_id is present in the V6 training split and has release_status=verified in the semantic review release",
+  "case_ids": [
+    "C03",
+    "C06",
+    "C09"
+  ]
+}
