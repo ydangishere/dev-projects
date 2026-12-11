@@ -1,37 +1,39 @@
 # DXA-FT
 
-DXA-FT is a local hybrid Vietnamese motorcycle-troubleshooting system. It combines a QLoRA V6 adapter for domain-adapted generation with BGE-M3 semantic retrieval over curated DXA DANA knowledge. Retrieval evidence is added when relevant; otherwise inference uses the fine-tuned path without semantic context.
+DXA-FT is a local Vietnamese motorcycle-troubleshooting system with two answer routes. It retrieves BGE-M3 semantic chunks first. Chunks without explicit QA verification are returned with their source and are not passed to the language model. QLoRA V6 generation is reserved for evidence explicitly marked as verified QA.
 
 This source release excludes base-model weights, adapter weights, original datasets, and the generated vector index.
 
 ## Hybrid Architecture
 
-The diagrams below describe the runnable hybrid-v3 service started by `data/deployment/hybrid-v3/START_DXA_FT.cmd`.
+The diagrams describe the runnable hybrid-v3 service started by `data/deployment/hybrid-v3/START_DXA_FT.cmd`. The current semantic index has no explicit verified-QA route markers, so it uses retrieval-first responses; the generation branch stays inactive until verified QA metadata is present.
 
 ```mermaid
 flowchart TB
     Q([User question]) --> API[FastAPI request]
+    API --> EMB
 
-    subgraph CPU[Semantic retrieval · CPU]
+    subgraph CPU[Semantic retrieval - CPU]
         direction LR
-        EMB[BGE-M3 embedding] --> IDX[(Vector index<br/>+ semantic chunks)] --> SCORE{Best retrieval score<br/>≥ 0.42?}
+        EMB[BGE-M3 embedding] --> IDX[(Vector index<br/>+ semantic chunks)] --> SCORE{Relevant chunk<br/>score >= 0.42?}
     end
 
-    API --> EMB
-    SCORE -- Yes --> EVIDENCE[Retrieved repair evidence]
-    SCORE -- No --> NO_EVIDENCE[Continue without retrieved evidence]
+    SCORE -- No --> ABSTAIN[No relevant chunk<br/>Abstain with source gap]
+    SCORE -- Yes --> QA{QA explicitly marked<br/>verified?}
 
-    Q --> PROMPT[Build the prompt<br/>question + optional evidence]
-    EVIDENCE --> PROMPT
-    NO_EVIDENCE --> PROMPT
+    QA -- No or missing --> EXCERPT[Return retrieved excerpts<br/>with provenance; no model call]
+    QA -- Yes --> PROMPT[Build grounded prompt<br/>question + verified QA]
+    Q --> PROMPT
 
-    subgraph GPU[Fine-tuned generation · GPU]
+    subgraph GPU[Verified-QA generation - GPU]
         direction LR
-        BASE[Qwen2.5-3B-Instruct<br/>4-bit NF4] --> ADAPTER[QLoRA V6 adapter] --> GENERATE[Generate answer]
+        BASE[Qwen2.5-3B-Instruct<br/>4-bit NF4] --> ADAPTER[QLoRA V6 adapter] --> GENERATE[Generate grounded answer]
     end
 
     PROMPT --> BASE
-    GENERATE --> ANSWER([Answer with route<br/>and available citations])
+    EXCERPT --> ANSWER([Answer with route<br/>and source citations])
+    GENERATE --> ANSWER
+    ABSTAIN --> ANSWER
 
     classDef entry fill:#E8F1FF,stroke:#3569B8,stroke-width:2px,color:#14243A,font-size:16px;
     classDef cpu fill:#E8F7F2,stroke:#20836B,stroke-width:2px,color:#123D35,font-size:16px;
@@ -39,15 +41,15 @@ flowchart TB
     classDef prompt fill:#F0EAFE,stroke:#7651B5,stroke-width:2px,color:#30204D,font-size:16px;
     classDef gpu fill:#FDECEF,stroke:#C24358,stroke-width:2px,color:#4B1E27,font-size:16px;
     class Q,API,ANSWER entry;
-    class EMB,IDX,EVIDENCE,NO_EVIDENCE cpu;
-    class SCORE decision;
-    class PROMPT prompt;
+    class EMB,IDX,EXCERPT cpu;
+    class SCORE,QA decision;
+    class PROMPT,ABSTAIN prompt;
     class BASE,ADAPTER,GENERATE gpu;
     style CPU fill:#F2FBF8,stroke:#20836B,stroke-width:2px
     style GPU fill:#FFF5F6,stroke:#C24358,stroke-width:2px
 ```
 
-The request uses BGE-M3 on CPU to find relevant chunks. FastAPI adds evidence to the prompt when retrieval passes its threshold; otherwise, it sends the question alone to the QLoRA V6 model on GPU.
+Retrieval always runs first. A chunk without an explicit verified-QA route marker is returned with its provenance without loading or calling QLoRA. Only chunks marked with `route_reason=verified_qa` or `expert_verified_qa` and `qa_validation_status=verified` or `expert_verified` can enter the V6 generation branch. Missing or unknown status defaults to retrieval-first. Low-relevance retrieval abstains.
 
 ## Fine-tuning Pipeline
 
@@ -95,41 +97,44 @@ The first validation checkpoint produced the best accepted loss. Checkpoint 76 r
 
 ## Minimum Runtime Prerequisites
 
-This is the verified baseline, not a claim that every lower specification will work.
+The retrieval-first route does not require a CUDA GPU. A CUDA GPU is required only for the optional verified-QA generation route. These are the recorded working prerequisites, not a claim that every lower specification will work.
 
 ```mermaid
 flowchart TD
     H[Windows host] --> PS[PowerShell control scripts]
     H --> PY[Python 3.10 environment]
-    H --> CPU[CPU for BGE-M3]
-    H --> GPU[NVIDIA CUDA GPU - 8 GB VRAM]
-    PY --> PKG[PyTorch, Transformers, PEFT, bitsandbytes, FastAPI, Uvicorn]
-    CPU --> O[Ollama with bge-m3]
-    GPU --> FT[Qwen2.5-3B plus V6 adapter]
-    O --> IDX[1024-dimensional vectors plus SQLite chunks]
-    FT --> READY[Hybrid runtime ready]
-    IDX --> READY
+    PY --> PKG[FastAPI, Uvicorn, NumPy, PyTorch and model libraries]
+    PKG --> API[FastAPI retrieval service]
+    API --> CPU[CPU retrieval path]
+    CPU --> O[Ollama with BGE-M3]
+    O --> IDX[Vector file + SQLite chunks]
+    IDX --> RET[Retrieval-first answers with citations]
+    H -.-> GPU[Optional CUDA GPU - 8 GB VRAM]
+    GPU --> FT[Qwen2.5-3B + V6 adapter]
+    FT --> GEN[Grounded generation for verified QA]
+    RET --> READY[Runtime ready]
+    GEN --> READY
 ```
 
 ### Hardware
 
-- NVIDIA CUDA-capable GPU with 8 GB VRAM. The verified RTX 3060 runtime reported about 4.64 GB free after inference.
-- CPU capacity for BGE-M3 so GPU memory remains available to QLoRA.
-- Storage for the local model, adapter, and index. Verified assets included an approximately 5.9 GB model directory, a 672 MB vector file, and a roughly 60 MB adapter.
-- System memory sufficient to memory-map the vector matrix and run the Python services.
+- CPU and system memory sufficient to run Ollama/BGE-M3 and memory-map the local vector file while reading SQLite chunks. Retrieval-first does not require a discrete GPU.
+- Optional verified-QA generation route: NVIDIA CUDA-capable GPU with 8 GB VRAM. The recorded RTX 3060 runtime reported about 4.64 GB free after inference.
+- Local storage for BGE-M3 and the retrieval index. The recorded deployment also used an approximately 5.9 GB Qwen base model, a 672 MB vector file, a multi-gigabyte SQLite chunk database, and a roughly 60 MB adapter.
 
 ### Software
 
 - Windows, PowerShell, Python 3.10.11, and an NVIDIA driver.
-- PyTorch 2.4.0 + CUDA 12.4, Transformers 4.46.3, PEFT 0.21.3, bitsandbytes 0.45.5, FastAPI 0.162.5, Uvicorn 0.54.0, NumPy 1.26.4, and Pydantic 2.14.4.
+- PyTorch 2.4.0, Transformers 4.46.3, PEFT 0.21.3, FastAPI 0.162.5, Uvicorn 0.54.0, NumPy 1.26.4, and Pydantic 2.14.4. CUDA 12.4 and bitsandbytes 0.45.5 are needed only for the optional QLoRA generation route.
 - Ollama 0.40.21 with `bge-m3` installed locally.
 
-### Required local assets
+### Local assets by route
 
 | Asset | Role |
 | --- | --- |
-| `models/Qwen2.5-3B-Instruct/` | Local base model |
-| `outputs/dxa-ft-v6-20261209-110559/adapter_owner_accepted_20261209-114446/` | V6 adapter and tokenizer |
+| Ollama `bge-m3` model | Required: CPU query embeddings |
+| `models/Qwen2.5-3B-Instruct/` | Optional verified-QA generation route |
+| `outputs/dxa-ft-v6-20261209-110559/adapter_owner_accepted_20261209-114446/` | Optional verified-QA generation route |
 | `data/semantic/hybrid_bge_m3_v1/vectors.npy` | Normalized 1024-dimensional vectors |
 | `data/semantic/hybrid_bge_m3_v1/chunks.sqlite` | Semantic chunks and metadata |
 
@@ -142,18 +147,25 @@ flowchart TB
 
     subgraph CPU[Retrieval services · CPU]
         direction LR
-        O[Ollama<br/>BGE-M3] --> VI[(NumPy vector index<br/>+ SQLite chunks)]
-    end
-
-    subgraph GPU[Answer generation · NVIDIA GPU]
-        direction LR
-        BM[Qwen2.5-3B-Instruct<br/>4-bit NF4] --> AD[QLoRA V6 adapter] --> GEN[Inference]
+        O[Ollama<br/>BGE-M3] -->|Query vector| VI[(NumPy vector index<br/>+ SQLite chunks)]
     end
 
     API -->|Embed query| O
-    VI -->|Relevant chunks| API
-    API -->|Question + optional evidence| BM
-    GEN -->|Generated answer| API
+    VI -->|Ranked chunks + metadata| API
+    API --> RELEVANT{Score >= 0.42?}
+    RELEVANT -->|No| ABSTAIN[Abstain with source gap]
+    RELEVANT -->|Yes| QA{QA explicitly verified?}
+    QA -->|No or missing marker| EXCERPT[Return source excerpts<br/>and citations; no model call]
+    QA -->|Yes| BASE
+
+    subgraph GPU[Optional verified-QA generation · NVIDIA GPU]
+        direction LR
+        BASE[Qwen2.5-3B-Instruct<br/>4-bit NF4] --> AD[QLoRA V6 adapter] --> GEN[Grounded inference]
+    end
+
+    EXCERPT --> API
+    ABSTAIN --> API
+    GEN --> API
     API --> UI
     UI --> B
 
@@ -163,13 +175,14 @@ flowchart TB
     classDef gpu fill:#FDECEF,stroke:#C24358,stroke-width:2px,color:#4B1E27,font-size:16px;
     class B,UI client;
     class API service;
-    class O,VI cpu;
-    class BM,AD,GEN gpu;
+    class O,VI,EXCERPT,ABSTAIN cpu;
+    class RELEVANT,QA service;
+    class BASE,AD,GEN gpu;
     style CPU fill:#F2FBF8,stroke:#20836B,stroke-width:2px
     style GPU fill:#FFF5F6,stroke:#C24358,stroke-width:2px
 ```
 
-BGE-M3 and the semantic index stay on CPU; the NVIDIA GPU runs the 4-bit base model with the V6 adapter. The frontend sends requests through FastAPI/Uvicorn and displays the generated answer.
+BGE-M3 and the semantic index stay on CPU. FastAPI returns source excerpts for unverified knowledge without loading or calling QLoRA. The GPU model loads lazily only when retrieved evidence has an explicit verified-QA marker; low-relevance retrieval abstains.
 
 ## Repository Layout
 
@@ -192,7 +205,7 @@ Virtual environments, models, adapters, datasets, vector files, SQLite indexes, 
 
 ### 1. Prepare the runtime
 
-Create `.venv-ft`, install a CUDA-compatible PyTorch build and the listed packages, then place the required local assets at the paths above. If paths differ, update the JSON files in `data/deployment/hybrid-v3/`.
+Create `.venv-ft`, install the runtime packages, and place the BGE-M3 model and retrieval index at the required paths above. This starts the retrieval-first route without loading Qwen or the adapter. The optional generation route also requires CUDA-compatible PyTorch, bitsandbytes, and the local Qwen base model and V6 adapter. If paths differ, update the JSON files in `data/deployment/hybrid-v3/`.
 
 Start Ollama and install BGE-M3 if necessary:
 
@@ -238,7 +251,7 @@ Invoke-RestMethod -Uri http://127.0.0.1:8011/answer -Method Post -ContentType "a
 .\data\deployment\hybrid-v3\STOP_DXA_FT.cmd
 ```
 
-Inference does not require retraining or rebuilding the semantic index.
+Inference does not require retraining or rebuilding the semantic index. The current index has no explicit verified-QA markers, so the answer route returns retrieved excerpts with provenance or abstains; it does not call QLoRA.
 
 ## Scope and Limitations
 

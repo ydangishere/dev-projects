@@ -182,7 +182,9 @@ async function run(mode) {
             const tags = [
                 ["Route: " + data.route, "success"],
                 ["Similarity: " + data.similarity, ""],
-                ["Semantic used: " + data.semantic_used, "success"]
+                ["Semantic used: " + data.semantic_used, "success"],
+                ["Model used: " + data.model_used, ""],
+                ["QA status: " + (data.qa_validation_status || "not marked"), ""]
             ];
 
             for (const [value, cls] of tags) {

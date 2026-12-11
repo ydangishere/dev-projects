@@ -25,8 +25,11 @@ app = FastAPI(
     version="2.0.0"
 )
 
-state = {"ready": False}
+state = {"ready": False, "model": None, "model_status": "lazy_not_loaded"}
 generation_lock = threading.Lock()
+
+VERIFIED_QA_ROUTES = {"verified_qa", "expert_verified_qa"}
+VERIFIED_QA_STATUSES = {"verified", "expert_verified"}
 
 class QuestionRequest(BaseModel):
     question: str = Field(min_length=2, max_length=2000)
@@ -108,6 +111,13 @@ def retrieve(question, top_k):
             "chunk_id": row[0],
             "score": float(scores[idx]),
             "text": row[1],
+            "route_reason": payload.get("route_reason"),
+            "qa_validation_status": get_meta(
+                payload,
+                {"qavalidationstatus", "humanreviewstatus", "reviewstatus", "expertreviewstatus"}
+            ),
+            "source_file": get_meta(payload, {"sourcefile"}),
+            "source_ref": get_meta(payload, {"sourceref"}),
             "source_id": get_meta(payload, {"sourceid"}),
             "video_id": get_meta(payload, {"videoid"}),
             "url": get_meta(payload, {"url", "sourceurl"}),
@@ -117,18 +127,21 @@ def retrieve(question, top_k):
     conn.close()
     return results
 
-@app.on_event("startup")
-def startup():
-    state["vectors"] = np.load(
-        INDEX / "vectors.npy", mmap_mode="r"
-    )
+def is_verified_qa(item):
+    route = str(item.get("route_reason") or "").strip().lower()
+    status = str(item.get("qa_validation_status") or "").strip().lower()
+    return route in VERIFIED_QA_ROUTES and status in VERIFIED_QA_STATUSES
+
+def load_model():
+    if state["model"] is not None:
+        return
 
     if not torch.cuda.is_available():
-        raise RuntimeError("CUDA unavailable.")
+        state["model_status"] = "unavailable_cuda_required_for_verified_qa_route"
+        raise HTTPException(503, "CUDA is required for the verified-QA generation route.")
 
     torch.set_num_threads(4)
     torch.cuda.empty_cache()
-
     state["gpu_before_load"] = torch.cuda.mem_get_info()[0]
 
     quant = BitsAndBytesConfig(
@@ -165,7 +178,7 @@ def startup():
 
     state["tokenizer"] = tokenizer
     state["model"] = model
-    state["ready"] = True
+    state["model_status"] = "loaded_for_verified_qa"
 
     free, total = torch.cuda.mem_get_info()
     print(
@@ -174,6 +187,13 @@ def startup():
         flush=True
     )
 
+@app.on_event("startup")
+def startup():
+    state["vectors"] = np.load(
+        INDEX / "vectors.npy", mmap_mode="r"
+    )
+    state["ready"] = True
+
 @app.get("/health")
 def health():
     return {"status": "alive", "service": "DXA-FT Hybrid"}
@@ -181,23 +201,35 @@ def health():
 @app.get("/ready")
 def ready():
     if not state["ready"]:
-        raise HTTPException(503, "Model loading")
+        raise HTTPException(503, "Retrieval index is loading")
 
     return {
         "status": "ready",
         "semantic_chunks": len(state["vectors"]),
+        "retrieval_first": True,
+        "model_status": state["model_status"],
         "adapter": ADAPTER
     }
 
 @app.get("/runtime")
 def runtime():
+    if not torch.cuda.is_available():
+        return {
+            "gpu_available": False,
+            "model_loaded": state["model"] is not None,
+            "model_status": state["model_status"]
+        }
+
     free, total = torch.cuda.mem_get_info()
     return {
+        "gpu_available": True,
         "gpu_total_gb": round(total / 1024**3, 2),
         "gpu_free_gb": round(free / 1024**3, 2),
         "gpu_allocated_gb": round(
             torch.cuda.memory_allocated() / 1024**3, 2
-        )
+        ),
+        "model_loaded": state["model"] is not None,
+        "model_status": state["model_status"]
     }
 
 @app.post("/search")
@@ -218,63 +250,71 @@ def answer(req: QuestionRequest):
     if not state["ready"]:
         raise HTTPException(503, "Not ready")
 
-    with generation_lock:
-        try:
-            # Semantic embedding runs on CPU.
-            evidence = retrieve(req.question, req.top_k)
+    try:
+        # Retrieval runs first. Only explicitly verified QA evidence may reach QLoRA.
+        evidence = retrieve(req.question, req.top_k)
+        best = evidence[0]["score"] if evidence else 0.0
+        eligible = [x for x in evidence if x["score"] >= THRESHOLD]
 
-            best = evidence[0]["score"] if evidence else 0.0
-            use_semantic = best >= THRESHOLD
+        if not eligible:
+            return {
+                "answer": "No sufficiently relevant source chunk was found. Please add more context or rephrase the question.",
+                "route": "abstain_no_relevant_chunk",
+                "semantic_used": False,
+                "model_used": False,
+                "similarity": round(best, 5),
+                "citations": []
+            }
 
-            context = ""
-            if use_semantic:
-                context = "\n\n".join(
-                    "[Chunk " + str(x["chunk_id"]) + "]\n" +
-                    x["text"][:900]
-                    for x in evidence[:2]
-                )
+        verified = [x for x in eligible if is_verified_qa(x)]
 
+        if not verified:
+            excerpts = eligible[:3]
+            answer_text = (
+                "Retrieved source excerpts (QA validation is not confirmed):\n\n" +
+                "\n\n---\n\n".join(x["text"][:1800] for x in excerpts)
+            )
+            return {
+                "answer": answer_text,
+                "route": "retrieval_first_unverified_knowledge",
+                "semantic_used": True,
+                "model_used": False,
+                "qa_validation_status": "not_explicitly_verified",
+                "similarity": round(best, 5),
+                "citations": excerpts
+            }
+
+        # The adapter is loaded only for evidence carrying an explicit verified-QA marker.
+        with generation_lock:
+            load_model()
+            context = "\n\n".join(
+                "[Verified QA chunk " + str(x["chunk_id"]) + "]\n" +
+                x["text"][:900]
+                for x in verified[:2]
+            )
             system = (
                 "You are DXA, a motorcycle troubleshooting assistant. "
-                "Give technically careful diagnostic guidance. "
-                "Distinguish confirmed evidence from possible causes. "
-                "Never invent technical specifications or repair procedures. "
-                "State uncertainty when evidence is insufficient."
+                "Answer only from the explicitly verified QA evidence provided. "
+                "Do not add unverified technical specifications or repair steps. "
+                "If the evidence does not answer the question, state that clearly."
             )
-
-            user = req.question
-            if use_semantic:
-                user += "\n\nRelevant technical evidence:\n" + context
-
+            user = req.question + "\n\nVerified QA evidence:\n" + context
             messages = [
                 {"role": "system", "content": system},
                 {"role": "user", "content": user}
             ]
-
             tokenizer = state["tokenizer"]
             model = state["model"]
-
             prompt = tokenizer.apply_chat_template(
-                messages,
-                tokenize=False,
-                add_generation_prompt=True
+                messages, tokenize=False, add_generation_prompt=True
             )
-
             inputs = tokenizer(
-                prompt,
-                return_tensors="pt",
-                truncation=True,
-                max_length=768
+                prompt, return_tensors="pt", truncation=True, max_length=768
             )
-
             device = model.get_input_embeddings().weight.device
             inputs = {k: v.to(device) for k, v in inputs.items()}
-
             input_length = inputs["input_ids"].shape[1]
-
-            # Keep generation memory low on RTX 3060 8GB.
             torch.cuda.empty_cache()
-
             with torch.inference_mode():
                 output = model.generate(
                     **inputs,
@@ -285,36 +325,30 @@ def answer(req: QuestionRequest):
                     pad_token_id=tokenizer.pad_token_id,
                     eos_token_id=tokenizer.eos_token_id
                 )
-
             answer_text = tokenizer.decode(
-                output[0][input_length:],
-                skip_special_tokens=True
+                output[0][input_length:], skip_special_tokens=True
             ).strip()
-
             if not answer_text:
                 raise RuntimeError("Model returned empty answer.")
-
-            free, total = torch.cuda.mem_get_info()
-
+            free, _ = torch.cuda.mem_get_info()
             return {
                 "answer": answer_text,
-                "route": (
-                    "semantic_augmented"
-                    if use_semantic else "fine_tune_only"
-                ),
-                "semantic_used": use_semantic,
+                "route": "verified_qa_finetuned",
+                "semantic_used": True,
+                "model_used": True,
+                "qa_validation_status": "verified",
                 "similarity": round(best, 5),
-                "citations": evidence[:2] if use_semantic else [],
+                "citations": verified[:2],
                 "gpu_free_gb": round(free / 1024**3, 2)
             }
 
-        except torch.cuda.OutOfMemoryError as e:
+    except torch.cuda.OutOfMemoryError:
+        torch.cuda.empty_cache()
+        raise HTTPException(503, "GPU memory exhausted during verified-QA inference.")
+    except HTTPException:
+        raise
+    except Exception as e:
+        if state["model"] is not None:
             torch.cuda.empty_cache()
-            raise HTTPException(
-                503, "GPU memory exhausted during inference."
-            )
-
-        except Exception as e:
-            torch.cuda.empty_cache()
-            traceback.print_exc()
-            raise HTTPException(500, str(e))
+        traceback.print_exc()
+        raise HTTPException(500, str(e))
