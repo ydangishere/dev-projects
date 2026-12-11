@@ -7,28 +7,45 @@ This source release excludes base-model weights, adapter weights, original datas
 ## Hybrid Architecture
 
 ```mermaid
-flowchart LR
-    U[User question] --> API[FastAPI request]
-    subgraph Retrieval[Semantic Retrieval - CPU]
-        E[BGE-M3 query embedding] --> V[(NumPy vector index)]
-        V --> M[(SQLite semantic chunks)]
-        M --> K[Top-k evidence and similarity]
+flowchart TB
+    Q([User question]) --> API[FastAPI request]
+
+    subgraph CPU[Semantic retrieval · CPU]
+        direction LR
+        EMB[BGE-M3 embedding] --> IDX[(Vector index<br/>+ semantic chunks)] --> SCORE{Relevant evidence<br/>above threshold?}
     end
-    API --> E
-    K --> G{Score at least 0.42?}
-    G -- Yes --> C[Evidence-augmented prompt]
-    G -- No --> Q[Question-only prompt]
-    subgraph FineTuned[Fine-tuned Generation - GPU]
-        B[Qwen2.5-3B-Instruct - 4-bit NF4] --> A[QLoRA V6 adapter]
-        A --> I[Local inference]
+
+    API --> EMB
+    SCORE -- Yes --> EVIDENCE[Retrieved repair evidence]
+    SCORE -- No --> NO_EVIDENCE[Continue without retrieved evidence]
+
+    Q --> PROMPT[Build the prompt<br/>question + optional evidence]
+    EVIDENCE --> PROMPT
+    NO_EVIDENCE --> PROMPT
+
+    subgraph GPU[Fine-tuned generation · GPU]
+        direction LR
+        BASE[Qwen2.5-3B-Instruct<br/>4-bit NF4] --> ADAPTER[QLoRA V6 adapter] --> GENERATE[Generate answer]
     end
-    C --> B
-    Q --> B
-    I --> R[Answer, route, similarity and citations]
-    K --> R
+
+    PROMPT --> BASE
+    GENERATE --> ANSWER([Answer with route<br/>and available citations])
+
+    classDef entry fill:#E8F1FF,stroke:#3569B8,stroke-width:2px,color:#14243A,font-size:16px;
+    classDef cpu fill:#E8F7F2,stroke:#20836B,stroke-width:2px,color:#123D35,font-size:16px;
+    classDef decision fill:#FFF4D6,stroke:#C58A16,stroke-width:2px,color:#4D3510,font-size:16px;
+    classDef prompt fill:#F0EAFE,stroke:#7651B5,stroke-width:2px,color:#30204D,font-size:16px;
+    classDef gpu fill:#FDECEF,stroke:#C24358,stroke-width:2px,color:#4B1E27,font-size:16px;
+    class Q,API,ANSWER entry;
+    class EMB,IDX,EVIDENCE,NO_EVIDENCE cpu;
+    class SCORE decision;
+    class PROMPT prompt;
+    class BASE,ADAPTER,GENERATE gpu;
+    style CPU fill:#F2FBF8,stroke:#20836B,stroke-width:2px
+    style GPU fill:#FFF5F6,stroke:#C24358,stroke-width:2px
 ```
 
-The branches meet at prompt construction. Passing semantic results are inserted as technical evidence; the QLoRA-adapted model generates the final answer. A weak retrieval score produces the `fine_tune_only` route.
+The request uses BGE-M3 on CPU to find relevant chunks. FastAPI adds evidence to the prompt when retrieval passes its threshold; otherwise, it sends the question alone to the QLoRA V6 model on GPU.
 
 ## Fine-tuning Pipeline
 
@@ -117,21 +134,40 @@ flowchart TD
 ## Deployment Architecture
 
 ```mermaid
-flowchart LR
-    B[Browser] -->|HTTP 8021| UI[Frontend and local proxy]
-    UI -->|Search and answer requests| ASGI[Uvicorn]
-    ASGI --> API[FastAPI - port 8011]
-    API -->|Embedding request| O[Ollama BGE-M3 - CPU]
-    O --> VI[(NumPy vector index)]
-    VI --> DB[(SQLite semantic chunks)]
-    DB --> API
-    API -->|Question plus optional evidence| BM[Qwen2.5-3B - 4-bit]
-    BM --> AD[V6 QLoRA adapter - GPU]
-    AD --> API
+flowchart TB
+    B([Browser]) -->|HTTP · 8021| UI[Frontend and local proxy]
+    UI -->|Search and answer requests| API[FastAPI behind Uvicorn · 8011]
+
+    subgraph CPU[Retrieval services · CPU]
+        direction LR
+        O[Ollama<br/>BGE-M3] --> VI[(NumPy vector index<br/>+ SQLite chunks)]
+    end
+
+    subgraph GPU[Answer generation · NVIDIA GPU]
+        direction LR
+        BM[Qwen2.5-3B-Instruct<br/>4-bit NF4] --> AD[QLoRA V6 adapter] --> GEN[Inference]
+    end
+
+    API -->|Embed query| O
+    VI -->|Relevant chunks| API
+    API -->|Question + optional evidence| BM
+    GEN -->|Generated answer| API
     API --> UI
+    UI --> B
+
+    classDef client fill:#E8F1FF,stroke:#3569B8,stroke-width:2px,color:#14243A,font-size:16px;
+    classDef service fill:#F0EAFE,stroke:#7651B5,stroke-width:2px,color:#30204D,font-size:16px;
+    classDef cpu fill:#E8F7F2,stroke:#20836B,stroke-width:2px,color:#123D35,font-size:16px;
+    classDef gpu fill:#FDECEF,stroke:#C24358,stroke-width:2px,color:#4B1E27,font-size:16px;
+    class B,UI client;
+    class API service;
+    class O,VI cpu;
+    class BM,AD,GEN gpu;
+    style CPU fill:#F2FBF8,stroke:#20836B,stroke-width:2px
+    style GPU fill:#FFF5F6,stroke:#C24358,stroke-width:2px
 ```
 
-BGE-M3 runs on CPU while the NVIDIA GPU is reserved for the 4-bit base model and V6 adapter. FastAPI exposes health, readiness, runtime, search, and answer endpoints through one Uvicorn worker. The local frontend proxies API requests.
+BGE-M3 and the semantic index stay on CPU; the NVIDIA GPU runs the 4-bit base model with the V6 adapter. The frontend sends requests through FastAPI/Uvicorn and displays the generated answer.
 
 ## Repository Layout
 
