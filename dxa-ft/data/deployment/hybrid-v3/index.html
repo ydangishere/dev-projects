@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DXA-FT | Motorcycle AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#e8edf7;
+font-family:Inter,Segoe UI,Arial,sans-serif}
+header{border-bottom:1px solid #273149;padding:20px 5%}
+header h1{font-size:22px;margin:0}
+header p{color:#91a0b8;margin:6px 0 0;font-size:13px}
+main{max-width:1050px;margin:36px auto;padding:0 20px}
+.panel{background:#141c30;border:1px solid #293650;
+border-radius:14px;padding:22px;margin-bottom:18px}
+h2{font-size:17px;margin:0 0 15px}
+label{display:block;color:#a8b5ca;font-size:13px;margin-bottom:8px}
+textarea{width:100%;min-height:125px;background:#0c1426;
+border:1px solid #35425c;border-radius:9px;color:#fff;
+padding:14px;font-size:15px;resize:vertical;outline:none}
+textarea:focus{border-color:#6599ff}
+.controls{display:flex;gap:12px;align-items:center;
+flex-wrap:wrap;margin-top:14px}
+select{background:#0c1426;color:#fff;border:1px solid #35425c;
+padding:11px;border-radius:8px}
+button{border:0;border-radius:8px;padding:12px 20px;
+font-weight:600;cursor:pointer;background:#3778e8;color:#fff}
+button.secondary{background:#283750}
+button:disabled{opacity:.5;cursor:wait}
+.status{font-size:12px;color:#a8b5ca;margin-left:auto}
+.result{white-space:pre-wrap;line-height:1.7;font-size:14px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tag{font-size:12px;padding:6px 10px;border-radius:20px;
+background:#263b60;color:#b9d5ff}
+.tag.success{background:#123b31;color:#8de2bd}
+.tag.warning{background:#49371c;color:#ffd58b}
+.evidence{border-top:1px solid #293650;padding:15px 0}
+.evidence strong{font-size:13px}
+.evidence p{font-size:13px;color:#b4c1d4;line-height:1.6;
+white-space:pre-wrap;overflow-wrap:anywhere}
+.evidence a{color:#82b5ff;font-size:12px}
+.muted{color:#91a0b8;font-size:12px}
+footer{text-align:center;color:#71809a;font-size:12px;padding:20px}
+a{color:#82b5ff}
+#error{color:#ff9b9b}
+</style>
+</head>
+<body>
+<header>
+<h1>DXA-FT <span style="color:#79aaff">Hybrid AI</span></h1>
+<p>Motorcycle Troubleshooting · QLoRA V6 · BGE-M3 Semantic Retrieval</p>
+</header>
+<main>
+<section class="panel">
+<h2>Motorcycle Diagnosis</h2>
+<label for="question">Describe the motorcycle problem</label>
+<textarea id="question" placeholder="Example: Xe máy khó khởi động khi động cơ nguội, nguyên nhân có thể là gì?"></textarea>
+<div class="controls">
+<label style="margin:0" for="topk">Retrieval Top K</label>
+<select id="topk">
+<option value="3">3</option>
+<option value="5" selected>5</option>
+<option value="10">10</option>
+</select>
+<button id="ask">Diagnose</button>
+<button id="search" class="secondary">Search Evidence</button>
+<span class="status" id="status">Checking API...</span>
+</div>
+<p id="error"></p>
+</section>
+
+<section class="panel" id="answerPanel" style="display:none">
+<h2>AI Response</h2>
+<div class="meta" id="meta"></div>
+<div class="result" id="answer"></div>
+</section>
+
+<section class="panel" id="evidencePanel" style="display:none">
+<h2>Retrieved Technical Evidence</h2>
+<div id="evidence"></div>
+</section>
+
+<section class="panel">
+<h2>System Information</h2>
+<div class="meta">
+<span class="tag success">V6 QLoRA</span>
+<span class="tag success">BGE-M3</span>
+<span class="tag success">172,045 Semantic Chunks</span>
+<span class="tag">Automatic Routing</span>
+</div>
+<p class="muted">API Documentation:
+<a href="http://127.0.0.1:8011/docs" target="_blank" rel="noopener">Open Swagger</a></p>
+</section>
+</main>
+<footer>DXA-FT · Local AI Deployment</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+async function api(path, body) {
+    const response = await fetch(path, {
+        method: body ? "POST" : "GET",
+        headers: {"Content-Type":"application/json"},
+        body: body ? JSON.stringify(body) : undefined
+    });
+    const data = await response.json();
+    if (!response.ok) {
+        throw new Error(data.detail || data.error || "API request failed");
+    }
+    return data;
+}
+
+function renderEvidence(items) {
+    const root = $("evidence");
+    root.replaceChildren();
+
+    if (!items || items.length === 0) {
+        root.textContent = "No semantic evidence returned.";
+        return;
+    }
+
+    for (const item of items) {
+        const card = document.createElement("div");
+        card.className = "evidence";
+
+        const title = document.createElement("strong");
+        title.textContent = "Chunk " + item.chunk_id +
+            " · Similarity " + Number(item.score).toFixed(4);
+        card.appendChild(title);
+
+        const metadata = document.createElement("p");
+        metadata.textContent =
+            "Source ID: " + (item.source_id ?? "Not available") +
+            "\nVideo ID: " + (item.video_id ?? "Not available") +
+            "\nTimestamp: " + (item.timestamp ?? "Not available");
+        card.appendChild(metadata);
+
+        const text = document.createElement("p");
+        text.textContent = item.text || "";
+        card.appendChild(text);
+
+        if (item.url && /^https?:\/\//i.test(item.url)) {
+            const link = document.createElement("a");
+            link.href = item.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Open original source";
+            card.appendChild(link);
+        }
+
+        root.appendChild(card);
+    }
+}
+
+async function run(mode) {
+    const question = $("question").value.trim();
+    if (question.length < 2) {
+        $("error").textContent = "Please enter a motorcycle problem.";
+        return;
+    }
+
+    $("error").textContent = "";
+    $("status").textContent = "Processing...";
+    $("ask").disabled = true;
+    $("search").disabled = true;
+
+    try {
+        const body = {
+            question,
+            top_k: Number($("topk").value)
+        };
+
+        if (mode === "answer") {
+            const data = await api("/api/answer", body);
+
+            $("answerPanel").style.display = "block";
+            $("answer").textContent = data.answer;
+
+            $("meta").replaceChildren();
+
+            const tags = [
+                ["Route: " + data.route, "success"],
+                ["Similarity: " + data.similarity, ""],
+                ["Semantic used: " + data.semantic_used, "success"]
+            ];
+
+            for (const [value, cls] of tags) {
+                const tag = document.createElement("span");
+                tag.className = "tag " + cls;
+                tag.textContent = value;
+                $("meta").appendChild(tag);
+            }
+
+            $("evidencePanel").style.display = "block";
+            renderEvidence(data.citations || []);
+        } else {
+            const data = await api("/api/search", body);
+            $("evidencePanel").style.display = "block";
+            renderEvidence(data.results || []);
+        }
+
+        $("status").textContent = "Request completed";
+    } catch (e) {
+        $("error").textContent = e.message;
+        $("status").textContent = "Request failed";
+    } finally {
+        $("ask").disabled = false;
+        $("search").disabled = false;
+    }
+}
+
+$("ask").addEventListener("click", () => run("answer"));
+$("search").addEventListener("click", () => run("search"));
+
+$("question").addEventListener("keydown", e => {
+    if (e.ctrlKey && e.key === "Enter") run("answer");
+});
+
+async function checkStatus() {
+    try {
+        const data = await api("/api/ready");
+        $("status").textContent =
+            data.status === "ready" ? "API Online" : "API Not Ready";
+    } catch(e) {
+        $("status").textContent = "API Offline";
+    }
+}
+
+checkStatus();
+</script>
+</body>
+</html>

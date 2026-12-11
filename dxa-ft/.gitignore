@@ -1,0 +1,43 @@
+# Environments and caches
+.venv*/
+.hf_cache/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local models, datasets, indexes and generated artifacts
+**/FINAL_EXECUTION_REPORT.*
+**/TRAINING_MANIFEST.json
+**/*audit*.log
+models/
+data/**
+outputs/**
+agent/
+*.log
+*.zip
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.npy
+*.sqlite
+
+# BGE-M3 source and compact metadata
+!data/semantic/
+!data/semantic/hybrid_bge_m3_v1/
+!data/semantic/hybrid_bge_m3_v1/build_semantic_index.py
+!data/semantic/hybrid_bge_m3_v1/semantic_search.py
+!data/semantic/hybrid_bge_m3_v1/config.json
+
+# Deployment source, configuration and controls
+!data/deployment/
+!data/deployment/hybrid-v3/
+!data/deployment/hybrid-v3/*.py
+!data/deployment/hybrid-v3/*.json
+!data/deployment/hybrid-v3/*.html
+!data/deployment/hybrid-v3/*.ps1
+!data/deployment/hybrid-v3/*.cmd
+
+# V6 training source and compact execution metadata, without weights
+!outputs/dxa-ft-v6-20261209-110559/
+!outputs/dxa-ft-v6-20261209-110559/train_v6.py

@@ -1,0 +1,10 @@
+{
+  "model": "bge-m3",
+  "dimensions": 1024,
+  "records": 172045,
+  "metric": "cosine_similarity",
+  "normalization": "L2",
+  "index_type": "NumPy Flat Vector Index",
+  "vector_file": "vectors.npy",
+  "metadata_database": "chunks.sqlite"
+}

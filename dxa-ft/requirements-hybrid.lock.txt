@@ -1,0 +1,7 @@
+# Exact versions from the existing local environment used for this release.
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+fastapi==0.164.0
+pydantic==2.14.3
+uvicorn==0.54.0

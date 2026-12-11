@@ -1,0 +1,12 @@
+**
+!Dockerfile.hybrid
+!requirements-hybrid.lock.txt
+!hybrid/
+!hybrid/*.py
+!data/
+!data/hybrid/
+!data/hybrid/v2/
+!data/hybrid/v2/chunks.jsonl
+!data/hybrid/v2/retention_manifest.json
+!data/hybrid/v2/index/
+!data/hybrid/v2/index/*

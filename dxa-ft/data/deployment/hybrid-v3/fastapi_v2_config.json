@@ -1,0 +1,8 @@
+{
+  "index": "D:\\dev-projects\\dev-projects\\dxa-ft\\data\\semantic\\hybrid_bge_m3_v1",
+  "adapter": "D:\\dev-projects\\dev-projects\\dxa-ft\\outputs\\dxa-ft-v6-20261209-110559\\adapter_owner_accepted_20261209-114446",
+  "base": "D:\\dev-projects\\dev-projects\\dxa-ft\\models\\Qwen2.5-3B-Instruct",
+  "embedding_model": "bge-m3",
+  "threshold": 0.42,
+  "port": 8011
+}

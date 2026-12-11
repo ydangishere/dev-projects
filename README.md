@@ -1,5 +1,9 @@
 ## Dev Projects
 
+## Featured fine-tuning + semantic retrieval system: DXA-FT
+
+[**DXA-FT — QLoRA V6 + BGE-M3 Semantic Retrieval**](./dxa-ft/README.md) combines a fine-tuned Qwen2.5-3B adapter with CPU semantic retrieval over curated DXA DANA content. See the project README for the hybrid architecture, training parameters, runtime prerequisites, deployment design, and run instructions.
+
 ## Bank GenAI demos — hai bản demo cho khách hàng ngân hàng
 
 | Demo | Dành cho | Nội dung |
