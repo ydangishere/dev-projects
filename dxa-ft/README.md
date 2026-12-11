@@ -6,13 +6,15 @@ This source release excludes base-model weights, adapter weights, original datas
 
 ## Hybrid Architecture
 
+The diagrams below describe the runnable hybrid-v3 service started by `data/deployment/hybrid-v3/START_DXA_FT.cmd`.
+
 ```mermaid
 flowchart TB
     Q([User question]) --> API[FastAPI request]
 
     subgraph CPU[Semantic retrieval · CPU]
         direction LR
-        EMB[BGE-M3 embedding] --> IDX[(Vector index<br/>+ semantic chunks)] --> SCORE{Relevant evidence<br/>above threshold?}
+        EMB[BGE-M3 embedding] --> IDX[(Vector index<br/>+ semantic chunks)] --> SCORE{Best retrieval score<br/>≥ 0.42?}
     end
 
     API --> EMB
