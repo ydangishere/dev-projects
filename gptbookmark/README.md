@@ -1,6 +1,6 @@
 # GPTBookmark
 
-GPTBookmark is a Chrome extension for bookmarking, organizing, and finding important passages in ChatGPT conversations. It works with Chrome on Windows and macOS, and this repository includes a dedicated macOS package.
+GPTBookmark is a Chrome extension for bookmarking ChatGPT conversations; it needs no backend or separate information storage because bookmarks stay in the local Chrome profile, and a macOS bundle is included.
 
 > GPTBookmark runs in desktop Chrome on chatgpt.com. The macOS package is a Chrome extension bundle, not a standalone native macOS app.
 
