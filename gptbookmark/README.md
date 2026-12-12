@@ -12,6 +12,14 @@ GPTBookmark is a Chrome extension for bookmarking ChatGPT conversations; it need
 - Use the conversation outline to jump between questions and messages, adjust the sidebar and reading layout, and collapse or expand long replies.
 - Export and restore bookmarks as JSON, or export the current view as Markdown.
 
+## Screenshots
+
+The example conversation text in these screenshots uses Lorem Ipsum placeholders.
+
+<p><img src="./docs/images/gptbookmark-sidebar-lorem.png" alt="GPTBookmark sidebar open over a ChatGPT conversation with Lorem Ipsum sample text" width="720"></p>
+
+<p><img src="./docs/images/gptbookmark-compact-lorem.png" alt="Compact GPTBookmark bookmark control with a Lorem Ipsum conversation title" width="360"></p>
+
 ## Packages
 
 | Package | Details |
