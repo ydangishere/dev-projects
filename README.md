@@ -152,7 +152,7 @@ This monorepo collects several backend and AI-related projects from the `ydangis
 - **Stripe Webhook Demo** (`stripe-webhook-demo`): FastAPI microservice for Stripe webhook signature verification, idempotent event processing, and audit logging. Includes Docker Compose, pytest, and Stripe CLI testing guide.  
   - Monorepo folder: [`stripe-webhook-demo`](https://github.com/ydangishere/dev-projects/tree/main/stripe-webhook-demo)
 
-- **Pentest DAST on RunPod** (`pentest-dast-runpod`): **Generative / AI-assisted** DAST pipeline. Scans a local OWASP Juice Shop from a RunPod CPU pod (Katana + ZAP + Nuclei) over a private reverse SSH tunnel, then a GPU pod (Ollama `qwen2.5`) writes a Vietnamese report. Orchestration is **rule-based via an external repo** ([`Automated-DAST-Scanner`](https://github.com/souravmishraa/Automated-DAST-Scanner)) — **not agentic**. PowerShell orchestrator, pods deleted on finish. **Only scan apps you own.**  
+- **AI-Assisted DAST Pipeline** (`pentest-dast-runpod`): automated DAST (Katana + OWASP ZAP + Nuclei) on a RunPod Linux CPU pod, driven by a Windows UI (`run.bat`) and a rule-based PowerShell orchestrator. AI models (Ollama on RunPod GPU) are used in only two places: writing the Vietnamese report (`qwen2.5`) and an optional AI operator terminal (`qwen3.6` via Claude Code CLI). Not multi-agent. Pods deleted on finish. Architecture diagram + step-by-step guide in the README. **Only scan apps you own or are allowed to test.**  
   - Monorepo folder: [`pentest-dast-runpod`](https://github.com/ydangishere/dev-projects/tree/main/pentest-dast-runpod)
 
 Each subfolder in this repo corresponds to one of the original projects, contains its own `README.md`, and links back to the source repository.
