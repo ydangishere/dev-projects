@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { BrandLogo } from ':design-system'
 import env from '@/config/env.config'
 import { strings as flowStrings } from '@/lang/flow'
 import { strings } from '@/lang/footer'
@@ -36,7 +37,7 @@ const Footer = () => {
     <footer className="bk-footer">
       <div className="bk-footer__inner">
         <div className="bk-footer__about">
-          <strong className="bk-footer__name">{env.WEBSITE_NAME}</strong>
+          <BrandLogo name={env.WEBSITE_NAME} />
           <p>{flowStrings.DISCLAIMER}</p>
           <a href={`mailto:${env.CONTACT_EMAIL}`}>{env.CONTACT_EMAIL}</a>
         </div>

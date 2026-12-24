@@ -21,6 +21,7 @@ import {
   ReceiptLong as BookingsIcon,
   Settings as SettingsIcon,
 } from '@mui/icons-material'
+import { BrandLogo } from ':design-system'
 import env from '@/config/env.config'
 import { NotificationContextType, useNotificationContext } from '@/context/NotificationContext'
 import { useUserContext, UserContextType } from '@/context/UserContext'
@@ -151,7 +152,7 @@ const Header = () => {
               <MenuIcon />
             </IconButton>
           )}
-          <Link to="/" className="bk-logo">{env.WEBSITE_NAME}</Link>
+          <Link to="/" className="bk-logo"><BrandLogo name={env.WEBSITE_NAME} /></Link>
           <div className="bk-header__actions">
             <Button color="inherit" startIcon={<LanguageIcon />} aria-haspopup="menu" onClick={(e) => setMenu({ name: 'language', anchor: e.currentTarget })}>
               {language?.label}

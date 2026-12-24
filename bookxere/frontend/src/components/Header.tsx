@@ -16,6 +16,7 @@ import {
 import { Menu as MenuIcon, Notifications as NotificationsIcon } from '@mui/icons-material'
 import { toast } from 'react-toastify'
 import { CircleFlag } from 'react-circle-flags'
+import { BrandLogo } from ':design-system'
 import env from '@/config/env.config'
 import { NotificationContextType, useNotificationContext } from '@/context/NotificationContext'
 import { useUserContext, UserContextType } from '@/context/UserContext'
@@ -99,7 +100,7 @@ const Header = () => {
           <IconButton edge="start" aria-label={flowStrings.MENU} onClick={() => setDrawerOpen(true)} className="bk-header__burger">
             <MenuIcon />
           </IconButton>
-          <Link to="/" className="bk-logo">{env.WEBSITE_NAME}</Link>
+          <Link to="/" className="bk-logo"><BrandLogo name={env.WEBSITE_NAME} /></Link>
 
           <nav aria-label={flowStrings.MENU} className="bk-header__nav">
             {mainLinks.map(({ to, label }) => <NavLink key={to} to={to} end={to === '/'}>{label}</NavLink>)}

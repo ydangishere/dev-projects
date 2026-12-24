@@ -139,11 +139,8 @@ main.content {
 }
 
 .bk-logo {
-  font-size: var(--font-size-h4);
-  font-weight: 700;
-  white-space: nowrap;
+  display: inline-flex;
   text-decoration: none;
-  color: var(--brand-primary);
 }
 
 .bk-header__nav {
@@ -254,11 +251,6 @@ main.content {
 
 .bk-footer li a:hover {
   text-decoration: underline;
-}
-
-.bk-footer__name {
-  font-size: var(--font-size-h4);
-  color: var(--brand-primary);
 }
 
 .bk-footer .bk-footer__copyright {

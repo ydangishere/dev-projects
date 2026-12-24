@@ -28,6 +28,7 @@ DS = `packages/design-system`. MUI = component MUI, giao diện lấy từ theme
 | CheckoutForm | `pages/Checkout`, `PersonFields` |
 | PaymentMethod | `PaymentMethod` |
 | BookingConfirmation, BookingStatus, BookingTimeline | `BookingConfirmation`, `BookingStatusBadge`, DS `Timeline` |
+| Logo | DS `BrandLogo` (biểu tượng tự vẽ, tên lấy từ `VITE_BC_WEBSITE_NAME`) |
 
 ## Vận hành (admin)
 

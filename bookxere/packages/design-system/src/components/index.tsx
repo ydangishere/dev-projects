@@ -178,3 +178,16 @@ export const Timeline = ({ items }: { items: TimelineItem[] }) => (
     ))}
   </ol>
 )
+
+/** Brand lockup: the "X" of two crossing roads, plus the site name. The mark alone is decorative. */
+export const BrandLogo = ({ name }: { name: string }) => (
+  <span className="ds-logo">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <rect className="ds-logo__tile" width="32" height="32" rx="8" />
+      <path className="ds-logo__road" d="M9.5 8.5 22.5 23.5" />
+      <path className="ds-logo__route" d="M22.5 8.5 9.5 23.5" />
+      <path className="ds-logo__lane" d="M22.5 8.5 9.5 23.5" />
+    </svg>
+    {name}
+  </span>
+)
