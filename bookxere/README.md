@@ -1,4 +1,4 @@
-# BookXere (nghiên cứu độc lập)
+# BookXere
 
 Sản phẩm **thuê xe** xây trên [BookCars](https://github.com/aelassas/bookcars) (MIT, © Akram El Assas), giao diện lấy cảm hứng từ Vexere. Đây là dự án nghiên cứu cá nhân, **không phải sản phẩm chính thức của Vexere** và không dùng logo hay dữ liệu của họ.
 
