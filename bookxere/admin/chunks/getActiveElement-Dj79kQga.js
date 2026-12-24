@@ -1,0 +1,1 @@
+function t(t){return t&&t.ownerDocument||document}function n(n){return t(n).defaultView||window}function e(t){return"string"==typeof t}var o=function(t){let n=t.activeElement;for(;null!=n?.shadowRoot?.activeElement;)n=n.shadowRoot.activeElement;return n};export{t as i,e as n,n as r,o as t};

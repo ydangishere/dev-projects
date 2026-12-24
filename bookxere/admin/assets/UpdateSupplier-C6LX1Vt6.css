@@ -1,0 +1,1 @@
+div.update-supplier{flex-direction:column;flex:1 0 auto;align-items:center;margin:45px 0;display:flex;transform:translate(0,0)}div.update-supplier .resend-activation-link{cursor:pointer;margin:20px 0 10px}@media only screen and (width<=960px){.supplier-form-update{width:360px;padding:30px}}@media only screen and (width>=960px){.supplier-form-update{width:550px;padding:30px}}

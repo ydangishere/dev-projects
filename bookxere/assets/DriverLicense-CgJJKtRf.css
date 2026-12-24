@@ -1,0 +1,1 @@
+div.driver-license{flex-direction:row;align-items:center;display:flex}div.driver-license .filename{width:280px;margin-right:5px}div.driver-license div.actions{flex-direction:row;display:flex}@media only screen and (width<=960px){div.driver-license .filename{width:210px}}

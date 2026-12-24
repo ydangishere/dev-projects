@@ -1,0 +1,1 @@
+import{D as t,O as e}from"./Button-CoRg4BTg.js";function i(t){return e("MuiListItemText",t)}var r=t("MuiListItemText",["root","multiline","dense","inset","primary","secondary"]);export{r as n,i as t};

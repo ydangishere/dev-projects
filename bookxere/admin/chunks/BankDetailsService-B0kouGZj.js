@@ -1,0 +1,1 @@
+import{z as t}from"./UserContext-yGhrGtCj.js";var a=a=>t.post("/api/upsert-bank-details",a,{withCredentials:!0}).then(t=>({status:t.status,data:t.data})),s=()=>t.get("/api/bank-details",{withCredentials:!0}).then(t=>t.data);export{a as n,s as t};

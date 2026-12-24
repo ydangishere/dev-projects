@@ -1,0 +1,1 @@
+import{r}from"./rolldown-runtime-BlsbPO0-.js";import{u as t}from"./router-Bnj08gJP.js";var e=r(t());function o(r){const t=e.useRef({});return e.useEffect(()=>{t.current=r}),t.current}export{o as t};

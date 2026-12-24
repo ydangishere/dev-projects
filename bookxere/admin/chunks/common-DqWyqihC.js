@@ -1,0 +1,1 @@
+import{o as a,s as o}from"./schemas-BmGSMi1S.js";var s=a({_id:o(),name:o(),image:o().optional()}),i=a({_id:o(),name:o(),image:o().optional()});export{s as n,i as t};

@@ -1,0 +1,1 @@
+import{r}from"./rolldown-runtime-BlsbPO0-.js";import{d as t}from"./router-DmBi-ydJ.js";var e=r(t());function a(r){const{controlled:t,default:a,name:o,state:s="value"}=r,{current:n}=e.useRef(void 0!==t),[u,l]=e.useState(a);return[n?t:u,e.useCallback(r=>{n||l(r)},[])]}var o=a;export{a as n,o as t};

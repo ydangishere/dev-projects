@@ -1,0 +1,1 @@
+import{U as N,a as e}from"./UserContext-yGhrGtCj.js";var O=new N({fr:{NEW_BOOKING:"Nouvelle réservation"},en:{NEW_BOOKING:"New Booking"},vi:{NEW_BOOKING:"Tạo đơn"},es:{NEW_BOOKING:"Nueva reserva"},de:{NEW_BOOKING:"Neue Buchung"},pt:{NEW_BOOKING:"Nova reserva"},it:{NEW_BOOKING:"Nuova prenotazione"},zh:{NEW_BOOKING:"新建预订"},ja:{NEW_BOOKING:"新規予約"}});e(O);export{O as t};

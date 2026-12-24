@@ -1,0 +1,1 @@
+import{r}from"./rolldown-runtime-BlsbPO0-.js";import{d as t}from"./router-DmBi-ydJ.js";var o=r(t()),e=o.createContext(void 0);function n(){return o.useContext(e)}export{e as n,n as t};
