@@ -1,6 +1,6 @@
 import * as bookcarsTypes from ':bookcars-types'
 import * as bookcarsHelper from ':bookcars-helper'
-import { createState, DEMO_PASSWORD, DemoState, LANGUAGES } from './seed'
+import { createState, DEMO_EMAILS, DemoState, LANGUAGES } from './seed'
 
 /**
  * In-browser stand-in for the backend, used ONLY by the static demo build (VITE_DEMO=true).
@@ -287,14 +287,14 @@ const readNotifications = (isRead: boolean): Handler => (context) => {
 
 const routes: [string, string, Handler][] = [
   // Session and users
+  // Any email and password open the demo: an unknown email gets the sample account of the app
   ['post', 'sign-in/:type', ({ db, params: [type], body }) => {
-    const user = db.users.find((item) => item.email === String(body.email).trim().toLowerCase())
-    // Accounts created in the demo accept any password, because passwords are never stored
-    const isSeeded = user?._id.startsWith('d')
-    if (!user || (isSeeded && body.password !== DEMO_PASSWORD) || (type === AppType.Admin) === (user.type === UserType.User)) {
-      return noContent()
-    }
-    return ok(toSession(user))
+    const isAllowed = (user: any) => user && (type === AppType.Admin) === (user.type !== UserType.User)
+    const email = String(body.email).trim().toLowerCase()
+    const found = db.users.find((user) => user.email === email)
+    const sample = db.users.find((user) => user.email === DEMO_EMAILS[type as keyof typeof DEMO_EMAILS])
+    const user = [found, sample, db.users.find(isAllowed)].find(isAllowed)
+    return user ? ok(toSession(user)) : noContent()
   }],
   ['post', 'sign-out', () => undefined],
   ['post', 'validate-access-token', (context) => { requireUser(context) }],

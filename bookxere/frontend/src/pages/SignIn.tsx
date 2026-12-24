@@ -11,6 +11,7 @@ import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as bookcarsTypes from ':bookcars-types'
+import { DEMO_EMAILS, DEMO_PASSWORD } from ':demo-api/seed'
 import { strings as commonStrings } from '@/lang/common'
 import { strings as suStrings } from '@/lang/sign-up'
 import { strings } from '@/lang/sign-in'
@@ -41,6 +42,7 @@ const SignIn = () => {
   } = useForm({
     resolver: zodResolver(schema),
     mode: 'onSubmit',
+    defaultValues: import.meta.env.VITE_DEMO === 'true' ? { email: DEMO_EMAILS.frontend, password: DEMO_PASSWORD } : undefined,
   })
 
   const signinError = () => {

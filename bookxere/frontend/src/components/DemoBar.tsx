@@ -1,5 +1,5 @@
 import React from 'react'
-import { DEMO_PASSWORD } from ':demo-api/seed'
+import { DEMO_EMAILS, DEMO_PASSWORD } from ':demo-api/seed'
 import { strings } from '@/lang/flow'
 
 const handleReset = async () => {
@@ -14,7 +14,7 @@ const DemoBar = () => (
     <span>
       <strong>{strings.DEMO}</strong>
       {` ${strings.DEMO_TEXT} ${strings.DEMO_ACCOUNT} `}
-      <code>customer@demo.test</code>
+      <code>{DEMO_EMAILS.frontend}</code>
       {' / '}
       <code>{DEMO_PASSWORD}</code>
     </span>

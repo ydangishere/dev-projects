@@ -2,7 +2,7 @@
 
 - Trang khách: https://ydangishere.github.io/dev-projects/bookxere/
 - Trang quản trị: https://ydangishere.github.io/dev-projects/bookxere/admin/
-- Tài khoản mẫu, mật khẩu `demo1234`: `customer@demo.test`, `supplier-a@demo.test`, `admin@demo.test`
+- Form đăng nhập điền sẵn tài khoản mẫu, và nhận mọi email, mật khẩu (email lạ sẽ vào tài khoản mẫu). Tài khoản mẫu, mật khẩu `demo1234`: `customer@demo.test`, `supplier-a@demo.test`, `admin@demo.test`
 
 ## Demo này là gì
 

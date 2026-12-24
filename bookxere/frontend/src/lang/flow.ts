@@ -6,7 +6,7 @@ const strings = new LocalizedStrings({
   en: {
     DEMO: 'Demo.',
     DEMO_TEXT: 'Sample data kept in your browser: no real booking, payment or email. Do not enter personal information.',
-    DEMO_ACCOUNT: 'Sample account:',
+    DEMO_ACCOUNT: 'Sign in with any email and password, or use',
     DEMO_OTHER_APP: 'Admin panel',
     DEMO_RESET: 'Reset the demo',
     SKIP_TO_CONTENT: 'Skip to content',
@@ -140,7 +140,7 @@ const strings = new LocalizedStrings({
   vi: {
     DEMO: 'Bản demo.',
     DEMO_TEXT: 'Dữ liệu mẫu, chỉ lưu trong trình duyệt của bạn: không đặt xe, thanh toán hay gửi email thật. Đừng nhập thông tin cá nhân.',
-    DEMO_ACCOUNT: 'Tài khoản mẫu:',
+    DEMO_ACCOUNT: 'Đăng nhập bằng email, mật khẩu bất kỳ, hoặc dùng',
     DEMO_OTHER_APP: 'Trang quản trị',
     DEMO_RESET: 'Làm mới dữ liệu',
     SKIP_TO_CONTENT: 'Chuyển đến nội dung',

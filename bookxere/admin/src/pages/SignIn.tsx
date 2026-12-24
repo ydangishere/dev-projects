@@ -11,6 +11,7 @@ import {
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as bookcarsTypes from ':bookcars-types'
+import { DEMO_EMAILS, DEMO_PASSWORD } from ':demo-api/seed'
 import { strings as commonStrings } from '@/lang/common'
 import { strings } from '@/lang/sign-in'
 import * as UserService from '@/services/UserService'
@@ -40,6 +41,7 @@ const SignIn = () => {
     mode: 'onSubmit',
     defaultValues: {
       stayConnected: false,
+      ...(import.meta.env.VITE_DEMO === 'true' && { email: DEMO_EMAILS.admin, password: DEMO_PASSWORD }),
     },
   })
 

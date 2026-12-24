@@ -1,5 +1,5 @@
 import React from 'react'
-import { DEMO_PASSWORD } from ':demo-api/seed'
+import { DEMO_EMAILS, DEMO_PASSWORD } from ':demo-api/seed'
 import { strings } from '@/lang/dashboard'
 
 const handleReset = async () => {
@@ -21,7 +21,7 @@ const DemoBar = ({ compact }: DemoBarProps) => (
       {!compact && (
         <>
           {` ${strings.DEMO_TEXT} ${strings.DEMO_ACCOUNT} `}
-          <code>admin@demo.test</code>
+          <code>{DEMO_EMAILS.admin}</code>
           {' / '}
           <code>{DEMO_PASSWORD}</code>
         </>

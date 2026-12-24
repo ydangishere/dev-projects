@@ -13,6 +13,9 @@ export const LANGUAGES = ['vi', 'en', 'fr', 'es', 'de', 'pt', 'it', 'zh', 'ja']
 /** Public on purpose: it opens fictional accounts that only exist in the visitor's browser. */
 export const DEMO_PASSWORD = 'demo1234'
 
+/** Account that each app signs in to by default. */
+export const DEMO_EMAILS = { frontend: 'customer@demo.test', admin: 'admin@demo.test' }
+
 export interface DemoState {
   createdAt: number
   users: any[]
