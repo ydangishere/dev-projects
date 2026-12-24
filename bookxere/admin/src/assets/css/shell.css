@@ -299,3 +299,8 @@ div.bk-bookings {
 .content div.booking section.car-list {
   width: 100%;
 }
+
+/* Below the fixed app bar */
+.header > .ds-demo-bar {
+  margin-top: var(--header-height);
+}

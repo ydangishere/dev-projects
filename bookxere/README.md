@@ -12,12 +12,12 @@ Dữ liệu và tài khoản trong script seed đều là mẫu, chỉ dùng tr�
 
 ---
 
-Phần dưới chỉnh từ README gốc của BookCars. Huy hiệu, ảnh bìa, link tài liệu, live demo, app Android và mục ủng hộ đều là của dự án gốc.
+Phần dưới chỉnh từ README gốc của BookCars. Huy hiệu, ảnh bìa, link tài liệu và mục ủng hộ đều là của dự án gốc.
 
 [![build](https://github.com/aelassas/bookcars/actions/workflows/build.yml/badge.svg)](https://github.com/aelassas/bookcars/actions/workflows/build.yml) 
 [![test](https://github.com/aelassas/bookcars/actions/workflows/test.yml/badge.svg)](https://github.com/aelassas/bookcars/actions/workflows/test.yml) 
 [![codecov](https://img.shields.io/codecov/c/github/aelassas/bookcars?label=coverage)](https://codecov.io/gh/aelassas/bookcars)
-[![live demo](https://img.shields.io/badge/live-demo-brightgreen)](https://bookcars.wexdev.com/)
+[![live demo](https://img.shields.io/badge/live-demo-brightgreen)](https://ydangishere.github.io/dev-projects/bookxere/)
 [![docs](https://img.shields.io/badge/docs-wiki-brightgreen)](https://github.com/aelassas/bookcars/wiki)
 
 <!--
@@ -93,22 +93,10 @@ If you want to customize BookCars while keeping your fork up to date with the la
 
 | App | URL | Login | Password |
 |-----|-----|-------|----------|
-| Frontend | https://bookcars.wexdev.com/ | `jdoe@bookcars.ma` | `B00kC4r5` |
-| Admin Panel | https://bookcars.wexdev.com:3001/ | `admin@bookcars.ma` | `B00kC4r5` |
+| Trang khách | https://ydangishere.github.io/dev-projects/bookxere/ | `customer@demo.test` | `demo1234` |
+| Trang quản trị | https://ydangishere.github.io/dev-projects/bookxere/admin/ | `admin@demo.test` | `demo1234` |
 
-### Mobile App
-
-Install the Android app on any Android device by scanning the QR code with the Camera app, or by [downloading the APK](https://github.com/aelassas/bookcars/releases/download/v9.2/bookcars-9.2.apk). Sign in with the frontend login above.
-
-<img alt="QR code to download the BookCars Android APK" width="120" src="https://github.com/user-attachments/assets/5085a2cb-bd37-4282-9f20-9b92c179d043">
-
-<details>
-<summary>How to install the Mobile App on Android</summary>
-
-* Android 8.0 (API level 26) and higher: open the Install unknown apps system settings screen and allow app installations from the source you are downloading the app from (e.g. your web browser).
-* Android 7.1.1 (API level 25) and lower: enable the Unknown sources system setting, found in Settings > Security.
-
-</details>
+Đây là **bản demo tĩnh, không có backend**: giao diện thật chạy với dữ liệu mẫu lưu trong trình duyệt của người xem. Không có đặt xe, thanh toán hay email thật. Cách build: [docs/demo.md](docs/demo.md).
 
 ## License
 

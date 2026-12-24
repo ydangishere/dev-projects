@@ -233,7 +233,7 @@ const BookingList = ({
         headerName: strings.DRIVER,
         flex: 1.4,
         minWidth: 130,
-        renderCell: ({ row, value }: GridRenderCellParams<bookcarsTypes.Booking, string>) => <Link href={`/user?u=${(row.driver as bookcarsTypes.User)._id}`}>{value}</Link>,
+        renderCell: ({ row, value }: GridRenderCellParams<bookcarsTypes.Booking, string>) => <Link href={`${import.meta.env.BASE_URL}user?u=${(row.driver as bookcarsTypes.User)._id}`}>{value}</Link>,
         valueGetter: (value: bookcarsTypes.User) => value?.fullName,
       },
       {
@@ -326,7 +326,7 @@ const BookingList = ({
         headerName: strings.CAR,
         flex: 2,
         minWidth: 160,
-        renderCell: ({ row, value }: GridRenderCellParams<bookcarsTypes.Booking, string>) => <Link href={`/car?cr=${(row.car as bookcarsTypes.Car)._id}`}>{value}</Link>,
+        renderCell: ({ row, value }: GridRenderCellParams<bookcarsTypes.Booking, string>) => <Link href={`${import.meta.env.BASE_URL}car?cr=${(row.car as bookcarsTypes.Car)._id}`}>{value}</Link>,
         valueGetter: (value: bookcarsTypes.Car) => value?.name,
       })
     }
@@ -337,7 +337,7 @@ const BookingList = ({
         headerName: commonStrings.SUPPLIER,
         width: 120,
         renderCell: ({ row, value }: GridRenderCellParams<bookcarsTypes.Booking, string>) => (
-          <Link href={`/supplier?c=${(row.supplier as bookcarsTypes.User)._id}`} className="cell-supplier">
+          <Link href={`${import.meta.env.BASE_URL}supplier?c=${(row.supplier as bookcarsTypes.User)._id}`} className="cell-supplier">
             <img src={bookcarsHelper.joinURL(env.CDN_USERS, (row.supplier as bookcarsTypes.User).avatar)} alt={value} />
           </Link>
         ),

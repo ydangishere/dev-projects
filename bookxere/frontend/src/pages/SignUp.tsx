@@ -245,7 +245,7 @@ const SignUp = () => {
                           />
                         </td>
                         <td>
-                          <Link href="/tos" target="_blank" rel="noreferrer">
+                          <Link href={`${import.meta.env.BASE_URL}tos`} target="_blank" rel="noreferrer">
                             {commonStrings.TOS}
                           </Link>
                         </td>

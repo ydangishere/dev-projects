@@ -23,6 +23,7 @@ import {
 } from '@mui/icons-material'
 import { BrandLogo } from ':design-system'
 import env from '@/config/env.config'
+import DemoBar from '@/components/DemoBar'
 import { NotificationContextType, useNotificationContext } from '@/context/NotificationContext'
 import { useUserContext, UserContextType } from '@/context/UserContext'
 import { strings as commonStrings } from '@/lang/common'
@@ -43,6 +44,8 @@ interface NavItem {
   /** Shown when the module is not a working feature */
   tag?: string
 }
+
+const isDemo = import.meta.env.VITE_DEMO === 'true'
 
 const Header = () => {
   const navigate = useNavigate()
@@ -153,6 +156,7 @@ const Header = () => {
             </IconButton>
           )}
           <Link to="/" className="bk-logo"><BrandLogo name={env.WEBSITE_NAME} /></Link>
+          {isDemo && user && <DemoBar compact />}
           <div className="bk-header__actions">
             <Button color="inherit" startIcon={<LanguageIcon />} aria-haspopup="menu" onClick={(e) => setMenu({ name: 'language', anchor: e.currentTarget })}>
               {language?.label}
@@ -170,6 +174,7 @@ const Header = () => {
           </div>
         </Toolbar>
       </AppBar>
+      {isDemo && !user && <DemoBar />}
 
       {user && (
         <>

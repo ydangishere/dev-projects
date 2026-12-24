@@ -140,7 +140,7 @@ export const signout = async (redirect = true) => {
     )
 
   if (redirect) {
-    window.location.href = '/sign-in'
+    window.location.href = `${import.meta.env.BASE_URL}sign-in`
   }
 }
 

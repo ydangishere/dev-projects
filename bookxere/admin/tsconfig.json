@@ -27,11 +27,13 @@
       "@/*": ["./src/*"],
       ":bookcars-types": ["../packages/bookcars-types"],
       ":bookcars-helper": ["../packages/bookcars-helper"],
+      ":demo-api": ["../packages/demo-api"],
+      ":demo-api/*": ["../packages/demo-api/*"],
       ":design-system": ["../packages/design-system"],
       ":disable-react-devtools": ["../packages/disable-react-devtools"]
     },
   },
-  "include": ["src"],
+  "include": ["src", "../packages/demo-api"],
   "references": [
     { "path": "./tsconfig.node.json" },
     { "path": "../packages/bookcars-types" },

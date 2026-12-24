@@ -126,7 +126,7 @@ const router = createBrowserRouter([
       { path: '*', element: <NoMatch /> }
     ]
   }
-])
+], { basename: import.meta.env.BASE_URL })
 
 const App = () => <RouterProvider router={router} />
 

@@ -381,3 +381,46 @@
   stroke-width: 1.2;
   stroke-dasharray: 2.4 3;
 }
+
+/* Notice of the static demo */
+.ds-demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-16);
+  background: var(--brand-accent);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-bodysmall);
+}
+
+.ds-demo-bar a,
+.ds-demo-bar button {
+  padding: var(--space-4) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ds-demo-bar--compact {
+  gap: 0 var(--space-12);
+  margin: 0 var(--space-16);
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-control);
+}
+
+@media only screen and (width < 768px) {
+  .ds-demo-bar--compact {
+    margin: 0 var(--space-4);
+    font-size: var(--font-size-caption);
+  }
+
+  .ds-demo-bar--compact > :is(a, button) {
+    display: none;
+  }
+}

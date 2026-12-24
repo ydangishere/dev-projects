@@ -8,6 +8,7 @@ import { PayPalProvider } from '@/context/PayPalContext'
 import { SettingProvider } from '@/context/SettingContext'
 import { init as initGA } from '@/utils/ga4'
 import ScrollToTop from '@/components/ScrollToTop'
+import DemoBar from '@/components/DemoBar'
 import NProgressIndicator from '@/components/NProgressIndicator'
 import { strings as flowStrings } from '@/lang/flow'
 import ErrorBoundary from '@/components/ErrorBoundary'
@@ -61,6 +62,7 @@ const AppLayout = () => {
                 <ScrollToTop />
                 <div className="app">
                   <a href="#main" className="bk-skip">{flowStrings.SKIP_TO_CONTENT}</a>
+                  {import.meta.env.VITE_DEMO === 'true' && <DemoBar />}
                   <Suspense fallback={<NProgressIndicator />}>
                     <Header />
                     <Outlet />
@@ -107,7 +109,7 @@ const router = createBrowserRouter([
       { path: '*', element: <NoMatch /> }
     ]
   }
-])
+], { basename: import.meta.env.BASE_URL })
 
 const App = () => <RouterProvider router={router} />
 

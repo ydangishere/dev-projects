@@ -4,6 +4,12 @@ import * as langHelper from '@/utils/langHelper'
 // Strings of the Foundation screens. English comes first: it is the fallback of the languages not translated here.
 const strings = new LocalizedStrings({
   en: {
+    DEMO: 'Demo.',
+    DEMO_SHORT: 'Demo, sample data',
+    DEMO_TEXT: 'Sample data kept in your browser: no real booking, payment or email. Do not enter personal information.',
+    DEMO_ACCOUNT: 'Sample account:',
+    DEMO_OTHER_APP: 'Customer site',
+    DEMO_RESET: 'Reset the demo',
     MENU: 'Menu',
     ACCOUNT: 'Account',
     NOTIFICATIONS: 'Notifications',
@@ -84,6 +90,12 @@ const strings = new LocalizedStrings({
     PRICING_ACTION: 'Set car prices',
   },
   vi: {
+    DEMO: 'Bản demo.',
+    DEMO_SHORT: 'Bản demo, dữ liệu mẫu',
+    DEMO_TEXT: 'Dữ liệu mẫu, chỉ lưu trong trình duyệt của bạn: không đặt xe, thanh toán hay gửi email thật. Đừng nhập thông tin cá nhân.',
+    DEMO_ACCOUNT: 'Tài khoản mẫu:',
+    DEMO_OTHER_APP: 'Trang khách',
+    DEMO_RESET: 'Làm mới dữ liệu',
     MENU: 'Menu',
     ACCOUNT: 'Tài khoản',
     NOTIFICATIONS: 'Thông báo',

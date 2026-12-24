@@ -9,6 +9,8 @@ export default ({ mode }: { mode: string }) => {
   process.env = { ...process.env, ...loadEnv(mode, process.cwd(), '') }
 
   return defineConfig({
+    base: process.env.VITE_BASE || '/', // Sub-path of the static demo
+
     plugins: [
       react(),
       babelPlugin({
@@ -39,6 +41,7 @@ export default ({ mode }: { mode: string }) => {
         ':bookcars-helper': path.resolve(__dirname, '../packages/bookcars-helper'),
         ':disable-react-devtools': path.resolve(__dirname, '../packages/disable-react-devtools'),
         ':currency-converter': path.resolve(__dirname, '../packages/currency-converter'),
+        ':demo-api': path.resolve(__dirname, '../packages/demo-api'),
         ':design-system': path.resolve(__dirname, '../packages/design-system'),
         ':reactjs-social-login': path.resolve(__dirname, '../packages/reactjs-social-login'),
       },
