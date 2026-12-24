@@ -1,0 +1,24 @@
+{
+  "name": "design-system",
+  "version": "1.0.0",
+  "description": "Independent, Vexere-inspired design tokens, MUI theme options and UI components shared by the customer site and the admin panel. Not an official Vexere design system.",
+  "type": "module",
+  "private": true,
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "scripts": {
+    "build": "tsc --build",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.2.5"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "react": "^19.3.1",
+    "typescript": "^6.0.3"
+  }
+}

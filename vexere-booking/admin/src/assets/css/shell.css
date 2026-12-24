@@ -1,0 +1,304 @@
+/* Shell and Foundation screens of the dashboard. Values come from the design tokens. */
+.bk-skip {
+  position: fixed;
+  left: var(--space-8);
+  top: -100px;
+  z-index: 2000;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+
+.bk-skip:focus {
+  top: var(--space-8);
+}
+
+.bk-header {
+  border-bottom: 1px solid var(--color-border) !important;
+}
+
+.bk-logo {
+  font-size: var(--font-size-h4);
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--brand-primary);
+}
+
+.bk-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-left: auto;
+}
+
+.bk-sidebar {
+  display: none;
+}
+
+.bk-nav {
+  box-sizing: border-box;
+  width: var(--sidebar-width);
+  padding: var(--space-12);
+}
+
+.bk-nav h2 {
+  margin: var(--space-12) var(--space-12) var(--space-4);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.bk-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bk-nav a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: var(--control-height);
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-bodysmall);
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--color-text-primary);
+}
+
+.bk-nav a:hover {
+  background: var(--color-surface-subtle);
+}
+
+.bk-nav a.active {
+  background: var(--color-action-tint);
+  color: var(--color-action-pressed);
+}
+
+.bk-nav svg {
+  font-size: 20px;
+  color: var(--color-text-secondary);
+}
+
+.bk-nav a.active svg {
+  color: inherit;
+}
+
+.bk-nav__tag {
+  margin-left: auto;
+  padding: 0 var(--space-8);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-caption);
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+}
+
+.bk-nav a > span {
+  white-space: nowrap;
+}
+
+.bk-sidebar .bk-nav {
+  width: 100%;
+}
+
+@media only screen and (width >= 1024px) {
+  .bk-sidebar {
+    display: block;
+    position: fixed;
+    top: var(--header-height);
+    bottom: 0;
+    left: 0;
+    z-index: 1100;
+    box-sizing: border-box;
+    width: var(--sidebar-width);
+    overflow-y: auto;
+    border-right: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .bk-header .bk-header__burger {
+    display: none;
+  }
+
+  .bk-shell .content {
+    margin-left: var(--sidebar-width);
+  }
+
+  /* These pages fill the window with absolute positioning */
+  .bk-shell .content > :is(.bookings, .scheduler, .users, .car, .user, .notifications) {
+    left: var(--sidebar-width);
+  }
+}
+
+/* The titles of the older forms use capitalized words */
+.content h1 {
+  text-transform: none !important;
+}
+
+/* Pages ------------------------------------------------------------------- */
+.bk-page {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-24);
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: var(--space-24) var(--gutter) var(--space-64);
+}
+
+.bk-page a:not(.MuiButton-root) {
+  color: var(--color-action-primary);
+}
+
+.bk-muted {
+  margin: 0 0 var(--space-12);
+  font-size: var(--font-size-bodysmall);
+  color: var(--color-text-secondary);
+}
+
+/* Relative: keeps the visually hidden labels inside the scroll area */
+.bk-table-wrap {
+  position: relative;
+  overflow-x: auto;
+}
+
+.bk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-bodysmall);
+}
+
+.bk-table th,
+.bk-table td {
+  padding: var(--space-12) var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  font-weight: 400;
+}
+
+.bk-table thead th {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+}
+
+.bk-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.bk-table .bk-num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.bk-report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: var(--space-24);
+  align-items: start;
+}
+
+/* Bookings ---------------------------------------------------------------- */
+div.bk-bookings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-24) var(--gutter) var(--space-16);
+}
+
+.bk-toolbar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.bk-toolbar__search {
+  grid-column: span 2;
+}
+
+.bk-toolbar .MuiPickersTextField-root {
+  width: 100%;
+}
+
+.bk-grid {
+  position: relative;
+  flex: 1;
+}
+
+@media only screen and (width <= 480px) {
+  .bk-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bk-toolbar__search {
+    grid-column: auto;
+  }
+}
+
+@media only screen and (width <= 960px) {
+  .bk-grid .bs-list {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* Older pages have fixed widths: keep them inside the window */
+.content :is(.booking-form, .settings-form, .settings-net, .pricing-plans, .pricing-plan, .car-form, .supplier-form, .user-form) {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.content section.car-list article {
+  box-sizing: border-box;
+  max-width: calc(100% - 20px);
+}
+
+@media only screen and (width >= 960px) {
+  .content section.car-list article div.car-info {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.scheduler .rs__view_navigator,
+.scheduler .rs__view_navigator > div {
+  flex-wrap: wrap;
+}
+
+.content div.cars div.col-2 {
+  min-width: 0;
+}
+
+.content div.cars section.car-list {
+  width: 100%;
+}
+
+.bk-header__actions .MuiButton-root {
+  white-space: nowrap;
+}
+
+/* The date and view navigators share one row, which is too wide for a phone */
+.scheduler :has(> .rs__view_navigator) {
+  flex-wrap: wrap;
+}
+
+@media only screen and (width <= 960px) {
+  .scheduler .col-2 {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+.content div.booking div.col-2 {
+  min-width: 0;
+}
+
+.content div.booking section.car-list {
+  width: 100%;
+}

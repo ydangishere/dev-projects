@@ -1,0 +1,64 @@
+li.bs-s {
+  padding: 7px;
+  text-align: center;
+  font-weight: 200;
+  color: var(--color-text-inverse);
+  margin: 1px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.bs-s:hover {
+  opacity: 0.93;
+}
+
+.bs-s-void,
+.bs-s-void:hover {
+  background: var(--color-border) !important;
+  color: var(--color-text-secondary) !important;
+}
+
+.bs-s-pending,
+.bs-s-pending:hover {
+  background: var(--color-warning-tint) !important;
+  color: var(--color-warning) !important;
+}
+
+.bs-s-deposit,
+.bs-s-deposit:hover {
+  background: var(--color-action-tint);
+  color: var(--color-action-pressed);
+}
+
+.bs-s-paid,
+.bs-s-paid:hover {
+  background: var(--color-success-tint) !important;
+  color: var(--color-success) !important;
+}
+
+.bs-s-paidinfull,
+.bs-s-paidinfull:hover {
+  background: var(--color-success-tint);
+  color: var(--color-success);
+}
+
+.bs-s-reserved,
+.bs-s-reserved:hover {
+  background: var(--color-success-tint);
+  color: var(--color-success);
+}
+
+.bs-s-cancelled,
+.bs-s-cancelled:hover {
+  background: var(--color-danger-tint) !important;
+  color: var(--color-danger) !important;
+}
+
+.bs-s-sv {
+  display: inherit;
+  text-align: center;
+  font-weight: 200;
+  padding: 3px;
+  opacity: 0.93;
+}

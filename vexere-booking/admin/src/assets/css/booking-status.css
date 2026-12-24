@@ -1,0 +1,88 @@
+div.booking-status {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+div.booking-status .bs-icon {
+  max-width: 18px;
+  max-height: 18px;
+  margin-right: 2px;
+}
+
+div.booking-status span.bs {
+  padding: 3px;
+  min-width: 108px;
+  text-align: center;
+  color: var(--color-text-inverse);
+  display: inline-flex;
+  height: 22px;
+  font-size: 12px;
+  font-weight: 400;
+  justify-content: center;
+  align-items: center;
+  border-radius: 18px;
+}
+
+div.booking-status span.bs-void {
+  background: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+div.booking-status .bs-icon-void {
+  color: var(--color-text-secondary);
+}
+
+div.booking-status span.bs-pending {
+  background: var(--color-warning-tint);
+  color: var(--color-warning);
+}
+
+div.booking-status .bs-icon-pending {
+  color: var(--color-warning);
+}
+
+div.booking-status span.bs-deposit {
+  background: var(--color-action-tint);
+  color: var(--color-action-pressed);
+}
+
+div.booking-status .bs-icon-deposit {
+  color: var(--color-success);
+}
+
+div.booking-status span.bs-paid {
+  background: var(--color-success-tint);
+  color: var(--color-success);
+}
+
+div.booking-status .bs-icon-paid {
+  color: var(--color-success);
+}
+
+div.booking-status span.bs-paidinfull {
+  background: var(--color-success-tint);
+  color: var(--color-success);
+}
+
+div.booking-status .bs-icon-paidinfull {
+  color: var(--color-success);
+}
+
+div.booking-status span.bs-reserved {
+  background: var(--color-success-tint);
+  color: var(--color-success);
+}
+
+div.booking-status .bs-icon-reserved {
+  color: var(--color-action-primary);
+}
+
+div.booking-status span.bs-cancelled {
+  background: var(--color-danger-tint);
+  color: var(--color-danger);
+}
+
+div.booking-status .bs-icon-cancelled {
+  color: var(--color-danger);
+}

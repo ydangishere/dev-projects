@@ -1,0 +1,813 @@
+/* Layout of the Foundation screens. Colors, spacing and type come from the design tokens. */
+
+.bk-skip {
+  position: absolute;
+  left: var(--space-8);
+  top: -100px;
+  z-index: 2000;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+
+.bk-skip:focus {
+  top: var(--space-8);
+}
+
+.bk-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--content-max-width) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: var(--space-24) var(--gutter) var(--space-64);
+}
+
+main.content {
+  background: var(--color-canvas);
+}
+
+.bk-page p {
+  margin: 0;
+}
+
+.bk-page .ds-card > h2 {
+  margin-bottom: var(--space-12);
+}
+
+.bk-page h2,
+.bk-page h3 {
+  margin: 0;
+}
+
+.bk-page a:not(.MuiButton-root),
+.bk-footer a {
+  color: var(--color-action-primary);
+}
+
+.bk-title {
+  margin: 0;
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+  outline: none;
+}
+
+.bk-muted {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-bodysmall);
+}
+
+.bk-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+}
+
+.bk-plain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bk-narrow {
+  max-width: 720px;
+  margin: var(--space-24) auto 0;
+}
+
+.bk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.bk-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+}
+
+.bk-list {
+  margin: 0;
+  padding-left: var(--space-24);
+}
+
+.bk-pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-24);
+}
+
+.bk-page .ds-stepper {
+  margin-bottom: var(--space-24);
+}
+
+/* Two columns ------------------------------------------------------------ */
+.bk-columns {
+  display: grid;
+  gap: var(--space-24);
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media only screen and (width >= 1024px) {
+  .bk-columns--filters {
+    grid-template-columns: 264px minmax(0, 1fr);
+  }
+
+  .bk-columns--summary {
+    grid-template-columns: minmax(0, 1fr) 380px;
+  }
+
+  .bk-sticky {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-16));
+  }
+}
+
+/* Header ----------------------------------------------------------------- */
+.bk-header {
+  border-bottom: 1px solid var(--color-border) !important;
+}
+
+.bk-header__bar {
+  box-sizing: border-box;
+  gap: var(--space-8);
+  width: 100%;
+  max-width: calc(var(--content-max-width) + 2 * var(--gutter));
+  min-height: var(--header-height) !important;
+  margin: 0 auto;
+  padding: 0 var(--gutter) !important;
+}
+
+.bk-logo {
+  font-size: var(--font-size-h4);
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--brand-primary);
+}
+
+.bk-header__nav {
+  display: none;
+  gap: var(--space-4);
+  margin-left: var(--space-24);
+}
+
+.bk-header__nav a {
+  display: inline-flex;
+  align-items: center;
+  height: var(--header-height);
+  box-sizing: border-box;
+  padding: 0 var(--space-12);
+  border-bottom: 3px solid transparent;
+  border-top: 3px solid transparent;
+  font-size: var(--font-size-bodysmall);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+}
+
+.bk-header__nav a:hover {
+  color: var(--color-action-primary);
+}
+
+.bk-header__nav a.active {
+  border-bottom-color: var(--color-action-primary);
+  color: var(--color-action-primary);
+}
+
+.bk-header__actions {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+/* Also available in the menu */
+@media only screen and (width < 480px) {
+  .bk-header .bk-header__currency {
+    display: none;
+  }
+}
+
+.bk-header__guest {
+  display: none;
+  gap: var(--space-8);
+  margin-left: var(--space-8);
+}
+
+.bk-header__guest .MuiButton-root {
+  white-space: nowrap;
+}
+
+@media only screen and (width >= 1024px) {
+  .bk-header__nav,
+  .bk-header__guest {
+    display: flex;
+  }
+
+  .bk-header .bk-header__burger {
+    display: none;
+  }
+}
+
+/* Footer ----------------------------------------------------------------- */
+.bk-footer {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--font-size-bodysmall);
+}
+
+.bk-footer__inner {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-32);
+  max-width: calc(var(--content-max-width) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: var(--space-40) var(--gutter);
+}
+
+.bk-footer h1,
+.bk-footer h2 {
+  margin: 0 0 var(--space-8);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+.bk-footer p {
+  margin: var(--space-8) 0;
+  color: var(--color-text-secondary);
+}
+
+.bk-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bk-footer li a {
+  display: inline-block;
+  padding: var(--space-8) 0;
+  text-decoration: none;
+  color: var(--color-text-primary);
+}
+
+.bk-footer li a:hover {
+  text-decoration: underline;
+}
+
+.bk-footer__name {
+  font-size: var(--font-size-h4);
+  color: var(--brand-primary);
+}
+
+.bk-footer .bk-footer__copyright {
+  margin: 0;
+  padding: var(--space-16) var(--gutter);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.bk-footer form.newsletter-form div.form {
+  flex-wrap: wrap;
+}
+
+/* Home ------------------------------------------------------------------- */
+.bk-hero {
+  background: var(--brand-primary);
+  color: var(--color-text-inverse);
+}
+
+.bk-hero__inner {
+  box-sizing: border-box;
+  max-width: calc(var(--content-max-width) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: var(--space-64) var(--gutter);
+}
+
+.bk-hero h1 {
+  margin: 0;
+  font-size: var(--font-size-h1);
+  font-weight: 700;
+}
+
+.bk-hero__inner > p {
+  margin: var(--space-8) 0 var(--space-32);
+}
+
+.bk-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-64);
+  padding-top: var(--space-48);
+}
+
+.bk-home h2 {
+  margin-bottom: var(--space-8);
+  font-size: var(--font-size-h2);
+}
+
+.bk-home h3 {
+  font-size: var(--font-size-body);
+}
+
+.bk-reasons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--space-24);
+  margin: var(--space-16) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bk-reasons li {
+  display: flex;
+  gap: var(--space-12);
+}
+
+.bk-reasons svg {
+  color: var(--color-action-primary);
+}
+
+.bk-reasons p {
+  color: var(--color-text-secondary);
+}
+
+.bk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: var(--space-16) 0;
+}
+
+.bk-map {
+  overflow: hidden;
+  height: 420px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+}
+
+.bk-map .map {
+  min-height: 0;
+}
+
+/* Keeps the panes of the map below the sticky header */
+.bk-map,
+.locations .map {
+  isolation: isolate;
+}
+
+.bk-ranges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-16);
+  margin-top: var(--space-16);
+}
+
+.bk-ranges article {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.bk-ranges img {
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+}
+
+/* Search form ------------------------------------------------------------ */
+.bk-search-box {
+  padding: var(--space-16);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  container-type: inline-size;
+}
+
+.bk-search-box--plain,
+.bk-search-box--narrow {
+  padding: var(--space-8) 0 0;
+}
+
+.bk-search-range {
+  margin: 0 0 var(--space-12);
+  font-weight: 600;
+}
+
+.bk-search-box form.home-search-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: start;
+  max-width: none;
+}
+
+.bk-search-box form.home-search-form > .MuiFormControl-root {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.bk-search-box form.home-search-form .drop-off-location > .multiple-select,
+.bk-search-box form.home-search-form .MuiPickersTextField-root {
+  width: 100%;
+}
+
+.bk-search-box form.home-search-form .btn-search,
+.bk-search-box form.home-search-form .btn-cancel {
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+.bk-search-box form.home-search-form .chk-same-location {
+  font-size: var(--font-size-bodysmall);
+}
+
+/* Reading order on small screens: the drop-off choice belongs to the locations, the button comes last */
+.bk-search-box .pickup-location { order: 1; }
+.bk-search-box .chk-same-location { order: 2; }
+.bk-search-box .drop-off-location { order: 3; }
+.bk-search-box .from { order: 4; }
+.bk-search-box .to { order: 5; }
+.bk-search-box .btn-search { order: 6; }
+.bk-search-box .btn-cancel { order: 7; }
+
+@container (width >= 860px) {
+  .bk-search-box form.home-search-form {
+    grid-template-columns: 1.4fr 1fr 1fr 150px;
+  }
+
+  .bk-search-box .from { order: 1; }
+  .bk-search-box .to { order: 1; }
+  .bk-search-box .btn-search { order: 1; }
+  .bk-search-box .drop-off-location { order: 2; }
+}
+
+/* Results ---------------------------------------------------------------- */
+.bk-search-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  margin-bottom: var(--space-24);
+}
+
+.bk-search-summary h1 {
+  margin: 0;
+  font-size: var(--font-size-h3);
+}
+
+.bk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+  margin-bottom: var(--space-16);
+}
+
+.bk-toolbar p {
+  flex: 1 1 100%;
+  font-weight: 600;
+}
+
+.bk-toolbar .MuiTextField-root {
+  min-width: 200px;
+}
+
+.bk-filters-aside {
+  display: none;
+}
+
+@media only screen and (width >= 1024px) {
+  .bk-filters-aside {
+    display: block;
+    padding: var(--space-16);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+
+  .bk-toolbar .bk-filters-button {
+    display: none;
+  }
+
+  .bk-toolbar p {
+    flex: 1;
+  }
+}
+
+.bk-filters-aside h2,
+.bk-sheet h2 {
+  margin: 0 0 var(--space-12);
+  font-size: var(--font-size-h4);
+}
+
+.bk-filter {
+  margin: 0;
+  padding: var(--space-16) 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bk-filter:last-child {
+  border-bottom: 0;
+}
+
+.bk-filter legend {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--space-4);
+  font-weight: 600;
+}
+
+.bk-filter legend + * {
+  clear: both;
+}
+
+.bk-filter .MuiFormControlLabel-label {
+  font-size: var(--font-size-bodysmall);
+}
+
+.bk-sheet {
+  max-height: 88vh !important;
+  border-radius: var(--radius-dialog) var(--radius-dialog) 0 0 !important;
+}
+
+.bk-sheet__body {
+  overflow-y: auto;
+  padding: var(--space-24) var(--space-16) var(--space-8);
+}
+
+.bk-sheet__footer {
+  padding: var(--space-12) var(--space-16);
+  border-top: 1px solid var(--color-border);
+}
+
+.bk-listing {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.bk-listing h2,
+.bk-booking h2 {
+  font-size: var(--font-size-h4);
+}
+
+.bk-listing__img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+}
+
+.bk-listing__body {
+  display: grid;
+  gap: var(--space-8);
+  align-content: start;
+}
+
+.bk-listing__price {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-4);
+}
+
+.bk-listing__price strong {
+  font-size: var(--font-size-h3);
+  font-variant-numeric: tabular-nums;
+}
+
+.bk-listing__price .MuiButton-root {
+  margin-top: var(--space-8);
+}
+
+@media only screen and (width >= 768px) {
+  .bk-listing {
+    grid-template-columns: 200px minmax(0, 1fr) 170px;
+  }
+
+  .bk-listing__price {
+    justify-content: center;
+    padding-left: var(--space-16);
+    border-left: 1px solid var(--color-border);
+  }
+}
+
+.bk-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-bodysmall);
+}
+
+.bk-specs li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.bk-specs svg {
+  font-size: 18px;
+  color: var(--color-text-secondary);
+}
+
+.bk-terms {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-bodysmall);
+}
+
+/* Listing detail and booking --------------------------------------------- */
+.bk-hero-img {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 34vw, 320px);
+  margin: var(--space-16) 0;
+  object-fit: contain;
+}
+
+.bk-booking {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.bk-booking > div {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.bk-booking img {
+  width: 100%;
+  height: 110px;
+  object-fit: contain;
+}
+
+.bk-booking strong {
+  font-size: var(--font-size-h4);
+  font-variant-numeric: tabular-nums;
+}
+
+@media only screen and (width >= 768px) {
+  .bk-booking {
+    grid-template-columns: 150px minmax(0, 1fr) auto;
+  }
+
+  .bk-booking .bk-booking__end {
+    justify-items: end;
+    align-content: center;
+    gap: var(--space-12);
+  }
+}
+
+/* Checkout --------------------------------------------------------------- */
+.bk-fields {
+  display: grid;
+  gap: var(--space-16);
+}
+
+@media only screen and (width >= 768px) {
+  .bk-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.bk-options {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bk-options li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  min-height: var(--control-height);
+  font-size: var(--font-size-bodysmall);
+}
+
+.bk-options li > span:last-child {
+  text-align: right;
+}
+
+.bk-choice {
+  align-items: flex-start !important;
+  margin: 0 0 var(--space-8) !important;
+  padding: var(--space-8) var(--space-12) var(--space-8) var(--space-4);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+}
+
+.bk-choice:has(input:checked) {
+  border-color: var(--color-action-primary);
+  background: var(--color-action-tint);
+}
+
+.bk-choice .MuiFormControlLabel-label {
+  display: grid;
+  padding-top: var(--space-8);
+}
+
+.bk-edit {
+  margin-top: var(--space-16) !important;
+}
+
+.bk-tos {
+  margin-top: var(--space-16);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Existing pages: remove fixed widths and viewport-high blocks.
+   Their stylesheets load with each page, after this one: main.content makes these rules win. */
+main.content div.signin,
+main.content div.signup,
+main.content div.settings,
+main.content div.forgot-password,
+main.content div.reset-password,
+main.content div.change-password,
+main.content div.activate,
+main.content div.contact {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: var(--space-40) var(--gutter) var(--space-64);
+  transform: none;
+}
+
+main.content div.signin .signin-form,
+main.content div.signup .signup-form,
+main.content div.settings .settings-form,
+main.content div.settings .settings-net,
+main.content div.forgot-password .forgot-password-form,
+main.content div.reset-password .reset-password-form,
+main.content div.change-password .change-password-form,
+main.content div.contact .form {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  padding: var(--space-24);
+}
+
+main.content div.signin .signin-form form {
+  width: 100%;
+}
+
+main.content div.signin .signin-form-title,
+main.content div.signup .signup-form-title,
+main.content div.settings .settings-form-title {
+  margin-top: 0;
+  font-size: var(--font-size-h3);
+  text-transform: none;
+}
+
+main.content div.signin div.signin-buttons {
+  display: flex;
+  flex-flow: row wrap;
+  gap: var(--space-8);
+  float: none;
+}
+
+main.content div.signin div.signin-buttons button {
+  flex: 1 1 140px;
+  margin: 0 !important;
+}
+
+main.content div.settings .settings-form-wrapper,
+main.content div.settings .settings-net-wrapper {
+  margin: 0 0 var(--space-24);
+}
+
+main.content div.faq-list {
+  padding: 0;
+  align-items: stretch;
+}
+
+main.content div.faq-list div.questions {
+  max-width: none;
+  margin: var(--space-16) 0;
+}
+
+main.content div.faq-list .btn-home {
+  align-self: flex-start;
+}
+
+main.content .locations .map {
+  height: 600px;
+  max-height: 70vh;
+  min-height: 0;
+}

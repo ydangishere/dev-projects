@@ -1,0 +1,43 @@
+@import url("@fontsource/be-vietnam-pro/400.css");
+@import url("@fontsource/be-vietnam-pro/500.css");
+@import url("@fontsource/be-vietnam-pro/600.css");
+@import url("@fontsource/be-vietnam-pro/700.css");
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-canvas);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: var(--line-height-tight);
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* MUI inputs draw their own focus border on the wrapper */
+input:focus-visible,
+textarea:focus-visible,
+.MuiSelect-select:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

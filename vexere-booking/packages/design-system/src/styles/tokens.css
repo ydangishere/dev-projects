@@ -1,0 +1,93 @@
+/*
+ * Design tokens of an independent, Vexere-inspired booking kit. NOT official Vexere CSS.
+ *
+ * Provenance
+ * - --brand-*: publicly listed colors reported by a third party (Brandfetch).
+ * - everything else in "Kit tokens": proposed defaults of the kit.
+ * - "Extensions": derived in this repository from the kit tokens; no new hues.
+ *
+ * The kit values must match ../tokens.json (checked by test/tokens.test.mjs).
+ */
+:root {
+  /* Kit tokens: brand */
+  --brand-primary: #0D347D;
+  --brand-accent: #FFD333;
+  --brand-secondary-listed: #C67F53; /* listed publicly, UI role unverified: do not use */
+
+  /* Kit tokens: semantic colors */
+  --color-action-primary: #2469D3;
+  --color-action-hover: #1C56AF;
+  --color-action-pressed: #17468F;
+  --color-text-primary: #15233B;
+  --color-text-secondary: #617085;
+  --color-text-inverse: #FFFFFF;
+  --color-canvas: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F8FAFE;
+  --color-border: #E1E7F0;
+  --color-success: #0A6A49;
+  --color-danger: #9B1D2B;
+  --color-warning: #8C5C03;
+
+  /* Kit tokens: typography */
+  --font-family: "Be Vietnam Pro", Inter, "Noto Sans", sans-serif;
+  --font-size-caption: 12px;
+  --font-size-bodysmall: 14px;
+  --font-size-body: 16px;
+  --font-size-h4: 18px;
+  --font-size-h3: 22px;
+  --font-size-h2: 28px;
+  --font-size-h1: 36px;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+
+  /* Kit tokens: spacing */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  /* Kit tokens: shape, layout, control */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-dialog: 16px;
+  --radius-pill: 999px;
+  --content-max-width: 1200px;
+  --gutter: 24px;
+  --control-height: 44px;
+  --focus-ring: 2px solid var(--color-action-primary);
+
+  /* Extensions: tints of the semantic colors, used behind text of the same color */
+  --color-action-tint: color-mix(in srgb, var(--color-action-primary) 9%, var(--color-surface));
+  --color-success-tint: color-mix(in srgb, var(--color-success) 10%, var(--color-surface));
+  --color-danger-tint: color-mix(in srgb, var(--color-danger) 8%, var(--color-surface));
+  --color-warning-tint: color-mix(in srgb, var(--color-warning) 11%, var(--color-surface));
+  --color-neutral-tint: color-mix(in srgb, var(--color-text-secondary) 11%, var(--color-surface));
+
+  /* Extension: form controls need 3:1 against the surface (WCAG 1.4.11), --color-border does not reach it */
+  --color-border-control: color-mix(in srgb, var(--color-text-secondary) 82%, var(--color-surface));
+  --color-text-disabled: color-mix(in srgb, var(--color-text-secondary) 70%, var(--color-surface));
+
+  /* Extensions: elevation */
+  --shadow-raised: 0 1px 2px color-mix(in srgb, var(--brand-primary) 8%, transparent);
+  --shadow-overlay: 0 8px 28px color-mix(in srgb, var(--brand-primary) 16%, transparent);
+
+  /* Extensions: application shell */
+  --header-height: 64px;
+  --sidebar-width: 248px;
+}
+
+/* Breakpoints: mobile <=767px, tablet 768-1023px, desktop >=1024px, wide >=1440px */
+@media only screen and (width <= 767px) {
+  :root {
+    --gutter: 16px;
+    --font-size-h1: 28px;
+    --font-size-h2: 22px;
+    --font-size-h3: 18px;
+  }
+}
