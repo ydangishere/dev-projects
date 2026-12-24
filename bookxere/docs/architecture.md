@@ -1,6 +1,6 @@
 # Kiến trúc
 
-`vexere-booking` là sản phẩm nghiên cứu độc lập, lấy cảm hứng từ Vexere và dựng trên [BookCars](https://github.com/aelassas/bookcars) (MIT). Đây không phải sản phẩm chính thức của Vexere. Phase 1 giữ nguyên framework và nghiệp vụ thuê xe của BookCars.
+`bookxere` là sản phẩm nghiên cứu độc lập, lấy cảm hứng từ Vexere và dựng trên [BookCars](https://github.com/aelassas/bookcars) (MIT). Đây không phải sản phẩm chính thức của Vexere. Phase 1 giữ nguyên framework và nghiệp vụ thuê xe của BookCars.
 
 ## Các thành phần
 
