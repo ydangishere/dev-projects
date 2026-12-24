@@ -12,7 +12,7 @@ Dữ liệu và tài khoản trong script seed đều là mẫu, chỉ dùng tr�
 
 ---
 
-Phần dưới là README gốc của BookCars.
+Phần dưới chỉnh từ README gốc của BookCars. Huy hiệu, ảnh bìa, link tài liệu, live demo, app Android và mục ủng hộ đều là của dự án gốc.
 
 [![build](https://github.com/aelassas/bookcars/actions/workflows/build.yml/badge.svg)](https://github.com/aelassas/bookcars/actions/workflows/build.yml) 
 [![test](https://github.com/aelassas/bookcars/actions/workflows/test.yml/badge.svg)](https://github.com/aelassas/bookcars/actions/workflows/test.yml) 
@@ -39,21 +39,21 @@ https://github.com/user-attachments/assets/01afc5ec-3c0a-47b9-a4e1-3b8888b2a695
 
 [![](https://bookcars.github.io/content/cover-1.png)](https://bookcars.wexdev.com/)
 
-## BookCars
+## BookXere
 
-BookCars is an open-source, cross-platform car rental platform. It includes an admin panel for managing fleets and bookings, a responsive web frontend, and a native mobile app for Android and iOS, so customers can rent cars from any device.
+BookXere is an open-source, cross-platform car rental platform. It includes an admin panel for managing fleets and bookings, a responsive web frontend, and a native mobile app for Android and iOS, so customers can rent cars from any device.
 
-BookCars supports both single-supplier and multi-supplier modes. Suppliers manage their own fleets and bookings through a dedicated admin panel, with a vehicle scheduler, [supplier contracts](https://github.com/aelassas/bookcars/wiki/Supplier-Contracts), search result limits, and an [automatic notification system](https://github.com/aelassas/bookcars/wiki/Auto%E2%80%90Notification-System). Each new supplier receives an email prompting them to create their account and gain access to the system. Admins can manage suppliers, cars, countries, locations, parking spots, customers, bookings, and payments.
+BookXere supports both single-supplier and multi-supplier modes. Suppliers manage their own fleets and bookings through a dedicated admin panel, with a vehicle scheduler, [supplier contracts](https://github.com/aelassas/bookcars/wiki/Supplier-Contracts), search result limits, and an [automatic notification system](https://github.com/aelassas/bookcars/wiki/Auto%E2%80%90Notification-System). Each new supplier receives an email prompting them to create their account and gain access to the system. Admins can manage suppliers, cars, countries, locations, parking spots, customers, bookings, and payments.
 
 Pricing is flexible. Each car can have hourly, daily, bi-weekly, weekly, and monthly rates, discounted prices, [date-based price rates](https://github.com/aelassas/bookcars/wiki/Price-Calculation#date-based-price-rates), and a supplier [price change rate](https://github.com/aelassas/bookcars/wiki/Price-Calculation#price-change-rate), all combined by a [dynamic price calculation](https://github.com/aelassas/bookcars/wiki/Price-Calculation). Admins can also configure [rental date and time constraints](https://github.com/aelassas/bookcars/wiki/Rental-Date-and-Time-Constraints), such as the minimum notice before pick-up, the minimum rental duration, the allowed pick-up and drop-off hours, and a minimum number of rental days per supplier. [Car availability is flexible too](https://github.com/aelassas/bookcars/wiki/FAQ#how-to-automatically-prevent-a-car-from-being-booked-multiple-times-when-its-already-booked): a car can be blocked automatically after a successful payment, or stay available for overlapping bookings.
 
 Locations are [hierarchical](https://github.com/aelassas/bookcars/wiki/Locations), with countries, nested child locations, parking spots, and a map display.
 
-BookCars comes with built-in support for the [Stripe and PayPal payment gateways](https://github.com/aelassas/bookcars/wiki/Payment-Gateways), allowing you to choose the one best suited for your country or business model. If Stripe isn't available in your region, PayPal serves as a secure and reliable alternative. Customers can pay by credit card, PayPal, Google Pay, Apple Pay, or Link, pay in full, pay a deposit, or pay at the counter.
+BookXere comes with built-in support for the [Stripe and PayPal payment gateways](https://github.com/aelassas/bookcars/wiki/Payment-Gateways), allowing you to choose the one best suited for your country or business model. If Stripe isn't available in your region, PayPal serves as a secure and reliable alternative. Customers can pay by credit card, PayPal, Google Pay, Apple Pay, or Link, pay in full, pay a deposit, or pay at the counter.
 
 Customers can register through the web frontend or mobile app, or sign in with email, Google, Facebook, or Apple. They can search for available cars by pickup and drop-off locations and times, choose a car, and complete the checkout process in a few clicks.
 
-BookCars supports 8 languages (English, French, Spanish, German, Portuguese, Italian, Chinese, and Japanese) and [134 currencies](https://github.com/aelassas/bookcars/wiki/Add-New-Currency), and you can [add a new language](https://github.com/aelassas/bookcars/wiki/Add-New-Language) by following the guide. The platform is protected against common web attacks (XSS, CSRF, MITM, and DDoS) and secured with JWT authentication, HttpOnly cookies, TLS encryption, Redis-backed rate limiting, Google reCAPTCHA on public forms, and request validation. It includes error monitoring with [Sentry](https://github.com/aelassas/bookcars/wiki/Setup-Sentry), and is easy to deploy with [Docker](https://github.com/aelassas/bookcars/wiki/Installing-(Docker)).
+BookXere supports 8 languages (English, French, Spanish, German, Portuguese, Italian, Chinese, and Japanese) and [134 currencies](https://github.com/aelassas/bookcars/wiki/Add-New-Currency), and you can [add a new language](https://github.com/aelassas/bookcars/wiki/Add-New-Language) by following the guide. The platform is protected against common web attacks (XSS, CSRF, MITM, and DDoS) and secured with JWT authentication, HttpOnly cookies, TLS encryption, Redis-backed rate limiting, Google reCAPTCHA on public forms, and request validation. It includes error monitoring with [Sentry](https://github.com/aelassas/bookcars/wiki/Setup-Sentry), and is easy to deploy with [Docker](https://github.com/aelassas/bookcars/wiki/Installing-(Docker)).
 
 ## Quick Links
 * [Overview](https://github.com/aelassas/bookcars/wiki/Overview)  
