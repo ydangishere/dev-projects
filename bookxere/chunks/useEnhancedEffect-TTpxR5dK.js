@@ -1,0 +1,1 @@
+import{ht as t}from"./UserContext-DSHXWzXZ.js";import{l as e}from"./getActiveElement-DUtoycDV.js";function r(t,e=166){let r;function o(...o){clearTimeout(r),r=setTimeout(()=>{t.apply(this,o)},e)}return o.clear=()=>{clearTimeout(r)},o}var o=e,a=t;export{o as n,r,a as t};

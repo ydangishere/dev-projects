@@ -1,0 +1,1 @@
+import{i as t}from"./master-C5qTESr1.js";import{it as o}from"./UserContext-DSHXWzXZ.js";var s=(s,e)=>{o.GOOGLE_ANALYTICS_ENABLED?(t.default||t).event(s,e):o.isProduction||console.debug("[analytics]",s,e)};export{s as t};

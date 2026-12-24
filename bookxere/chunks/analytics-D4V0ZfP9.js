@@ -1,1 +1,0 @@
-import{i as t}from"./master-QCN8DFO3.js";import{it as o}from"./UserContext-BpAMEEZy.js";var s=(s,e)=>{o.GOOGLE_ANALYTICS_ENABLED?(t.default||t).event(s,e):o.isProduction||console.debug("[analytics]",s,e)};export{s as t};

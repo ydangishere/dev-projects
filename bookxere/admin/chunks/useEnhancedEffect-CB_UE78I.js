@@ -1,1 +1,0 @@
-import{tt as t}from"./UserContext-yGhrGtCj.js";import{i as e}from"./getActiveElement-Dj79kQga.js";function r(t,e=166){let r;function o(...o){clearTimeout(r),r=setTimeout(()=>{t.apply(this,o)},e)}return o.clear=()=>{clearTimeout(r)},o}var o=e,a=t;export{o as n,r,a as t};

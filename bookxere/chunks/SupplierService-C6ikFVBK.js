@@ -1,0 +1,1 @@
+import{nt as t}from"./UserContext-DSHXWzXZ.js";var a=()=>t.get("/api/all-suppliers",{withCredentials:!0}).then(t=>t.data);export{a as t};

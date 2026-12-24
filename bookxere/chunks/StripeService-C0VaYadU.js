@@ -1,0 +1,1 @@
+import{nt as t}from"./UserContext-DSHXWzXZ.js";var s=s=>t.post("/api/create-checkout-session",s).then(t=>t.data),e=s=>t.post(`/api/check-checkout-session/${s}`,null).then(t=>t.status);export{s as n,e as t};

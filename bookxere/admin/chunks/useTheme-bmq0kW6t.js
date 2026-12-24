@@ -1,1 +1,0 @@
-import{r}from"./rolldown-runtime-BlsbPO0-.js";import{it as t,yt as o}from"./UserContext-yGhrGtCj.js";import{u as n}from"./router-Bnj08gJP.js";var s=r(n());function e(r=null){const t=s.useContext(o);return t&&(n=t,0!==Object.keys(n).length)?t:r;var n}var a=t();function u(r=a){return e(r)}export{e as n,u as t};

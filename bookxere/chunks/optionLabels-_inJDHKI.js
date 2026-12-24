@@ -1,0 +1,1 @@
+import{y as a}from"./UserContext-DSHXWzXZ.js";var e=()=>({cancellation:a.CANCELLATION,amendments:a.AMENDMENTS,theftProtection:a.THEFT_PROTECTION,collisionDamageWaiver:a.COLLISION_DAMAGE_WAVER,fullInsurance:a.FULL_INSURANCE,additionalDriver:a.ADDITIONAL_DRIVER});export{e as t};

@@ -1,0 +1,1 @@
+import{t as r}from"./createSvgIcon-DIUsLWBG.js";import{n as a}from"./vendor-CKsnz3ZA.js";var o=r((0,a().jsx)("path",{d:"M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z"}),"Flag");export{o as t};

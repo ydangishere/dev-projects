@@ -1,1 +1,0 @@
-import{F as t,nt as a}from"./UserContext-BpAMEEZy.js";var e=(t,e,n)=>a.post(`/api/frontend-cars/${e}/${n}`,t).then(t=>t.data),n=e=>a.get(`/api/car/${encodeURIComponent(e)}/${t()}`).then(t=>t.data);export{e as n,n as t};
