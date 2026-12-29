@@ -2,6 +2,12 @@
 
 Ứng dụng web giúp bác sĩ đi trọn một ca khám trên cùng một chỗ: lịch hẹn → xem hồ sơ → khám → ghi bệnh án → kế hoạch điều trị → tái khám. AI chạy trên máy, tóm tắt hồ sơ kèm nguồn để bác sĩ duyệt.
 
+## ▶️ [Bấm vào đây để mở demo](https://ydangishere.github.io/dev-projects/medic-demo/)
+
+Mở được ngay trên trình duyệt, không cần cài. Nên dùng máy tính hoặc máy tính bảng.
+
+**Bản online dùng AI giả lập:** khung tóm tắt chỉ chép lại bản ghi để cho thấy cách duyệt, có nhãn *Simulated AI output*. Muốn xem AI thật thì [chạy trên máy](#cài-và-chạy) với Ollama. Những gì nhập vào chỉ nằm trong trình duyệt của người xem.
+
 > **Bản demo, không phải thiết bị y tế.** Toàn bộ bệnh nhân là giả. **Không nhập thông tin bệnh nhân thật**: app chưa có đăng nhập, phân quyền hay mã hóa.
 
 [English](README.en.md) · [Kết quả đánh giá](docs/evaluation.md) · [Design guide](docs/design-guide.md) · [Design system PDF](artifacts/care-concept-design-system.pdf)
@@ -228,6 +234,7 @@ App chạy hoàn toàn trong trình duyệt: `MockClient` của Medplum đóng v
 | `npm run check:flow` | Chạy trọn ca khám trên Chrome. Cần bật dev server. Thêm `-- --no-model` nếu không có Ollama |
 | `npm run check:ui` | Kiểm tra trang design system. Cần bật dev server |
 | `npm run eval:ai` | Chấm điểm AI |
+| `npm run build:pages` | Build bản online vào `dist-pages`. Chép nội dung vào thư mục `medic-demo` của nhánh `gh-pages` để cập nhật link demo |
 | `npm run export:pdf` | Xuất lại PDF design system. Cần bật dev server |
 
 ## Nguồn và giấy phép

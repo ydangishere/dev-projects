@@ -12,11 +12,12 @@ import { Button, MantineProvider } from '@mantine/core';
 import { Notifications } from '@mantine/notifications';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createBrowserRouter, Outlet, RouterProvider, useRouteError } from 'react-router';
+import { createBrowserRouter, createHashRouter, Outlet, RouterProvider, useRouteError } from 'react-router';
 import { AppFrame } from './components/AppFrame';
 import { StateMessage } from './components/ui';
 import { StoreProvider, useStore } from './data/store';
 import { cssVariablesResolver, theme } from './design/theme';
+import { HOSTED } from './hosted';
 import { AppointmentsPage } from './pages/Appointments';
 import { ConsultationPage } from './pages/Consultation';
 import { DashboardPage } from './pages/Dashboard';
@@ -32,15 +33,16 @@ const designNav = [
 
 function Session() {
   const { reset } = useStore();
-  return <><span className="pg-synthetic">Synthetic data</span><Button size="xs" variant="subtle" color="white" onClick={() => void reset()}>Reset demo</Button></>;
+  return <><span className="pg-synthetic">{HOSTED ? 'Online demo, synthetic data' : 'Synthetic data'}</span><Button size="xs" variant="subtle" color="white" onClick={() => void reset()}>Reset demo</Button></>;
 }
 function Crash() {
   console.error(useRouteError());
-  return <AppFrame nav={appNav}><StateMessage tone="critical" title="This page stopped working" action="Reload" onAction={() => location.assign('/')}>Saved records are not affected.</StateMessage></AppFrame>;
+  return <AppFrame nav={appNav}><StateMessage tone="critical" title="This page stopped working" action="Reload" onAction={() => location.assign(import.meta.env.BASE_URL)}>Saved records are not affected.</StateMessage></AppFrame>;
 }
 const showcase = (name: 'BrandPage' | 'FoundationsPage' | 'ComponentsPage' | 'AiPage' | 'StatesPage') => async () => ({ Component: (await import('./showcase/pages'))[name] });
 
-const router = createBrowserRouter([
+// A static host cannot answer /patients/linh after a reload, so the online demo keeps the route after #.
+const router = (HOSTED ? createHashRouter : createBrowserRouter)([
   { element: <StoreProvider><AppFrame nav={appNav} aside={<Session />}><Outlet /></AppFrame></StoreProvider>, errorElement: <Crash />, children: [
     { path: '/', element: <DashboardPage /> }, { path: '/appointments', element: <AppointmentsPage /> }, { path: '/patients', element: <PatientsPage /> }, { path: '/patients/:id', element: <PatientPage /> },
     { path: '/visits/:id', element: <ConsultationPage /> }, { path: '/visits/:id/plan', element: <PlanPage /> }, { path: '*', element: <Missing what="Page" /> },

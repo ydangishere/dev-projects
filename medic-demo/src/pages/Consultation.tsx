@@ -5,6 +5,7 @@ import { IconSparkles } from '@tabler/icons-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { draftSummary, MODEL } from '../ai/summary';
+import { HOSTED } from '../hosted';
 import type { Certainty, Finding } from '../components/aiReview';
 import { AiSummary } from '../components/AiSummary';
 import { PatientCard, VisitCard } from '../components/clinical';
@@ -143,9 +144,9 @@ function Summary({ encounter, locked, impression }: { encounter: Of<'Encounter'>
   if (impression) return <AiSummary key="saved" findings={savedFindings(impression)} sources={sources} missing={missing} clinician={nameOf(doctor)} origin={impression.description ?? ''} initiallyConfirmed />;
   if (locked) return null;
   if (since !== null) return <section className="cc-ai pg-ai-start" aria-label="AI summary"><h2>Reading {sources.length} records</h2><p role="status">Usually takes 5 to 20 seconds. You can keep writing the note.</p><span className="pg-num" aria-hidden>{seconds} s</span><Button variant="default" onClick={() => { abort.current?.abort(); abort.current = null; setSince(null); }}>Stop</Button></section>;
-  if (!draft) return <section className="cc-ai pg-ai-start" aria-label="AI summary"><h2>Summarize the record</h2><p>{MODEL} on this computer drafts findings from {sources.length} records, each linked to its source. You review every one before anything is saved.</p><Button leftSection={<IconSparkles size={18} />} onClick={() => void generate()}>Draft summary</Button></section>;
+  if (!draft) return <section className="cc-ai pg-ai-start" aria-label="AI summary"><h2>Summarize the record</h2><p>{HOSTED ? `The online demo has no AI model. It shows simulated findings copied from ${sources.length} records, each linked to its source.` : `${MODEL} on this computer drafts findings from ${sources.length} records, each linked to its source.`} You review every one before anything is saved.</p><Button leftSection={<IconSparkles size={18} />} onClick={() => void generate()}>Draft summary</Button></section>;
   return <div className="pg-stack">
-    {draft.simulated && <ClinicalAlert tone="warning" title="Simulated AI output" action={<Button size="xs" variant="default" onClick={() => void generate()}>Try the model again</Button>}>The local model could not be used. Recent records are repeated word for word instead.</ClinicalAlert>}
+    {draft.simulated && <ClinicalAlert tone="warning" title="Simulated AI output" action={HOSTED ? undefined : <Button size="xs" variant="default" onClick={() => void generate()}>Try the model again</Button>}>{HOSTED ? 'No AI wrote this. Recent records are repeated word for word to show the review steps. Run the app on your computer to use the real model.' : 'The local model could not be used. Recent records are repeated word for word instead.'}</ClinicalAlert>}
     {draft.key !== key && <ClinicalAlert tone="info" title="Records changed after this draft" action={<Button size="xs" variant="default" onClick={() => void generate()}>Draft again</Button>}>A new draft replaces your review so far.</ClinicalAlert>}
     <AiSummary key={version} findings={draft.findings} sources={sources} missing={missing} clinician={nameOf(doctor)} origin={draft.origin} onChange={(findings) => setDraft(encounter.id, { ...draft, findings })} onConfirm={confirm} />
   </div>;

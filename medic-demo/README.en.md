@@ -4,6 +4,8 @@
 
 A desktop-first web workspace for doctors, running entirely on one computer. It covers one visit from appointment to follow-up.
 
+**[Open the live demo](https://ydangishere.github.io/dev-projects/medic-demo/)**. It runs in the browser with simulated AI output, labelled as such. Run the app locally with Ollama to use the real model.
+
 **All patients are invented. This is a demo, not a medical device. Do not enter real patient data.**
 
 ## Foundation: design system and brand style guide
