@@ -6,6 +6,11 @@ A desktop-first web workspace for doctors, running entirely on one computer. It 
 
 **All patients are invented. This is a demo, not a medical device. Do not enter real patient data.**
 
+## Foundation: design system and brand style guide
+**This is the groundwork a product needs before screens are designed and built.** Every screen in this app is assembled from it.
+
+[Open the combined PDF](artifacts/care-concept-design-system.pdf): brand, foundations, components, AI review and states. Usage rules are in [docs/design-guide.md](docs/design-guide.md).
+
 ## Run
 Needs Node 22.18 or later. The AI summary also needs [Ollama](https://ollama.com) with `ollama pull qwen3:8b`. Without it, the app shows clearly labelled simulated output.
 

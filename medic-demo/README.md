@@ -8,7 +8,27 @@
 
 ![Dashboard](artifacts/screenshots/app-1-dashboard.png)
 
-**Nội dung:** [Cài và chạy](#cài-và-chạy) · [Hướng dẫn cho bác sĩ](#hướng-dẫn-cho-bác-sĩ) · [AI dùng thế nào](#ai-dùng-thế-nào) · [Lỗ hổng bảo mật designer cần để tâm](#lỗ-hổng-bảo-mật-product-designer-cần-để-tâm) · [Dành cho dev](#dành-cho-dev)
+**Nội dung:** [Nền móng: Design system và Brand](#nền-móng-design-system-và-brand-style-guide) · [Cài và chạy](#cài-và-chạy) · [Hướng dẫn cho bác sĩ](#hướng-dẫn-cho-bác-sĩ) · [AI dùng thế nào](#ai-dùng-thế-nào) · [Lỗ hổng bảo mật designer cần để tâm](#lỗ-hổng-bảo-mật-product-designer-cần-để-tâm) · [Dành cho dev](#dành-cho-dev)
+
+## Nền móng: Design system và Brand style guide
+
+> **Đây là phần nền móng cần có để build một sản phẩm.** Làm trước khi vẽ màn hình và viết code, vì mọi màn hình phía sau đều dựng từ đây.
+
+### 📄 [Mở file PDF tổng hợp: Design system + Brand style guide](artifacts/care-concept-design-system.pdf)
+
+[![Trang đầu của Brand style guide](artifacts/screenshots/brand-desktop.png)](artifacts/care-concept-design-system.pdf)
+
+| Trang PDF | Có gì | Giúp gì cho sản phẩm |
+|---|---|---|
+| 1. Brand | Màu thương hiệu, chi tiết nhận diện, chỗ điều chỉnh để dễ đọc và an toàn | Mọi màn hình nhìn ra cùng một sản phẩm |
+| 2. Foundations | Dải màu, màu trạng thái, màu biểu đồ, độ tương phản, chữ, khoảng cách, bo góc | Có sẵn quy tắc, không phải chọn lại màu và cỡ chữ ở từng màn hình |
+| 3. Components | Thẻ bệnh nhân, nút, cảnh báo, chỉ số, biểu đồ, bảng, biểu mẫu | Ghép màn hình từ khối có sẵn, sửa một chỗ thì đổi ở mọi nơi |
+| 4. AI review | Cách hiện nháp AI, nguồn, nhãn, duyệt và xác nhận | Người dùng phân biệt được nội dung AI với nội dung đã xác nhận |
+| 5. States | Các trạng thái như trống, đang tải, lỗi | Không bỏ sót lúc app không có dữ liệu hoặc gặp sự cố |
+
+**Vì sao phải có trước?** Thiếu nền móng thì mỗi màn hình một kiểu, designer và dev hiểu khác nhau, càng làm càng tốn công sửa. Trong app này, thứ tự là: **Brand → Foundations → Components → Màn hình → Trọn luồng khám**.
+
+PDF được xuất từ chính component mà app đang dùng. Khi sửa thiết kế, chạy `npm run export:pdf` để cập nhật. Quy tắc sử dụng nằm ở [design guide](docs/design-guide.md), giá trị gốc nằm ở [`src/design/tokens.ts`](src/design/tokens.ts).
 
 ## Cài và chạy
 
@@ -208,6 +228,7 @@ App chạy hoàn toàn trong trình duyệt: `MockClient` của Medplum đóng v
 | `npm run check:flow` | Chạy trọn ca khám trên Chrome. Cần bật dev server. Thêm `-- --no-model` nếu không có Ollama |
 | `npm run check:ui` | Kiểm tra trang design system. Cần bật dev server |
 | `npm run eval:ai` | Chấm điểm AI |
+| `npm run export:pdf` | Xuất lại PDF design system. Cần bật dev server |
 
 ## Nguồn và giấy phép
 `src/medplum/encounter.ts` được chỉnh từ [medplum-provider](https://github.com/medplum/medplum-provider) 5.3.1 (Apache-2.0). Các thay đổi ghi trong file, giấy phép ở [third_party/medplum](third_party/medplum/LICENSE.txt).
