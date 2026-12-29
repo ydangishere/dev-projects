@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-29T02:17:20.523Z",
+  "model": true,
+  "dashboardReadyMs": 1776,
+  "aiDraftMs": 17268,
+  "aiFindings": 6,
+  "aiBlockedByChecks": 0,
+  "flowMs": 29923
+}

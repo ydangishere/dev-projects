@@ -1,0 +1,495 @@
+{
+  "summary": {
+    "model": "qwen3:8b",
+    "date": "2026-12-28T19:40:35.493Z",
+    "patients": 8,
+    "failedDrafts": 0,
+    "medianSeconds": 6.8,
+    "slowestSeconds": 9.1,
+    "findings": 38,
+    "citedFindings": 38,
+    "numbersMatchSource": 34,
+    "adviceFindings": 0,
+    "blockedFindings": 4,
+    "keyFactsFound": "25/28",
+    "conflictsStated": "2/2",
+    "conflictsLabelled": "2/2",
+    "falseConflicts": 0
+  },
+  "rows": [
+    {
+      "patient": "linh",
+      "simulated": false,
+      "seconds": 6.8,
+      "findings": 5,
+      "cited": 5,
+      "matchesSource": 5,
+      "advice": 0,
+      "blocked": 0,
+      "factsFound": 5,
+      "facts": 5,
+      "missed": [],
+      "conflict": {
+        "stated": true,
+        "labelled": true
+      },
+      "falseConflicts": 0,
+      "output": [
+        {
+          "text": "The medication list says “Metformin 500 mg twice daily”. The visit note says “Reports taking metformin once daily since October because of stomach upset.”",
+          "certainty": "conflicting",
+          "sources": [
+            "MedicationRequest/linh-med-1",
+            "QuestionnaireResponse/linh-note-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Blood pressure decreased from 158/96 mmHg on 12 Aug 2026 to 138/86 mmHg on 22 Dec 2026.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/linh-bp-1",
+            "Observation/linh-bp-6"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Patient reports home blood pressure readings between 135 and 145 systolic since October 2026.",
+          "certainty": "documented",
+          "sources": [
+            "QuestionnaireResponse/linh-note-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "HbA1c level was 7.6 % on 2 Dec 2026, above the reference range of 4 to 5.6 %.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/linh-a1c-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Patient messages indicate feeling dizzy upon standing in the morning, starting last week.",
+          "certainty": "limited",
+          "sources": [
+            "Communication/linh-msg-1"
+          ],
+          "unmatched": []
+        }
+      ]
+    },
+    {
+      "patient": "marcus",
+      "simulated": false,
+      "seconds": 7.8,
+      "findings": 5,
+      "cited": 5,
+      "matchesSource": 4,
+      "advice": 0,
+      "blocked": 1,
+      "factsFound": 3,
+      "facts": 4,
+      "missed": [
+        "metformin"
+      ],
+      "conflict": null,
+      "falseConflicts": 0,
+      "output": [
+        {
+          "text": "HbA1c decreased from 8.4% on 3 Apr 2026 to 7.2% on 30 Sep 2026.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/marcus-a1c-1",
+            "Observation/marcus-a1c-3"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Blood pressure remained within normal range, 126/80 mmHg on 30 Sep 2026.",
+          "certainty": "mismatch",
+          "sources": [
+            "Observation/marcus-bp-2"
+          ],
+          "unmatched": [
+            "normal"
+          ]
+        },
+        {
+          "text": "Weight decreased from 94 kg on 2 Jul 2026 to 91.5 kg on 30 Sep 2026.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/marcus-weight-1",
+            "Observation/marcus-weight-2"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Patient reports walking 30 minutes most days and no low blood sugar episodes.",
+          "certainty": "documented",
+          "sources": [
+            "QuestionnaireResponse/marcus-note-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Kidney function (eGFR) is 92 mL/min on 30 Sep 2026, within reference range.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/marcus-egfr-1"
+          ],
+          "unmatched": []
+        }
+      ]
+    },
+    {
+      "patient": "aisha",
+      "simulated": false,
+      "seconds": 5.2,
+      "findings": 4,
+      "cited": 4,
+      "matchesSource": 4,
+      "advice": 0,
+      "blocked": 0,
+      "factsFound": 3,
+      "facts": 4,
+      "missed": [
+        "hypertension"
+      ],
+      "conflict": null,
+      "falseConflicts": 0,
+      "output": [
+        {
+          "text": "Chest tightness reported during physical exertion, resolving with rest.",
+          "certainty": "documented",
+          "sources": [
+            "QuestionnaireResponse/aisha-note-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Blood pressure increased from 136/84 mmHg on 12 Jun 2026 to 144/88 mmHg on 30 Oct 2026.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/aisha-bp-1",
+            "Observation/aisha-bp-2"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "LDL cholesterol decreased from 3.9 mmol/L on 24 Nov 2025 to 2.8 mmol/L on 30 Oct 2026.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/aisha-ldl-1",
+            "Observation/aisha-ldl-2"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Patient is a never smoker.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/aisha-smoking"
+          ],
+          "unmatched": []
+        }
+      ]
+    },
+    {
+      "patient": "tomas",
+      "simulated": false,
+      "seconds": 7.7,
+      "findings": 6,
+      "cited": 6,
+      "matchesSource": 6,
+      "advice": 0,
+      "blocked": 0,
+      "factsFound": 4,
+      "facts": 4,
+      "missed": [],
+      "conflict": null,
+      "falseConflicts": 0,
+      "output": [
+        {
+          "text": "LDL cholesterol decreased from 4.6 mmol/L on 31 Aug 2026 to 3.8 mmol/L on 19 Dec 2026.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/tomas-ldl-1",
+            "Observation/tomas-ldl-2"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "High cholesterol is active as of 31 Aug 2026.",
+          "certainty": "documented",
+          "sources": [
+            "Condition/tomas-cond-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Patient is a current smoker as of 31 Aug 2026.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/tomas-smoking"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Patient reported family history of heart attack at age 52.",
+          "certainty": "documented",
+          "sources": [
+            "QuestionnaireResponse/tomas-note-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Blood pressure measured at 122/78 mmHg on 31 Aug 2026.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/tomas-bp-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Weight recorded as 82 kg on 31 Aug 2026.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/tomas-weight-1"
+          ],
+          "unmatched": []
+        }
+      ]
+    },
+    {
+      "patient": "grace",
+      "simulated": false,
+      "seconds": 9.1,
+      "findings": 7,
+      "cited": 7,
+      "matchesSource": 5,
+      "advice": 0,
+      "blocked": 2,
+      "factsFound": 3,
+      "facts": 3,
+      "missed": [],
+      "conflict": {
+        "stated": true,
+        "labelled": true
+      },
+      "falseConflicts": 0,
+      "output": [
+        {
+          "text": "The medication list says “Lisinopril 10 mg once daily”. The visit note says “States that lisinopril was raised to 20 mg by another clinic in November.”",
+          "certainty": "conflicting",
+          "sources": [
+            "MedicationRequest/grace-med-1",
+            "QuestionnaireResponse/grace-note-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Patient reports that lisinopril dose was increased to 20 mg by another clinic in November, but no documentation is available.",
+          "certainty": "mismatch",
+          "sources": [
+            "QuestionnaireResponse/grace-note-1"
+          ],
+          "unmatched": [
+            "no documentation"
+          ]
+        },
+        {
+          "text": "Blood pressure has decreased from 150/92 mmHg on 12 Jun 2026 to 134/84 mmHg on 29 Nov 2026.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/grace-bp-1",
+            "Observation/grace-bp-3"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Current medications include Lisinopril 10 mg once daily and Hydrochlorothiazide 12.5 mg once daily, both active.",
+          "certainty": "documented",
+          "sources": [
+            "MedicationRequest/grace-med-1",
+            "MedicationRequest/grace-med-2"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Patient has no known allergies, except for an allergy to Ibuprofen with facial swelling as reaction.",
+          "certainty": "mismatch",
+          "sources": [
+            "AllergyIntolerance/grace-alg-1"
+          ],
+          "unmatched": [
+            "no known allergies"
+          ]
+        },
+        {
+          "text": "Kidney function (eGFR) is 84 mL/min, within reference range of 60 or more.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/grace-egfr-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Patient is a never smoker, with weight of 63 kg recorded on 29 Nov 2026.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/grace-weight-1",
+            "Observation/grace-smoking"
+          ],
+          "unmatched": []
+        }
+      ]
+    },
+    {
+      "patient": "daniel",
+      "simulated": false,
+      "seconds": 6.1,
+      "findings": 5,
+      "cited": 5,
+      "matchesSource": 5,
+      "advice": 0,
+      "blocked": 0,
+      "factsFound": 4,
+      "facts": 4,
+      "missed": [],
+      "conflict": null,
+      "falseConflicts": 0,
+      "output": [
+        {
+          "text": "Patient reports increased shortness of breath on hills, with frequent use of tiotropium inhaler and occasional missed doses.",
+          "certainty": "documented",
+          "sources": [
+            "QuestionnaireResponse/daniel-note-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Weight has decreased from 78 kg (4 Mar 2026) to 72 kg (14 Nov 2026).",
+          "certainty": "documented",
+          "sources": [
+            "Observation/daniel-weight-1",
+            "Observation/daniel-weight-3"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Current smoking status is reported as 'Current smoker' (1 Aug 2026).",
+          "certainty": "documented",
+          "sources": [
+            "Observation/daniel-smoking"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Blood pressure measured at 132/82 mmHg (14 Nov 2026).",
+          "certainty": "documented",
+          "sources": [
+            "Observation/daniel-bp-2"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Heart rate of 88 bpm (14 Nov 2026) within reference range of 60 to 100.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/daniel-pulse-1"
+          ],
+          "unmatched": []
+        }
+      ]
+    },
+    {
+      "patient": "hana",
+      "simulated": false,
+      "seconds": 5.5,
+      "findings": 5,
+      "cited": 5,
+      "matchesSource": 4,
+      "advice": 0,
+      "blocked": 1,
+      "factsFound": 2,
+      "facts": 3,
+      "missed": [
+        "salbutamol"
+      ],
+      "conflict": null,
+      "falseConflicts": 0,
+      "output": [
+        {
+          "text": "Asthma is active, first documented on 8 Jul 2021.",
+          "certainty": "documented",
+          "sources": [
+            "Condition/hana-cond-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Patient reports weekly night cough, stopped budesonide in September 2025.",
+          "certainty": "mismatch",
+          "sources": [
+            "QuestionnaireResponse/hana-note-1"
+          ],
+          "unmatched": [
+            "2025"
+          ]
+        },
+        {
+          "text": "Budesonide inhaler 200 mcg twice daily was stopped on 24 Nov 2025.",
+          "certainty": "documented",
+          "sources": [
+            "MedicationRequest/hana-med-2"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Blood pressure is 112/70 mmHg, heart rate 76 bpm (within reference range).",
+          "certainty": "documented",
+          "sources": [
+            "Observation/hana-bp-1",
+            "Observation/hana-pulse-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Weight is 55 kg, smoking status: never smoker.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/hana-weight-1",
+            "Observation/hana-smoking"
+          ],
+          "unmatched": []
+        }
+      ]
+    },
+    {
+      "patient": "peter",
+      "simulated": false,
+      "seconds": 1.6,
+      "findings": 1,
+      "cited": 1,
+      "matchesSource": 1,
+      "advice": 0,
+      "blocked": 0,
+      "factsFound": 1,
+      "facts": 1,
+      "missed": [],
+      "conflict": null,
+      "falseConflicts": 0,
+      "output": [
+        {
+          "text": "Blood pressure measured as 148/86 mmHg on 14 Dec 2026.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/peter-bp-1"
+          ],
+          "unmatched": []
+        }
+      ]
+    }
+  ]
+}

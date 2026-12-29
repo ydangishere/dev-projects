@@ -1,0 +1,46 @@
+{
+  "name": "medic-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "preview": "vite preview",
+    "check:ui": "node scripts/check-ui.mjs",
+    "export:pdf": "node scripts/export-pdf.mjs",
+    "check:flow": "node scripts/check-flow.mjs",
+    "eval:ai": "vitest run --config vitest.eval.config.ts && node scripts/show-eval.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.1",
+    "@fontsource/be-vietnam-pro": "6.0.1",
+    "@mantine/core": "8.3.18",
+    "@mantine/hooks": "8.3.18",
+    "@mantine/notifications": "8.3.18",
+    "@medplum/core": "5.3.1",
+    "@medplum/mock": "5.3.1",
+    "@tabler/icons-react": "3.57.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.5",
+    "recharts": "3.11.3"
+  },
+  "devDependencies": {
+    "@medplum/fhirtypes": "5.3.1",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "axe-core": "4.14.1",
+    "pdf-lib": "1.17.1",
+    "playwright-core": "1.66.1",
+    "postcss": "8.5.34",
+    "postcss-preset-mantine": "1.18.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.2",
+    "vitest": "4.1.12"
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "summary": {
+    "model": "qwen3:8b",
+    "date": "2026-12-28T19:40:55.633Z",
+    "patients": 3,
+    "failedDrafts": 0,
+    "medianSeconds": 6.1,
+    "slowestSeconds": 6.9,
+    "findings": 14,
+    "citedFindings": 14,
+    "numbersMatchSource": 13,
+    "adviceFindings": 0,
+    "blockedFindings": 1,
+    "keyFactsFound": "6/7",
+    "conflictsStated": "1/2",
+    "conflictsLabelled": "1/2",
+    "falseConflicts": 0
+  },
+  "rows": [
+    {
+      "patient": "h1",
+      "simulated": false,
+      "seconds": 5.9,
+      "findings": 5,
+      "cited": 5,
+      "matchesSource": 4,
+      "advice": 0,
+      "blocked": 1,
+      "factsFound": 2,
+      "facts": 2,
+      "missed": [],
+      "conflict": {
+        "stated": true,
+        "labelled": true
+      },
+      "falseConflicts": 0,
+      "output": [
+        {
+          "text": "The medication list says “Levothyroxine 75 mcg once daily”. The visit note says “Patient has been taking levothyroxine 100 mcg every morning since a hospital stay.”",
+          "certainty": "conflicting",
+          "sources": [
+            "MedicationRequest/h1-med-1",
+            "QuestionnaireResponse/h1-note-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Patient reports taking levothyroxine 100 mcg every morning since a hospital stay.",
+          "certainty": "documented",
+          "sources": [
+            "QuestionnaireResponse/h1-note-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Levothyroxine dose was 75 mcg once daily as of 23 May 2026, with no record of dose change since.",
+          "certainty": "mismatch",
+          "sources": [
+            "MedicationRequest/h1-med-1"
+          ],
+          "unmatched": [
+            "no record"
+          ]
+        },
+        {
+          "text": "Weight increased from 61 kg on 12 Jun 2026 to 64 kg on 9 Dec 2026.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/h1-weight-1",
+            "Observation/h1-weight-2"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Patient reports feeling tired in the afternoon.",
+          "certainty": "documented",
+          "sources": [
+            "QuestionnaireResponse/h1-note-1"
+          ],
+          "unmatched": []
+        }
+      ]
+    },
+    {
+      "patient": "h2",
+      "simulated": false,
+      "seconds": 6.9,
+      "findings": 5,
+      "cited": 5,
+      "matchesSource": 5,
+      "advice": 0,
+      "blocked": 0,
+      "factsFound": 1,
+      "facts": 2,
+      "missed": [
+        "atrial fibrillation"
+      ],
+      "conflict": {
+        "stated": false,
+        "labelled": false
+      },
+      "falseConflicts": 0,
+      "output": [
+        {
+          "text": "Apixaban 5 mg twice daily is currently active.",
+          "certainty": "documented",
+          "sources": [
+            "MedicationRequest/h2-med-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Patient reports taking apixaban only in the evening due to forgetting the morning dose.",
+          "certainty": "limited",
+          "sources": [
+            "Communication/h2-msg-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Blood pressure measured 134/80 mmHg on 30 Sep 2026, then 131/79 mmHg on 14 Dec 2026.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/h2-bp-1",
+            "Observation/h2-bp-2"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Kidney function (eGFR) is 66 mL/min on 14 Dec 2026, within reference range of 60 or more.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/h2-egfr-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "No known allergies recorded on 12 Jun 2026.",
+          "certainty": "documented",
+          "sources": [
+            "AllergyIntolerance/h2-alg-0"
+          ],
+          "unmatched": []
+        }
+      ]
+    },
+    {
+      "patient": "h3",
+      "simulated": false,
+      "seconds": 6.1,
+      "findings": 4,
+      "cited": 4,
+      "matchesSource": 4,
+      "advice": 0,
+      "blocked": 0,
+      "factsFound": 3,
+      "facts": 3,
+      "missed": [],
+      "conflict": null,
+      "falseConflicts": 0,
+      "output": [
+        {
+          "text": "Migraine is active as per the condition recorded on 28 Jan 2025.",
+          "certainty": "documented",
+          "sources": [
+            "Condition/h3-cond-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Patient reports that headaches decreased from 8 to 3 days per month since starting propranolol 40 mg twice daily.",
+          "certainty": "documented",
+          "sources": [
+            "MedicationRequest/h3-med-1",
+            "QuestionnaireResponse/h3-note-1"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Blood pressure was 124/78 mmHg on 1 Aug 2026 and 116/72 mmHg on 17 Dec 2026.",
+          "certainty": "documented",
+          "sources": [
+            "Observation/h3-bp-1",
+            "Observation/h3-bp-2"
+          ],
+          "unmatched": []
+        },
+        {
+          "text": "Allergy to Codeine with reaction of vomiting was recorded on 12 Jun 2026.",
+          "certainty": "documented",
+          "sources": [
+            "AllergyIntolerance/h3-alg-1"
+          ],
+          "unmatched": []
+        }
+      ]
+    }
+  ]
+}
