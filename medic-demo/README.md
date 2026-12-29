@@ -6,7 +6,7 @@
 
 Mở được ngay trên trình duyệt, không cần cài. Nên dùng máy tính hoặc máy tính bảng.
 
-**Bản online dùng AI giả lập:** khung tóm tắt chỉ chép lại bản ghi để cho thấy cách duyệt, có nhãn *Simulated AI output*. Muốn xem AI thật thì [chạy trên máy](#cài-và-chạy) với Ollama. Những gì nhập vào chỉ nằm trong trình duyệt của người xem.
+**Bản online chiếu lại kết quả AI thật đã ghi sẵn:** `qwen3:8b` đã viết trước cho cả 8 bệnh nhân, web hiện lại với nhãn *Recorded AI output*, không phải AI chạy trực tiếp. Bản ghi nào thêm sau thì khung cảnh báo nêu rõ AI chưa đọc. Muốn AI chạy trực tiếp thì [chạy trên máy](#cài-và-chạy) với Ollama. Những gì nhập vào chỉ nằm trong trình duyệt của người xem.
 
 > **Bản demo, không phải thiết bị y tế.** Toàn bộ bệnh nhân là giả. **Không nhập thông tin bệnh nhân thật**: app chưa có đăng nhập, phân quyền hay mã hóa.
 
@@ -143,6 +143,7 @@ flowchart LR
 
 - **Model:** `qwen3:8b` qua Ollama trên chính máy đang dùng. Không gửi hồ sơ lên cloud, không tốn phí API.
 - **Khóa nút Accept** khi một ý không có nguồn, có số hoặc tháng không nằm trong nguồn, nói "không có" hay "bình thường" mà nguồn không ghi, hoặc có câu mang tính lời khuyên. Bác sĩ phải sửa hoặc bỏ.
+- **Code không bắt được mọi lỗi.** Ví dụ có trong demo: ghi chú của Linh Pham viết uống metformin một lần mỗi ngày *từ tháng 10*, nhưng AI gắn "từ tháng 10" vào huyết áp đo ở nhà. Số và tháng đều có trong nguồn nên code cho qua, chỉ bác sĩ mở nguồn mới thấy.
 - **Chưa duyệt hết thì chưa lưu được.** Viền nét đứt nghĩa là nội dung AI chưa được xác nhận.
 
 ### Nhãn trên từng ý
@@ -234,6 +235,7 @@ App chạy hoàn toàn trong trình duyệt: `MockClient` của Medplum đóng v
 | `npm run check:flow` | Chạy trọn ca khám trên Chrome. Cần bật dev server. Thêm `-- --no-model` nếu không có Ollama |
 | `npm run check:ui` | Kiểm tra trang design system. Cần bật dev server |
 | `npm run eval:ai` | Chấm điểm AI |
+| `npm run record:ai` | Ghi lại kết quả AI thật cho bản online vào `src/ai/recorded.json`. Cần Ollama. Chạy lại khi đổi prompt, model hoặc bệnh nhân mẫu |
 | `npm run build:pages` | Build bản online vào `dist-pages`. Chép nội dung vào thư mục `medic-demo` của nhánh `gh-pages` để cập nhật link demo |
 | `npm run export:pdf` | Xuất lại PDF design system. Cần bật dev server |
 

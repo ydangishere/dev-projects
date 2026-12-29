@@ -13,6 +13,7 @@
     "check:ui": "node scripts/check-ui.mjs",
     "export:pdf": "node scripts/export-pdf.mjs",
     "check:flow": "node scripts/check-flow.mjs",
+    "record:ai": "node scripts/record-ai.mjs",
     "eval:ai": "vitest run --config vitest.eval.config.ts && node scripts/show-eval.mjs"
   },
   "dependencies": {

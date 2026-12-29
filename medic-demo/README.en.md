@@ -4,7 +4,7 @@
 
 A desktop-first web workspace for doctors, running entirely on one computer. It covers one visit from appointment to follow-up.
 
-**[Open the live demo](https://ydangishere.github.io/dev-projects/medic-demo/)**. It runs in the browser with simulated AI output, labelled as such. Run the app locally with Ollama to use the real model.
+**[Open the live demo](https://ydangishere.github.io/dev-projects/medic-demo/)**. It replays real `qwen3:8b` output recorded for all 8 patients, labelled as recorded, and names any record added since. Run the app locally with Ollama to have the model write live.
 
 **All patients are invented. This is a demo, not a medical device. Do not enter real patient data.**
 
@@ -27,6 +27,7 @@ npm run dev          # http://127.0.0.1:5180
 | `npm run build` | Type check and production build |
 | `npm run check:flow` | Full visit in Chrome with the real model. Needs the dev server. `-- --no-model` skips the model |
 | `npm run check:ui` | Design system pages in Chrome. Needs the dev server |
+| `npm run record:ai` | Records model output for the online demo. Needs Ollama. Run again after changing the prompt, model or demo patients |
 | `npm run eval:ai` | Scores the model on 8 patients. Set `HELD_OUT=1` for the other 3 |
 | `npm run export:pdf` | Design system as one PDF. Needs the dev server |
 
@@ -49,6 +50,7 @@ The design system is at `/brand`, `/foundations`, `/components`, `/ai-review` an
 | `src/data/chart.ts` | Read-only rules: queue order, ranges, missing information, allergy matches, AI sources |
 | `src/data/store.tsx` | Medplum client, saving, one change at a time |
 | `src/ai/summary.ts` | Prompt, reply parsing, medication comparison, fallback |
+| `src/ai/recorded.ts` | Replays recorded model output in the online demo |
 | `src/components/aiReview.ts` | What may be accepted and saved |
 | `src/medplum/encounter.ts` | Visit creation and status changes adapted from Medplum Provider |
 | `src/design` | Tokens and theme |

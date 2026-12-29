@@ -4,6 +4,7 @@ import type { ClinicalImpression, Provenance, QuestionnaireResponse } from '@med
 import { IconSparkles } from '@tabler/icons-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { replay } from '../ai/recorded';
 import { draftSummary, MODEL } from '../ai/summary';
 import { HOSTED } from '../hosted';
 import type { Certainty, Finding } from '../components/aiReview';
@@ -116,7 +117,10 @@ function Consultation({ encounter }: { encounter: Of<'Encounter'> }) {
 function Summary({ encounter, locked, impression }: { encounter: Of<'Encounter'>; locked: boolean; impression?: Of<'ClinicalImpression'> }) {
   const { run, doctor, drafts, setDraft } = useStore();
   const { chart } = useVisitRecords(encounter.id);
-  const sources = sourcesOf(chart), missing = gaps(chart), key = sources.map((s) => s.id).join();
+  const reason = encounter.reasonCode?.[0]?.text ?? 'Visit';
+  // The online demo cannot run the model, so it replays what the model wrote earlier for the same records.
+  const saved = HOSTED ? replay(chart, reason) : undefined;
+  const sources = saved?.sources ?? sourcesOf(chart), missing = gaps(chart), key = sources.map((s) => s.id).join();
   const draft = drafts[encounter.id];
   const [since, setSince] = useState<number | null>(null);
   const [seconds, setSeconds] = useState(0);
@@ -126,17 +130,18 @@ function Summary({ encounter, locked, impression }: { encounter: Of<'Encounter'>
   useEffect(() => { if (since === null) return; const t = setInterval(() => setSeconds(Math.floor((Date.now() - since) / 1000)), 500); return () => clearInterval(t); }, [since]);
 
   const generate = async () => {
+    if (saved) { setDraft(encounter.id, { findings: saved.findings, origin: `Written by ${saved.model} on ${saved.recordedOn}, replayed here`, simulated: false, ms: 0, recorded: saved.recordedOn, key }); setVersion((v) => v + 1); return; }
     const c = new AbortController(); abort.current = c; setSeconds(0); setSince(Date.now());
-    try { const d = await draftSummary(encounter.reasonCode?.[0]?.text ?? 'Visit', sources, c.signal); if (!c.signal.aborted) { setDraft(encounter.id, { ...d, key }); setVersion((v) => v + 1); } }
+    try { const d = await draftSummary(reason, sources, c.signal); if (!c.signal.aborted) { setDraft(encounter.id, { ...d, key }); setVersion((v) => v + 1); } }
     catch (e) { if (!c.signal.aborted) console.error(e); }
     finally { if (abort.current === c) setSince(null); }
   };
   const confirm = async (kept: Finding[]) => !!(await run(async (m) => {
     const subject = createReference(chart.patient!), now = new Date().toISOString();
-    const saved = await m.createResource<ClinicalImpression>({ resourceType: 'ClinicalImpression', status: 'completed', subject, encounter: createReference(encounter), assessor: createReference(doctor), date: now, description: draft.simulated ? 'Simulated summary, reviewed by the clinician' : `Summary drafted by ${MODEL}, reviewed by the clinician`,
+    const saved = await m.createResource<ClinicalImpression>({ resourceType: 'ClinicalImpression', status: 'completed', subject, encounter: createReference(encounter), assessor: createReference(doctor), date: now, description: draft.simulated ? 'Simulated summary, reviewed by the clinician' : `Summary drafted by ${MODEL}${draft.recorded ? ` on ${draft.recorded} and replayed` : ''}, reviewed by the clinician`,
       finding: kept.map((f) => ({ itemCodeableConcept: { text: f.text, coding: [{ system: 'urn:care-concept:decision', code: f.decision, display: f.original }, { system: 'urn:care-concept:certainty', code: f.certainty }] }, basis: f.sourceIds.join(' ') })) });
     await m.createResource<Provenance>({ resourceType: 'Provenance', target: [createReference(saved)], recorded: now, agent: [
-      { type: { text: 'Drafted by' }, who: { display: draft.simulated ? 'Simulated output' : `${MODEL} on Ollama` } }, { type: { text: 'Reviewed and confirmed by' }, who: createReference(doctor) }],
+      { type: { text: 'Drafted by' }, who: { display: draft.simulated ? 'Simulated output' : `${MODEL} on Ollama${draft.recorded ? `, recorded ${draft.recorded}` : ''}` } }, { type: { text: 'Reviewed and confirmed by' }, who: createReference(doctor) }],
       entity: [...new Set(kept.flatMap((f) => f.sourceIds))].map((reference) => ({ role: 'source', what: { reference } })) });
     return true;
   }, 'Reviewed findings added to the note'));
@@ -144,9 +149,10 @@ function Summary({ encounter, locked, impression }: { encounter: Of<'Encounter'>
   if (impression) return <AiSummary key="saved" findings={savedFindings(impression)} sources={sources} missing={missing} clinician={nameOf(doctor)} origin={impression.description ?? ''} initiallyConfirmed />;
   if (locked) return null;
   if (since !== null) return <section className="cc-ai pg-ai-start" aria-label="AI summary"><h2>Reading {sources.length} records</h2><p role="status">Usually takes 5 to 20 seconds. You can keep writing the note.</p><span className="pg-num" aria-hidden>{seconds} s</span><Button variant="default" onClick={() => { abort.current?.abort(); abort.current = null; setSince(null); }}>Stop</Button></section>;
-  if (!draft) return <section className="cc-ai pg-ai-start" aria-label="AI summary"><h2>Summarize the record</h2><p>{HOSTED ? `The online demo has no AI model. It shows simulated findings copied from ${sources.length} records, each linked to its source.` : `${MODEL} on this computer drafts findings from ${sources.length} records, each linked to its source.`} You review every one before anything is saved.</p><Button leftSection={<IconSparkles size={18} />} onClick={() => void generate()}>Draft summary</Button></section>;
+  if (!draft) return <section className="cc-ai pg-ai-start" aria-label="AI summary"><h2>Summarize the record</h2><p>{saved ? `The online demo shows what ${saved.model} wrote earlier about ${saved.sources.length - saved.added.length} of this patient’s records, each finding linked to its source.` : HOSTED ? `No saved AI draft fits this record. The online demo shows simulated findings copied from ${sources.length} records instead.` : `${MODEL} on this computer drafts findings from ${sources.length} records, each linked to its source.`} You review every one before anything is saved.</p><Button leftSection={<IconSparkles size={18} />} onClick={() => void generate()}>Draft summary</Button></section>;
   return <div className="pg-stack">
     {draft.simulated && <ClinicalAlert tone="warning" title="Simulated AI output" action={HOSTED ? undefined : <Button size="xs" variant="default" onClick={() => void generate()}>Try the model again</Button>}>{HOSTED ? 'No AI wrote this. Recent records are repeated word for word to show the review steps. Run the app on your computer to use the real model.' : 'The local model could not be used. Recent records are repeated word for word instead.'}</ClinicalAlert>}
+    {draft.recorded && <ClinicalAlert tone={saved?.added.length ? 'warning' : 'info'} title="Recorded AI output">{MODEL} wrote this on {draft.recorded}, not just now. Only the dates are updated to fit the demo calendar.{saved?.added.length ? ` It has not read ${saved.added.length === 1 ? 'the record' : `the ${saved.added.length} records`} added since: ${saved.added.map((s) => s.excerpt.replace(/\.( Reference range.*)?$/, '')).join('; ')}.` : ''}</ClinicalAlert>}
     {draft.key !== key && <ClinicalAlert tone="info" title="Records changed after this draft" action={<Button size="xs" variant="default" onClick={() => void generate()}>Draft again</Button>}>A new draft replaces your review so far.</ClinicalAlert>}
     <AiSummary key={version} findings={draft.findings} sources={sources} missing={missing} clinician={nameOf(doctor)} origin={draft.origin} onChange={(findings) => setDraft(encounter.id, { ...draft, findings })} onConfirm={confirm} />
   </div>;

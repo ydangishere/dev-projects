@@ -1,5 +1,7 @@
 import { MockClient } from '@medplum/mock';
 import { describe, expect, it } from 'vitest';
+import recordings from '../src/ai/recorded.json';
+import { type Recording, replay } from '../src/ai/recorded';
 import { buildRequest, mentions, parseReply, simulate } from '../src/ai/summary';
 import { canAccept, certaintyOf, type Finding, givesAdvice, unmatched } from '../src/components/aiReview';
 import { allergyMatch, arrivedAt, chartOf, encounterFor, gaps, latest, sourcesOf, standing, toRecords, TYPES, waitingQueue } from '../src/data/chart';
@@ -106,4 +108,22 @@ it('runs an appointment from booking to completion through the Medplum client', 
   const done = encounterFor(await read(), a.id);
   expect(done?.statusHistory?.map((h) => h.status)).toEqual(['arrived', 'in-progress', 'finished']);
   expect(done?.period?.start && done.period.end && arrivedAt(done)).toBeTruthy();
+});
+
+describe('recorded output for the online demo', () => {
+  const on = (day: Date, id: string) => chartOf(toRecords(buildSeed(day)), id);
+  const all = recordings as Recording[];
+  it('covers every patient and still fits their records', () => { for (const p of people) expect(all.some((r) => r.patient === p.id && replay(on(new Date(), p.id), r.reason)), p.id).toBe(true); });
+  it('gives the same verdicts whatever day the demo is opened', () => {
+    for (const r of all) {
+      const verdicts = [new Date(2026, 11, 29, 10), new Date(2027, 1, 3, 10), new Date(2027, 5, 30, 10), new Date(2028, 1, 29, 10)].map((day) => { const x = replay(on(day, r.patient), r.reason)!; expect(x.findings.map((f) => f.text).join()).not.toContain('{{'); return x.findings.map((f) => canAccept(f, x.sources)); });
+      for (const v of verdicts) expect(v, r.patient).toEqual(verdicts[0]);
+    }
+  });
+  it('names new records and refuses a changed one', () => {
+    const c = on(new Date(), 'linh'), reason = 'Hypertension follow-up', bp = c.observations.find((o) => o.id === 'linh-bp-6')!;
+    expect(replay({ ...c, observations: [...c.observations, { ...bp, id: 'new' }] }, reason)!.added.map((s) => s.id)).toEqual(['Observation/new']);
+    expect(replay({ ...c, medications: c.medications.map((m) => ({ ...m, status: 'stopped' as const })) }, reason)).toBeUndefined();
+    expect(replay(c, 'Something else')).toBeUndefined();
+  });
 });

@@ -4,6 +4,9 @@ import { chromium } from 'playwright-core';
 
 const base = process.argv.find((a) => a.startsWith('http')) ?? 'http://127.0.0.1:5180';
 const useModel = !process.argv.includes('--no-model');
+// The online demo replays saved model output and keeps its routes after #.
+const online = base.includes('/medic-demo');
+const at = (path) => (online ? `${base.replace(/\/$/, '')}/#/${path}` : `${base}/${path}`);
 const out = 'artifacts/screenshots';
 mkdirSync(out, { recursive: true });
 const axe = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
@@ -73,8 +76,11 @@ async function mainFlow() {
   await btn(page, 'Confirm and add to note').waitFor({ timeout: 110_000 });
   measured.aiDraftMs = Date.now() - t;
   report(await btn(page, 'Confirm and add to note').isDisabled(), 'nothing can be saved before review');
-  const simulated = await page.getByText('Simulated AI output').isVisible();
-  report(simulated === !useModel, useModel ? 'summary came from the local model' : 'fallback is labelled as simulated');
+  if (online) report(await page.getByText('Recorded AI output').isVisible() && await page.getByText(/has not read the 3 records added since: .*134\/84/).isVisible(), 'replayed summary is labelled and names the records it has not read');
+  else {
+    const simulated = await page.getByText('Simulated AI output').isVisible();
+    report(simulated === !useModel, useModel ? 'summary came from the local model' : 'fallback is labelled as simulated');
+  }
   await look(page, 'app-4-consultation');
   await page.locator('.cc-source').first().click();
   await page.getByText(/^Record .*Synthetic data/).waitFor();
@@ -127,7 +133,7 @@ async function mainFlow() {
 
 async function appointmentRules() {
   const { page, errors } = await open(1440, 900);
-  await page.goto(`${base}/patients/marcus`);
+  await page.goto(at('patients/marcus'));
   await look(page, 'app-3-patient');
   await btn(page, 'Check in').click(); await btn(page, 'Start visit').click();
   await page.getByRole('heading', { name: 'Consultation' }).waitFor();
@@ -137,7 +143,7 @@ async function appointmentRules() {
   report((await page.getByText('Recorded allergy: Penicillin').isVisible()) && (await btn(page, 'Add record').isDisabled()), 'allergy match blocks the entry until reviewed');
   await page.getByLabel('I have reviewed this allergy').check();
   report(await btn(page, 'Add record').isEnabled(), 'clinician can continue after reviewing the allergy');
-  await page.goto(`${base}/appointments`); await btn(page, 'Next week').click(); await btn(page, 'This week').click();
+  await page.goto(at('appointments')); await btn(page, 'Next week').click(); await btn(page, 'This week').click();
   await page.getByText('List', { exact: true }).click();
   await btn(page, /^Details for Grace Lim/, false).click();
   await btn(page, 'Reschedule').click();
@@ -150,22 +156,22 @@ async function appointmentRules() {
   await btn(page, 'Cancel appointment').click();
   await page.getByRole('complementary', { name: 'Appointment details' }).getByText('Cancelled').waitFor();
   report(true, 'appointment can be cancelled');
-  await page.goto(`${base}/patients`); await page.getByLabel('Search').waitFor(); await page.waitForTimeout(300);
+  await page.goto(at('patients')); await page.getByLabel('Search').waitFor(); await page.waitForTimeout(300);
   const edge = await page.getByLabel('Search').evaluate((e) => getComputedStyle(e).borderTopColor);
   report(edge === 'rgb(131, 134, 163)', `input border uses the design token (${edge})`);
   await page.getByLabel('Search').fill('asthma');
   report((await page.getByText('1 of 8 patients').isVisible()), 'patients can be found by condition');
-  await page.goto(`${base}/patients/nobody`); report(await page.getByText('Patient not found').isVisible(), 'unknown patient is explained');
+  await page.goto(at('patients/nobody')); report(await page.getByText('Patient not found').isVisible(), 'unknown patient is explained');
   report(!errors.length, `rules: console clean ${errors.slice(0, 2).join(' | ').slice(0, 400)}`);
 }
 
 async function tablet() {
   const { page, errors } = await open(820, 1180, true);
   await page.route('**/ollama/**', (r) => r.abort());
-  for (const [path, name] of [['', 'dashboard'], ['appointments', 'appointments'], ['patients', 'patients'], ['patients/linh', 'patient']]) { await page.goto(`${base}/${path}`); await page.getByRole('heading', { level: 1 }).waitFor(); await look(page, `app-tablet-${name}`); }
-  await page.goto(base); await page.getByRole('region', { name: 'Next patient' }).getByRole('button', { name: 'Start visit' }).click();
-  await btn(page, 'Draft summary').click(); await page.getByText('Simulated AI output').waitFor();
-  report(true, 'with the model unreachable, output is labelled as simulated');
+  for (const [path, name] of [['', 'dashboard'], ['appointments', 'appointments'], ['patients', 'patients'], ['patients/linh', 'patient']]) { await page.goto(at(path)); await page.getByRole('heading', { level: 1 }).waitFor(); await look(page, `app-tablet-${name}`); }
+  await page.goto(at('')); await page.getByRole('region', { name: 'Next patient' }).getByRole('button', { name: 'Start visit' }).click();
+  await btn(page, 'Draft summary').click(); await page.getByText(online ? 'Recorded AI output' : 'Simulated AI output').waitFor();
+  report(true, online ? 'replayed output is labelled as recorded' : 'with the model unreachable, output is labelled as simulated');
   await look(page, 'app-tablet-consultation');
   await page.getByRole('link', { name: 'Treatment and follow-up' }).click(); await page.getByRole('heading', { level: 1, name: 'Treatment' }).waitFor(); await look(page, 'app-tablet-treatment');
   report(!errors.filter((e) => !/ERR_FAILED/.test(e)).length, `tablet: console clean ${errors.slice(0, 2).join(' | ').slice(0, 300)}`);

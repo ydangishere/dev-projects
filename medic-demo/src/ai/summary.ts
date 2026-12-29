@@ -2,7 +2,7 @@ import type { Certainty, Finding, SourceRecord } from '../components/aiReview';
 import { HOSTED } from '../hosted';
 
 export const MODEL = 'qwen3:8b';
-export interface Draft { findings: Finding[]; origin: string; simulated: boolean; ms: number }
+export interface Draft { findings: Finding[]; origin: string; simulated: boolean; ms: number; recorded?: string }
 
 export const SYSTEM = `You summarize a patient record for the treating doctor before a visit. Report only what the records say.
 Rules:
@@ -82,7 +82,7 @@ type Ask = (body: object) => Promise<string>;
 export async function draftSummary(reason: string, sources: SourceRecord[], signal: AbortSignal, base = '/ollama'): Promise<Draft> {
   const start = performance.now();
   const ms = () => Math.round(performance.now() - start);
-  if (HOSTED) return { findings: simulate(sources), origin: 'Simulated output: the online demo has no AI model', simulated: true, ms: ms() };
+  if (HOSTED) return { findings: simulate(sources), origin: 'Simulated output: no saved AI draft fits this record', simulated: true, ms: ms() };
   try {
     const limit = AbortSignal.any([signal, AbortSignal.timeout(120_000)]);
     const ask: Ask = async (body) => {

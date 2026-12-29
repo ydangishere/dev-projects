@@ -1,0 +1,532 @@
+[
+  {
+    "patient": "peter",
+    "reason": "New patient visit",
+    "model": "qwen3:8b",
+    "recordedOn": "2026-12-29",
+    "seconds": 1.6,
+    "input": [
+      "Observation/peter-bp-1 | Blood pressure: 148/86 mmHg."
+    ],
+    "findings": [
+      {
+        "id": "f1",
+        "text": "Blood pressure measured as 148/86 mmHg on {{0}}.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/peter-bp-1"
+        ]
+      }
+    ]
+  },
+  {
+    "patient": "linh",
+    "reason": "Hypertension follow-up",
+    "model": "qwen3:8b",
+    "recordedOn": "2026-12-29",
+    "seconds": 6.6,
+    "input": [
+      "Condition/linh-cond-1 | Hypertension. Status: active.",
+      "Condition/linh-cond-2 | Type 2 diabetes. Status: active.",
+      "MedicationRequest/linh-med-1 | Metformin 500 mg twice daily. Status: active.",
+      "MedicationRequest/linh-med-2 | Amlodipine 5 mg once daily. Status: active.",
+      "Observation/linh-bp-1 | Blood pressure: 158/96 mmHg.",
+      "Observation/linh-bp-5 | Blood pressure: 142/88 mmHg.",
+      "Observation/linh-bp-6 | Blood pressure: 138/86 mmHg.",
+      "Observation/linh-pulse-1 | Heart rate: 78 bpm. Reference range 60 to 100.",
+      "Observation/linh-pulse-2 | Heart rate: 74 bpm. Reference range 60 to 100.",
+      "Observation/linh-a1c-1 | HbA1c: 7.6 %. Reference range 4 to 5.6.",
+      "Observation/linh-weight-1 | Weight: 71.5 kg.",
+      "Observation/linh-weight-2 | Weight: 70.2 kg.",
+      "QuestionnaireResponse/linh-note-1 | Subjective: Reports taking metformin once daily since October because of stomach upset. Home blood pressure readings between 135 and 145 systolic. No chest pain.",
+      "Communication/linh-msg-1 | I feel a little dizzy when I stand up in the morning. It started last week."
+    ],
+    "findings": [
+      {
+        "id": "m-MedicationRequest/linh-med-1-QuestionnaireResponse/linh-note-1",
+        "text": "The medication list says “Metformin 500 mg twice daily”. The visit note says “Reports taking metformin once daily since October because of stomach upset.”",
+        "certainty": "conflicting",
+        "sourceIds": [
+          "MedicationRequest/linh-med-1",
+          "QuestionnaireResponse/linh-note-1"
+        ],
+        "decision": "pending"
+      },
+      {
+        "id": "f1",
+        "text": "Blood pressure decreased from 158/96 mmHg on {{3}} to 138/86 mmHg on {{6}}.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/linh-bp-1",
+          "Observation/linh-bp-6"
+        ]
+      },
+      {
+        "id": "f2",
+        "text": "Patient reports home blood pressure readings between 135 and 145 systolic since October{{12:9}}.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "QuestionnaireResponse/linh-note-1"
+        ]
+      },
+      {
+        "id": "f3",
+        "text": "HbA1c level was 7.6 % on {{5}}, above the reference range of 4 to 5.6 %.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/linh-a1c-1"
+        ]
+      },
+      {
+        "id": "f4",
+        "text": "Patient messages indicate feeling dizzy upon standing in the morning, starting last week.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Communication/linh-msg-1"
+        ]
+      }
+    ]
+  },
+  {
+    "patient": "aisha",
+    "reason": "Chest discomfort",
+    "model": "qwen3:8b",
+    "recordedOn": "2026-12-29",
+    "seconds": 5.2,
+    "input": [
+      "Condition/aisha-cond-1 | Hypertension. Status: active.",
+      "Condition/aisha-cond-2 | High cholesterol. Status: active.",
+      "AllergyIntolerance/aisha-alg-0 | No known allergies.",
+      "MedicationRequest/aisha-med-1 | Atorvastatin 20 mg once daily. Status: active.",
+      "MedicationRequest/aisha-med-2 | Losartan 50 mg once daily. Status: active.",
+      "Observation/aisha-bp-1 | Blood pressure: 136/84 mmHg.",
+      "Observation/aisha-bp-2 | Blood pressure: 144/88 mmHg.",
+      "Observation/aisha-pulse-1 | Heart rate: 82 bpm. Reference range 60 to 100.",
+      "Observation/aisha-egfr-1 | Kidney function (eGFR): 71 mL/min. Reference range 60 or more.",
+      "Observation/aisha-ldl-1 | LDL cholesterol: 3.9 mmol/L. Reference range up to 3.",
+      "Observation/aisha-ldl-2 | LDL cholesterol: 2.8 mmol/L. Reference range up to 3.",
+      "Observation/aisha-weight-1 | Weight: 66 kg.",
+      "Observation/aisha-smoking | Smoking status: Never smoker.",
+      "QuestionnaireResponse/aisha-note-1 | Subjective: Reports chest tightness when climbing stairs, twice in the past month. Lasts about 5 minutes and settles with rest."
+    ],
+    "findings": [
+      {
+        "id": "f1",
+        "text": "Chest tightness reported during physical exertion, resolving with rest.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "QuestionnaireResponse/aisha-note-1"
+        ]
+      },
+      {
+        "id": "f2",
+        "text": "Blood pressure increased from 136/84 mmHg on {{2}} to 144/88 mmHg on {{6}}.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/aisha-bp-1",
+          "Observation/aisha-bp-2"
+        ]
+      },
+      {
+        "id": "f3",
+        "text": "LDL cholesterol decreased from 3.9 mmol/L on {{9}} to 2.8 mmol/L on {{6}}.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/aisha-ldl-1",
+          "Observation/aisha-ldl-2"
+        ]
+      },
+      {
+        "id": "f4",
+        "text": "Patient is a never smoker.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/aisha-smoking"
+        ]
+      }
+    ]
+  },
+  {
+    "patient": "marcus",
+    "reason": "Diabetes review",
+    "model": "qwen3:8b",
+    "recordedOn": "2026-12-29",
+    "seconds": 8.2,
+    "input": [
+      "Condition/marcus-cond-1 | Type 2 diabetes. Status: active.",
+      "AllergyIntolerance/marcus-alg-1 | Allergy to Penicillin. Reaction: Rash.",
+      "MedicationRequest/marcus-med-1 | Metformin 1000 mg twice daily. Status: active.",
+      "Observation/marcus-bp-1 | Blood pressure: 128/82 mmHg.",
+      "Observation/marcus-bp-2 | Blood pressure: 126/80 mmHg.",
+      "Observation/marcus-pulse-1 | Heart rate: 70 bpm. Reference range 60 to 100.",
+      "Observation/marcus-a1c-1 | HbA1c: 8.4 %. Reference range 4 to 5.6.",
+      "Observation/marcus-a1c-2 | HbA1c: 7.9 %. Reference range 4 to 5.6.",
+      "Observation/marcus-a1c-3 | HbA1c: 7.2 %. Reference range 4 to 5.6.",
+      "Observation/marcus-egfr-1 | Kidney function (eGFR): 92 mL/min. Reference range 60 or more.",
+      "Observation/marcus-weight-1 | Weight: 94 kg.",
+      "Observation/marcus-weight-2 | Weight: 91.5 kg.",
+      "Observation/marcus-smoking | Smoking status: Former smoker.",
+      "QuestionnaireResponse/marcus-note-1 | Subjective: Walking 30 minutes most days. No low blood sugar episodes reported."
+    ],
+    "findings": [
+      {
+        "id": "f1",
+        "text": "HbA1c decreased from 8.4 % on {{6}} to 7.2 % on {{4}}.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/marcus-a1c-1",
+          "Observation/marcus-a1c-3"
+        ]
+      },
+      {
+        "id": "f2",
+        "text": "Blood pressure remained within normal range, 128/82 mmHg on {{3}} and 126/80 mmHg on {{4}}.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/marcus-bp-1",
+          "Observation/marcus-bp-2"
+        ]
+      },
+      {
+        "id": "f3",
+        "text": "Weight decreased from 94 kg on {{3}} to 91.5 kg on {{4}}.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/marcus-weight-1",
+          "Observation/marcus-weight-2"
+        ]
+      },
+      {
+        "id": "f4",
+        "text": "Patient reported walking 30 minutes most days and no low blood sugar episodes.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "QuestionnaireResponse/marcus-note-1"
+        ]
+      },
+      {
+        "id": "f5",
+        "text": "Kidney function (eGFR) is 92 mL/min on {{4}}, within reference range.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/marcus-egfr-1"
+        ]
+      }
+    ]
+  },
+  {
+    "patient": "grace",
+    "reason": "Medication review",
+    "model": "qwen3:8b",
+    "recordedOn": "2026-12-29",
+    "seconds": 7.9,
+    "input": [
+      "Condition/grace-cond-1 | Hypertension. Status: active.",
+      "AllergyIntolerance/grace-alg-1 | Allergy to Ibuprofen. Reaction: Facial swelling.",
+      "MedicationRequest/grace-med-1 | Lisinopril 10 mg once daily. Status: active.",
+      "MedicationRequest/grace-med-2 | Hydrochlorothiazide 12.5 mg once daily. Status: active.",
+      "Observation/grace-bp-1 | Blood pressure: 150/92 mmHg.",
+      "Observation/grace-bp-2 | Blood pressure: 140/86 mmHg.",
+      "Observation/grace-bp-3 | Blood pressure: 134/84 mmHg.",
+      "Observation/grace-pulse-1 | Heart rate: 72 bpm. Reference range 60 to 100.",
+      "Observation/grace-egfr-1 | Kidney function (eGFR): 84 mL/min. Reference range 60 or more.",
+      "Observation/grace-weight-1 | Weight: 63 kg.",
+      "Observation/grace-smoking | Smoking status: Never smoker.",
+      "QuestionnaireResponse/grace-note-1 | Subjective: States that lisinopril was raised to 20 mg by another clinic in November. No paperwork available."
+    ],
+    "findings": [
+      {
+        "id": "m-MedicationRequest/grace-med-1-QuestionnaireResponse/grace-note-1",
+        "text": "The medication list says “Lisinopril 10 mg once daily”. The visit note says “States that lisinopril was raised to 20 mg by another clinic in November.”",
+        "certainty": "conflicting",
+        "sourceIds": [
+          "MedicationRequest/grace-med-1",
+          "QuestionnaireResponse/grace-note-1"
+        ],
+        "decision": "pending"
+      },
+      {
+        "id": "f1",
+        "text": "Patient reports that lisinopril dose was increased to 20 mg by another clinic in November without documentation.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "QuestionnaireResponse/grace-note-1"
+        ]
+      },
+      {
+        "id": "f2",
+        "text": "Blood pressure has decreased from 150/92 mmHg on {{1}} to 134/84 mmHg on {{6}}.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/grace-bp-1",
+          "Observation/grace-bp-3"
+        ]
+      },
+      {
+        "id": "f3",
+        "text": "Current medications include Lisinopril 10 mg once daily and Hydrochlorothiazide 12.5 mg once daily.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "MedicationRequest/grace-med-1",
+          "MedicationRequest/grace-med-2"
+        ]
+      },
+      {
+        "id": "f4",
+        "text": "Patient has no known allergies to medications.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "AllergyIntolerance/grace-alg-1"
+        ]
+      },
+      {
+        "id": "f5",
+        "text": "Kidney function (eGFR) is 84 mL/min, within reference range.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/grace-egfr-1"
+        ]
+      },
+      {
+        "id": "f6",
+        "text": "Patient is a never smoker.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/grace-smoking"
+        ]
+      }
+    ]
+  },
+  {
+    "patient": "hana",
+    "reason": "Asthma review",
+    "model": "qwen3:8b",
+    "recordedOn": "2026-12-29",
+    "seconds": 6.9,
+    "input": [
+      "Condition/hana-cond-1 | Asthma. Status: active.",
+      "AllergyIntolerance/hana-alg-1 | Allergy to Peanut. Reaction: Wheezing.",
+      "MedicationRequest/hana-med-1 | Salbutamol inhaler 100 mcg as needed. Status: active.",
+      "MedicationRequest/hana-med-2 | Budesonide inhaler 200 mcg twice daily. Status: stopped.",
+      "Observation/hana-bp-1 | Blood pressure: 112/70 mmHg.",
+      "Observation/hana-pulse-1 | Heart rate: 76 bpm. Reference range 60 to 100.",
+      "Observation/hana-weight-1 | Weight: 55 kg.",
+      "Observation/hana-smoking | Smoking status: Never smoker.",
+      "QuestionnaireResponse/hana-note-1 | Subjective: Night cough about once a week. Stopped budesonide in September because it ran out."
+    ],
+    "findings": [
+      {
+        "id": "f1",
+        "text": "Asthma is active, first documented on {{0}}.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Condition/hana-cond-1"
+        ]
+      },
+      {
+        "id": "f2",
+        "text": "Patient reports weekly night cough and stopped budesonide inhaler in September 2025.",
+        "decision": "pending",
+        "certainty": "limited",
+        "sourceIds": [
+          "QuestionnaireResponse/hana-note-1"
+        ]
+      },
+      {
+        "id": "f3",
+        "text": "Peanut allergy with wheezing reaction documented on {{1}}.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "AllergyIntolerance/hana-alg-1"
+        ]
+      },
+      {
+        "id": "f4",
+        "text": "Salbutamol inhaler 100 mcg as needed is active, while budesonide inhaler 200 mcg twice daily was stopped on {{2}}.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "MedicationRequest/hana-med-1",
+          "MedicationRequest/hana-med-2"
+        ]
+      },
+      {
+        "id": "f5",
+        "text": "Weight is 55 kg, smoking status is never smoker, heart rate is 76 bpm (within reference range 60 to 100), and blood pressure is 112/70 mmHg.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/hana-bp-1",
+          "Observation/hana-pulse-1",
+          "Observation/hana-weight-1",
+          "Observation/hana-smoking"
+        ]
+      }
+    ]
+  },
+  {
+    "patient": "daniel",
+    "reason": "Breathing review",
+    "model": "qwen3:8b",
+    "recordedOn": "2026-12-29",
+    "seconds": 6,
+    "input": [
+      "Condition/daniel-cond-1 | COPD. Status: active.",
+      "AllergyIntolerance/daniel-alg-1 | Allergy to Sulfa drugs. Reaction: Hives.",
+      "MedicationRequest/daniel-med-1 | Tiotropium inhaler 18 mcg once daily. Status: active.",
+      "Observation/daniel-bp-1 | Blood pressure: 130/80 mmHg.",
+      "Observation/daniel-bp-2 | Blood pressure: 132/82 mmHg.",
+      "Observation/daniel-pulse-1 | Heart rate: 88 bpm. Reference range 60 to 100.",
+      "Observation/daniel-weight-1 | Weight: 78 kg.",
+      "Observation/daniel-weight-2 | Weight: 75.5 kg.",
+      "Observation/daniel-weight-3 | Weight: 72 kg.",
+      "Observation/daniel-smoking | Smoking status: Current smoker.",
+      "QuestionnaireResponse/daniel-note-1 | Subjective: More short of breath on hills. Using the inhaler most days, misses about 2 doses a week."
+    ],
+    "findings": [
+      {
+        "id": "f1",
+        "text": "Patient reports increased shortness of breath on hills, with frequent use of tiotropium inhaler and occasional missed doses.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "QuestionnaireResponse/daniel-note-1"
+        ]
+      },
+      {
+        "id": "f2",
+        "text": "Weight has decreased from 78 kg ({{6}}) to 72 kg ({{4}}).",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/daniel-weight-1",
+          "Observation/daniel-weight-3"
+        ]
+      },
+      {
+        "id": "f3",
+        "text": "Current smoking status is reported as 'Current smoker' ({{3}}).",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/daniel-smoking"
+        ]
+      },
+      {
+        "id": "f4",
+        "text": "Blood pressure measured at 132/82 mmHg ({{4}}).",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/daniel-bp-2"
+        ]
+      },
+      {
+        "id": "f5",
+        "text": "Heart rate of 88 bpm ({{4}}) within reference range of 60 to 100.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/daniel-pulse-1"
+        ]
+      }
+    ]
+  },
+  {
+    "patient": "tomas",
+    "reason": "Lipid follow-up",
+    "model": "qwen3:8b",
+    "recordedOn": "2026-12-29",
+    "seconds": 8.5,
+    "input": [
+      "Condition/tomas-cond-1 | High cholesterol. Status: active.",
+      "AllergyIntolerance/tomas-alg-0 | No known allergies.",
+      "Observation/tomas-bp-1 | Blood pressure: 122/78 mmHg.",
+      "Observation/tomas-pulse-1 | Heart rate: 66 bpm. Reference range 60 to 100.",
+      "Observation/tomas-ldl-1 | LDL cholesterol: 4.6 mmol/L. Reference range up to 3.",
+      "Observation/tomas-ldl-2 | LDL cholesterol: 3.8 mmol/L. Reference range up to 3.",
+      "Observation/tomas-weight-1 | Weight: 82 kg.",
+      "Observation/tomas-smoking | Smoking status: Current smoker.",
+      "QuestionnaireResponse/tomas-note-1 | Subjective: Father had a heart attack at 52. Agreed to repeat lipids after diet changes."
+    ],
+    "findings": [
+      {
+        "id": "f1",
+        "text": "LDL cholesterol decreased from 4.6 mmol/L on {{0}} to 3.8 mmol/L on {{5}}.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/tomas-ldl-1",
+          "Observation/tomas-ldl-2"
+        ]
+      },
+      {
+        "id": "f2",
+        "text": "Patient is a current smoker, as reported on {{0}}.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/tomas-smoking"
+        ]
+      },
+      {
+        "id": "f3",
+        "text": "Patient reported a family history of heart attack at age 52, as per subjective report on {{0}}.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "QuestionnaireResponse/tomas-note-1"
+        ]
+      },
+      {
+        "id": "f4",
+        "text": "Weight recorded as 82 kg on {{0}}.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/tomas-weight-1"
+        ]
+      },
+      {
+        "id": "f5",
+        "text": "Blood pressure measured as 122/78 mmHg on {{0}}.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/tomas-bp-1"
+        ]
+      },
+      {
+        "id": "f6",
+        "text": "Heart rate of 66 bpm on {{0}}, within reference range of 60 to 100.",
+        "decision": "pending",
+        "certainty": "documented",
+        "sourceIds": [
+          "Observation/tomas-pulse-1"
+        ]
+      }
+    ]
+  }
+]
